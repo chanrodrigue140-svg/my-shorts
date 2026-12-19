@@ -64,7 +64,7 @@ if (mode === 'stills') {
   const sfx = join(ENGINE, 'public', `${film}-sfx.wav`);   // the effects; the voice is added below
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(parts, 'list.txt'), ...(existsSync(sfx) ? ['-i', sfx, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest'] : []), '-c:v', 'copy', join(OUT, `${film}.mp4`)], { stdio: 'inherit' });
   // the pieces go only when the joined film has every frame (2026-12-18: a missing piece made a 30 s film and the pieces were lost)
-  const got = existsSync(join(OUT, `${film}.mp4`)) ? +execFileSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', join(OUT, `${film}.mp4`)]).toString().trim() : 0;
+  const got = existsSync(join(OUT, `${film}.mp4`)) ? parseInt(execFileSync('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', join(OUT, `${film}.mp4`)]).toString().trim(), 10) : 0;
   if (got !== total) { console.log(`joined film has ${got} of ${total} frames: pieces kept in ${parts}; run again`); process.exit(1); }
   rmSync(parts, { recursive: true, force: true });
   // the mastered voice (rules/SOUND.md §1), then voice + effects go INSIDE the finished video
