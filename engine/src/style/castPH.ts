@@ -21,4 +21,13 @@ export const CAST: Record<string, CastEntry> = {
   berto: { design: D({ troupe: 'big', hair: 'short', garment: 'polo', stubble: true }), skin: '#8E5A38', color: '#2E9AA0', pants: '#3A5F9E', height: 1.58, hat: 'straw' },
   // Nanay Rosa: brown ponytail, yellow top, white apron, maroon skirt
   rosa: { design: D({ troupe: 'standard', hair: 'ponytail', hairColor: '#5A3420', garment: 'blouse', apron: true }), skin: '#DCA77E', color: '#F2C230', pants: '#8A2A30', height: 1.5 },
+   // Jun (binatilyo) — plays Carlo: spiky black hair, blue polo, dark gray shorts. carloPoor = the same boy in his worn, patched polo
+  jun: { design: D({ troupe: 'skinny', hair: 'spiky', garment: 'polo', collar: true }), skin: '#E8B48A', color: '#3E7CC8', pants: '#4A4A52', height: 1.42 },
+  carloPoor: { design: D({ troupe: 'skinny', hair: 'spiky', garment: 'polo', collar: true, patch: '#9AB8D8', stain: true }), skin: '#E8B48A', color: '#6A8AB0', pants: '#4A4A52', height: 1.42 },
+  // Kuya Migs (tambay / the bully): tan skin, white sando, dark shorts
+  migs: { design: D({ troupe: 'big', hair: 'undercut', garment: 'sando' }), skin: '#B8804E', color: '#F4F4F0', pants: '#22283A', height: 1.5 },
+  // Ma'am Santos: brown bob, glasses, maroon blazer, dark skirt
+  santos: { design: D({ troupe: 'standard', hair: 'bob', hairColor: '#6A4028', spectacles: true, garment: 'blazer', inner: '#F2EEE6' }), skin: '#E8B890', color: '#8A2A3A', pants: '#2A2A34', height: 1.55 },
+  // Bunso: small kid, black hair, green shirt
+  bunso: { design: D({ troupe: 'small', hair: 'short', garment: 'polo' }), skin: '#E0AA80', color: '#4FA246', pants: '#3A4A6A', height: 1.2 },
 };
