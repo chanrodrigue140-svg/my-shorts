@@ -2,47 +2,39 @@
 
 ## CONCEPT
 - **Title:** Ang Tinderang Inaapi
-- **Who and what:** Si Bea (Ebang), tatlong taon nang tindera sa tindahan ni Victor. Kinakaltasan siya sa lahat ng bagay, pinagbintangang nagnakaw ng ₱2,000, at pinagchismisan ni Aling Nena. Ang tanging kakampi niya: isang pink na notebook ng 47 suki.
-- **Cast:** Bea, Victor (kontrabida), Aling Nena, Lolo Ben, Mang Berto, Nanay Rosa, Lola Mering, Bunso
-- **Mood:** Nakakainis sa simula, nakakaiyak sa gitna, nakakangiti sa dulo
-- **How it ends:** Nagbukas si Bea ng sariling EBANG STORE sa tapat. Lumipat lahat ng suki. Si Victor mismo, bumili ng kape sa kanya. Kulang ang bayad niya, pero Hindi ako nagkakaltas.
-- **Length:** mga 2 minuto (120 segundo)
+- **Who and what:** Si Bea (Ebang), tindera ni Victor. Kinakaltasan sa lahat, pinagbintangang magnanakaw. Nagbukas siya ng sariling EBANG STORE sa tapat, at lumipat ang lahat ng suki.
+- **Cast:** Bea, Victor, Aling Nena, Lola Mering, Lolo Ben, Mang Berto, Nanay Rosa
+- **Mood:** Nakakainis, nakakaiyak, tapos nakakangiti
+- **Ending:** Bumili si Victor ng kape kay Bea, kulang ang bayad. Pero sige. Hindi ako nagkakaltas.
 
 ## SCRIPT
-Tinapon ni Victor ang sukli sa sahig, at isa-isang pinulot ni Bea ang barya sa harap ng mga suki. Kulang yan ng limampu, sabi ni Victor. Kaltas sa sahod mo.
+Kaltas! Limampung piso! Tinapon ni Victor ang sukli sa sahig. Isa-isang pinulot ni Bea ang barya sa harap ng mga suki. Tatlong taon na siyang tindera dito. Tatlong daan at limampu ang sahod niya kada araw. Pero bihira niyang makuha nang buo.
 
-Tatlong taon nang tindera si Bea sa tindahan ni Victor. Tatlong daan at limampu ang sahod niya kada araw. Bihira niyang makuha nang buo.
+Nabasag ang itlog? Kaltas. Na-late ng limang minuto? Kaltas. Ngumiti sa suki? Kaltas ulit. Ang kakampi lang ni Bea ay isang pink na notebook. Nakasulat doon ang apatnapu at pitong suki niya.
 
-Nabasag ang isang itlog? Kaltas, sampung piso. Na-late ng limang minuto? Kaltas, limampu. Ngumiti nang matagal sa suki? Sigaw ni Victor, Hindi kita binabayaran para makipagkwentuhan!
+Nawala ang dalawang libo sa kaha! Walang tanong-tanong, si Bea agad ang itinuro ni Victor. Magnanakaw ka! Narinig ito ni Aling Nena. Bago magtanghali, alam na ng buong kanto.
 
-Ang tanging kakampi ni Bea ay isang lumang notebook na kulay rosas. Doon niya sinusulat ang bawat suki. Si Lolo Ben, dalawang pandesal at kape tuwing alas-sais. Si Mang Berto, isang kilong bigas tuwing Sabado. Apatnapu at pitong pangalan.
+Nasa drawer pala ni Victor ang pera. Anim na araw nang walang sahod si Bea bago niya ito nakita. Hindi siya nag-sorry. Ibinulsa lang niya at sinabing, Linisin mo yung estante.
 
-Isang Lunes, nawala ang dalawang libo sa kaha. Walang tanong-tanong, itinuro agad ni Victor si Bea. Ikaw lang ang may hawak ng kaha!
+Umiiyak si Bea sa jeep pauwi, yakap ang notebook. Sa bahay, inabutan siya ni Lola Mering ng lugaw. Ebang, tatlong taon mong inalagaan ang tindahan ng iba. Kailan mo aalagaan ang sayo?
 
-Narinig ito ni Aling Nena. Bago magtanghali, alam na ng buong kanto. Magnanakaw daw pala yung tindera, bulong niya sa bawat dumaan.
+Hindi na pumasok si Bea. Binuksan niya ang bintana nila, katapat mismo ng tindahan ni Victor. Tatlong garapon ng kendi. Isang tray ng itlog. Isang karatula, EBANG STORE. Alas-sais, dumating si Lolo Ben. Sumunod si Mang Berto. Sumunod si Nanay Rosa. Pagdating ng Sabado, apatnapu at pito na ang suki ni Bea.
 
-Kinaltas ni Victor ang dalawang libo sa sahod ni Bea. Anim na araw siyang nagtrabaho nang walang kahit isang piso.
+Kumatok si Victor sa bintana ni Bea. May hawak siyang sampung piso. Isang kape nga. Binilang ni Bea ang barya. Kulang yan ng singko. Tapos ngumiti siya. Pero sige. Hindi ako nagkakaltas.
 
-Sa ikapitong araw, binuksan ni Victor ang drawer ng mesa niya. Nandoon ang dalawang libo, nakaipit sa bill ng kuryente. Tumingin siya kay Bea. Hindi siya nag-sorry. Ibinulsa lang niya ang pera at sinabing, Linisin mo yung estante.
-
-Gabing iyon, umiiyak si Bea sa jeep pauwi, yakap ang notebook. Sa bahay, inabutan siya ni Lola Mering ng mainit na lugaw. Ebang, sabi ni Lola, tatlong taon mong inalagaan ang tindahan ng iba. Kailan mo aalagaan ang sayo?
-
-Kinabukasan, hindi pumasok si Bea. Binuksan niya ang bintana ng bahay nila, katapat lang ng tindahan ni Victor. Naglagay siya ng tatlong garapon ng kendi, isang tray ng itlog, at isang karatulang ginawa ni Bunso gamit ang krayola. EBANG STORE.
-
-Alas-sais ng umaga, dumating si Lolo Ben. Hindi na siya tumawid sa kabila. Dalawang pandesal at kape, hija. Gaya ng dati.
-
-Sumunod si Mang Berto. Sumunod si Nanay Rosa. Pati si Aling Nena, bumili ng toyo at may bago nang chismis.
-
-Bawat suki, tsine-tsekan ni Bea sa notebook. Isa. Sampu. Dalawampu. Pagdating ng Sabado, apatnapu at pito na.
-
-Sa kabila, mag-isang nakaupo si Victor sa likod ng kaha niya. Puno ng barya, walang tao.
-
-Linggo ng umaga, may kumatok sa bintana ng Ebang Store. Si Victor, may hawak na sampung piso. Isang kape nga, sabi niya, nakatingin sa sahig.
-
-Kinuha ni Bea ang barya at binilang. Kulang yan ng singko, sabi niya. Tapos ngumiti siya at inabot ang kape. Pero sige. Hindi ako nagkakaltas.
+## HOOKS (unang 2 segundo ng bawat eksena)
+| # | Eksena | Hook na sinasabi (0–2 s) | Hook na nakikita (0–2 s) |
+|---|---|---|---|
+| 1 | Kaltas | Kaltas! Limampung piso! | Close-up: barya tumatalbog sa sahig, nakadungaw ang galit na mukha ni Victor |
+| 2 | Lahat may kaltas | Nabasag ang itlog? | Slow-mo itlog na bumabagsak at sumasabog sa sahig |
+| 3 | Bintang | Nawala ang dalawang libo sa kaha! | Kaha bumukas nang malakas, walang laman, nakaturo ang daliri ni Victor kay Bea |
+| 4 | Nasa drawer | Nasa drawer pala ni Victor ang pera. | Drawer hinila, ₱2,000 nakaipit sa loob, gulat na mukha ni Victor |
+| 5 | Lola | Umiiyak si Bea sa jeep pauwi | Close-up luha ni Bea, yakap ang pink na notebook, ilaw ng kalye dumadaan |
+| 6 | Ebang Store | Hindi na pumasok si Bea. | Bintana binuksan nang malakas, liwanag ng umaga, karatulang EBANG STORE |
+| 7 | Huling kape | Kumatok si Victor sa bintana ni Bea. | Kamay ni Victor kumakatok, may hawak na sampung piso, nakayuko |
 
 ## NOTES
-Fiction, no real facts. Lahat ng pangalan at presyo ay gawa-gawa para sa kwento.
+Fiction, no real facts.
 
 ## LENGTH
-Mga 2 minuto (≈ 120 segundo) sa normal na bilis ng pagsasalita.
+250 salita, mga 73 segundo.
