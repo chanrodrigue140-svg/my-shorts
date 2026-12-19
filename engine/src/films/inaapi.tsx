@@ -69,7 +69,7 @@ const World: React.FC<WorldProps> = ({ f, voice }) => {
       { f: 1560, a: 'idle', ex: 'bitter' as const, look: [-0.8, 0.1] as [number, number] },
     ];
     // Victor inside the store: throws the change, counts, scolds, finds the kaha empty, accuses, opens the drawer, pockets, orders
-    const vicPos: V3 = between(f, 1290, 1500) ? keys3(f, [[1290, [0.45, IN, -2.05]], [1300, [0.5, IN, -2.15]]]) : [0.2, IN, -2.0];
+    const vicPos: V3 = f < 250 ? [0.22, IN, -1.75] : between(f, 1290, 1500) ? keys3(f, [[1290, [0.45, IN, -2.05]], [1300, [0.5, IN, -2.15]]]) : [0.2, IN, -2.0];
     const vicRot = between(f, 1290, 1500) ? PI / 2 : between(f, 1500, 1650) ? 0.35 : 0.25;
     const vicBeats = [
       { f: 0, a: 'give', ex: 'angry' as const, say: 68, mood: 'shout' as const },
@@ -212,7 +212,7 @@ const World: React.FC<WorldProps> = ({ f, voice }) => {
           inHandR={w === 'ben' && f > 2530 ? <PandesalBag /> : undefined}
           track={{ beats: [{ f: 2440, a: 'walk', ex: 'happy' }, { f: arr, a: i === 0 ? 'pay' : 'wave', ex: 'beam' }, { f: arr + 60, a: 'idle', ex: 'happy', look: [0, 0.1] }, { f: 3060, a: i === 1 ? 'laugh' : 'idle', ex: 'happy', tempo: 'cut' }] }} />;
       })}
-      {between(f, 2580, 2730) && <group position={[-0.03, 0.93, 7.62]}><PinkNotebook open={1} names={NAMES} tally={Math.round(keys(f, [[2585, 3], [2640, 20], [2690, 47]], (x) => x))} scale={1.1} /></group>}
+      {between(f, 2580, 2730) && <group position={[-0.03, 0.93, 7.62]} rotation={[0, PI, 0]}><PinkNotebook open={1} names={NAMES} tally={Math.round(keys(f, [[2585, 3], [2640, 20], [2690, 47]], (x) => x))} scale={1.1} /></group>}
     </>
   );
 };
@@ -223,7 +223,7 @@ const S = (f: number, pos: V3, target: V3, fov: number, to?: [V3, V3, number?], 
 
 const shots: Shot[] = [
   // 1 · KALTAS (hook): low on the sidewalk, coins bouncing at the lens, Victor shouting behind the grille, Bea kneeling
-  S(0, [0.9, 1.0, 0.3], [0.15, 1.45, -1.9], 58, [[0.78, 1.0, 0.15], [0.15, 1.45, -1.9]]),
+  S(0, [0.27, 1.25, 0.05], [0.22, 1.4, -1.8], 56, [[0.27, 1.25, -0.15], [0.22, 1.42, -1.8]]),
   S(72, [-2.4, 2.4, 2.8], [0.3, 0.7, -0.8], 64, [[-2.0, 2.2, 2.4], [0.4, 0.7, -0.8]]),                // high 3/4 wide: Bea picks coins in front of the suki
   S(165, [1.6, 0.95, 1.6], [-0.3, 0.75, -0.4], 58, [[1.45, 0.95, 1.4], [-0.3, 0.8, -0.4]], 'cut'),          // medium low: Bea's teary face, coins, suki behind
   S(250, [1.6, 1.5, 2.7], [0.5, 1.2, -1.2], 62, [[1.3, 1.45, 2.3], [0.5, 1.25, -1.3]]),                 // establishing wide: the store, Bea at her table, Victor counting
@@ -283,5 +283,6 @@ const film: FilmDef = {
   shots,
   World,
   overlay: Overlay2,
+  sfx: 'inaapi-sfx.wav',
 };
 export default film;

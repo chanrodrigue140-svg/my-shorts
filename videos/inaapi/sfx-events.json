@@ -1,0 +1,50 @@
+[
+ {
+  "time": 0.35,
+  "sfx": "coins",
+  "volume": 0.25,
+  "why": "Victor throws the change on the sidewalk"
+ },
+ {
+  "time": 16.6,
+  "sfx": "thud",
+  "volume": 0.15,
+  "why": "the egg hits the ground (Nabasag ang itlog)"
+ },
+ {
+  "time": 30.9,
+  "sfx": "clang",
+  "volume": 0.2,
+  "why": "the empty kaha flips open"
+ },
+ {
+  "time": 43.4,
+  "sfx": "rattle",
+  "volume": 0.18,
+  "why": "the drawer slides out"
+ },
+ {
+  "time": 91.6,
+  "sfx": "thud",
+  "volume": 0.18,
+  "why": "Kumatok si Victor (knock 1)"
+ },
+ {
+  "time": 91.9,
+  "sfx": "thud",
+  "volume": 0.18,
+  "why": "knock 2"
+ },
+ {
+  "time": 92.2,
+  "sfx": "thud",
+  "volume": 0.18,
+  "why": "knock 3"
+ },
+ {
+  "time": 97.0,
+  "sfx": "coin",
+  "volume": 0.22,
+  "why": "Binilang ni Bea ang barya"
+ }
+]

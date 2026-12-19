@@ -127,7 +127,7 @@ export const Kanto: React.FC<KantoProps> = ({ f, time = 'noon', kahaOpen = 0, dr
           <TBox size={[0.8, 0.04, 0.46]} pos={[0, 0.72, 0]} color="#C89A5A" />
           {[[-0.36, -0.19], [0.36, -0.19], [-0.36, 0.19], [0.36, 0.19]].map(([x, z], i) => <TBox key={i} size={[0.04, 0.7, 0.04]} pos={[x, 0.35, z]} color="#8A5A3C" />)}
           <TBox size={[0.82, 0.03, 0.48]} pos={[0, 0.755, 0]} color="#E85A5A" outline={0} />
-          <TCyl r={0.06} h={0.07} pos={[0.36, 0.8, 0.15]} color="#B8C0C8" />
+          <TCyl r={0.06} h={0.07} pos={[0.36, 0.8, -0.15]} color="#B8C0C8" />
           <TCyl r={0.14} h={0.04} pos={[0.1, 0.42, -0.45]} color="#3C8FE8" />
           {[0, 1, 2].map((i) => <TCyl key={i} r={0.015} h={0.42} pos={[0.1 + Math.cos(i * 2.1) * 0.1, 0.21, -0.45 + Math.sin(i * 2.1) * 0.1]} color="#2E6FB8" outline={0} />)}
         </group>
