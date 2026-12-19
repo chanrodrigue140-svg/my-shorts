@@ -1,0 +1,12 @@
+/** Every film the "Film" composition can render. A new film = one file in src/films/ + one line here. */
+import type { FilmDef } from '../film/film';
+import test_sala from './test_sala';
+import demo_sermon from './demo_sermon';
+import demo_tindahan from './demo_tindahan';
+import demo_gabi from './demo_gabi';
+import demo_flat from './demo_flat';
+import look_rooms2 from './look_rooms2';
+import look_hair from './look_hair';
+import inaapi from './inaapi';
+
+export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi };

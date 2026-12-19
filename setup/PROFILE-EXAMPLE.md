@@ -1,0 +1,11 @@
+# CHANNEL PROFILE
+- Channel name: Tiny Big Ideas
+- Format: knowledge
+- About: strange but true stories behind everyday objects
+- Voice language: English
+- World: anywhere, changes per video
+- People: mixed, fitting the place and time of each story
+- Mood: funny, with one serious moment
+- Length: 60–90 seconds
+- Never: politics, religion, gore
+- Notes: none yet

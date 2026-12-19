@@ -1,0 +1,11 @@
+# CHANNEL PROFILE
+- Channel name: not yet
+- Format: stories
+- About: relatable Filipino everyday-life drama (inaapi, family, work, money)
+- Voice language: Tagalog
+- World: the Philippines today (sari-sari stores, jeepneys, barangay streets)
+- People: the user's own Filipino cast (my-video-characters skill: Bea, Victor, Aling Nena, Lola Mering, Lolo Ben, Mang Berto, Nanay Rosa ...)
+- Mood: a mix: annoying, heartfelt, then a smile
+- Length: 60–120 seconds
+- Never: no quote marks (" or ') in scripts
+- Notes: each scene opens with a strong hook in its first 2 seconds
