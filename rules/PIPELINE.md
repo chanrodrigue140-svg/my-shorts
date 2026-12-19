@@ -1,12 +1,12 @@
 # PIPELINE — from script and voice to the finished video
-The user gives a script + a voice file → you deliver the 9:16 mp4 (effects only, no voice) + the voice WAV + a cover (+ a phone copy if over 30 MB). Short replies, no technical questions.
+The user gives a script + a voice file → you deliver the finished 9:16 mp4 (voice, effects and captions inside, ready to post) + a cover (+ a phone copy if over 30 MB). Short replies, no technical questions.
 
 ## 0. Start
 Read `channel/PROFILE.md` and `rules/` (CORE first, then WORLD, STORY, CHARACTERS, LOOK, SOUND, ENGINE). `bible/` only when a step points there. The script is `videos/<topic>/script.txt`, the voice `videos/<topic>/voice.*`. You are the director: you plan every scene, the user checks the storyboard pictures.
 
 ## 1. Voice (`python3`)
 - `python3 tools/voice/align.py videos/<topic>/voice.<ext> videos/<topic>/script.txt` → Whisper word times snapped to the script (captions always show the script's words) + a trimmed voice.wav in `engine/public/`. `WHISPER_LANG=tl` (or en, es …) when the language is known. Rename to `engine/public/<topic>-voice.wav` / `<topic>-words.json`.
-- FRAMES = voice seconds × 30 + 15. No pauses.
+- FRAMES = voice seconds × 30 + 15.
 - Lip-sync: `python3 tools/voice/mouth_env.py engine/public/<topic>-voice.wav engine/public/<topic>-mouth.json`.
 
 ## 2. Storyboard → OK from the user
@@ -17,17 +17,17 @@ Read `channel/PROFILE.md` and `rules/` (CORE first, then WORLD, STORY, CHARACTER
 - **Only TWO looks per video**:
   1. QUICK DRAFT, before the full render: `node engine/make.mjs <topic> draft` (half size, with the voice). One contact sheet, start to end, against the Checks below; fix everything in ONE batch; stills only of the shots that changed.
   2. The FINAL, once, before delivery (§4).
-- SFX: `videos/<topic>/sfx-events.json` → mix (rules/SOUND.md §2) → `engine/public/<topic>-sfx.wav`, set `sfx` in the film.
+- SFX: `videos/<topic>/sfx-events.json` tied to the exact frames of the movements → mix + `sfx_check.py` (rules/SOUND.md §2) → `engine/public/<topic>-sfx.wav`, set `sfx` in the film.
 
 ## 4. Render + check
-- `node engine/make.mjs <topic> full` as a background task → `out/<topic>.mp4` (effects + captions, no voice) + `out/<topic>-voiceover.wav` (mastered).
+- `node engine/make.mjs <topic> full` as a background task → `out/<topic>.mp4` (voice + effects + captions, ready to post). `out/<topic>-voiceover.wav` (the voice alone) stays in `out/`; send it only if the user asks.
 - `python3 tools/look_check.py out/<topic>.mp4` (`--moody` for night films).
 - One contact sheet of the final: `ffmpeg -i out/<topic>.mp4 -vf "fps=2,scale=200:-1,tile=12x4" out/<topic>-contact%d.jpg`. Redo only what a viewer would notice; small things become a rule for the next video.
 
 ## 5. Deliver (the user is on a phone)
 - Phone copy if over 30 MB: `ffmpeg -i out/<topic>.mp4 -c:v libx264 -crf 28 -c:a copy out/<topic>-phone.mp4`.
 - Cover `out/<topic>-cover.png`: a strong real frame of the final (hook or payoff), ≤ 3 huge bold words low or at the edge, never over a face (Pillow). Must not look AI-made.
-- Commit the mp4 (+ phone copy), the voiceover WAV and the cover to the session's branch and push. Tell the user in one line per file: open it on GitHub (the link), tap the file, then Download (⋯ → Download on the phone). GitHub refuses files over 100 MB: send the phone copy then.
+- Commit the mp4 (+ phone copy) and the cover to the session's branch and push. Tell the user in one line per file: open it on GitHub (the link), tap the file, then Download (⋯ → Download on the phone). GitHub refuses files over 100 MB: send the phone copy then.
 - The storyboard sheet and drafts go the same way.
 - After the user's OK: delete `out/.bundle`; old versions → `videos/<topic>/vN/`.
 

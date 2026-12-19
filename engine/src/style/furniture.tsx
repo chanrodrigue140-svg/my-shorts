@@ -5,7 +5,7 @@
  */
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './roundedBox';
 import { pbr, Surf } from './textures';
 import { PC } from '../film/quality';
 
@@ -18,15 +18,15 @@ export const PMat: React.FC<{ kind: Surf; base?: string; repeat?: [number, numbe
   return sheen ? <meshPhysicalMaterial {...common} sheen={1} sheenColor={sheen} sheenRoughness={0.6} /> : <meshStandardMaterial {...common} />;
 };
 
-const rb = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 4, Math.min(r, Math.min(w, h, d) * 0.49));
+const rb = (w: number, h: number, d: number, r: number) => roundedBox(w, h, d, 4, Math.min(r, Math.min(w, h, d) * 0.49));
 const lathe = (pts: [number, number][], seg = 20) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
 const legGeo = (h: number) => lathe([[0.001, 0], [0.018, 0], [0.024, h * 0.25], [0.03, h * 0.8], [0.034, h], [0.001, h]]);
 
 /** crisp structural lines (rules/threejs_environment_master.md §2): EdgesGeometry on every prop part, thin and dark */
 const EDGE_MAT = new THREE.LineBasicMaterial({ color: '#2A1A14', transparent: true, opacity: 0.55 });
-const edgeCache = new WeakMap<THREE.BufferGeometry, THREE.EdgesGeometry>();
+const edgeCache = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
 export const Edges: React.FC<{ geo: THREE.BufferGeometry; angle?: number }> = ({ geo, angle = 30 }) => {
-  let e = edgeCache.get(geo); if (!e) { e = new THREE.EdgesGeometry(geo, angle); edgeCache.set(geo, e); }
+  let e = edgeCache.get(geo); if (!e) { e = (geo.userData.edges as THREE.BufferGeometry | undefined) ?? new THREE.EdgesGeometry(geo, angle); edgeCache.set(geo, e); }
   return <lineSegments geometry={e} material={EDGE_MAT} />;
 };
 const Mesh: React.FC<{ geo: THREE.BufferGeometry; pos?: V3; rot?: V3; children: React.ReactNode; edges?: boolean }> = ({ geo, pos, rot, children, edges = true }) => (
@@ -53,11 +53,11 @@ export const Sofa: React.FC<{ pos: V3; rotY?: number; color?: string; cushion?: 
       {[-1, 1].map((k) => (
         <group key={k} position={[k * (sw / 2 + 0.005), 0.48, 0.05]}>
           <Mesh geo={g.seat}><PMat kind="fabric" base={c2} seed={3 + k} sheen={c2} /></Mesh>
-          <mesh geometry={g.pipe} position={[0, 0.07, 0.33]}><meshStandardMaterial color={new THREE.Color(c2).offsetHSL(0, 0, -0.12)} roughness={0.8} /></mesh>
+          <mesh geometry={g.pipe} position={[0, 0.06, 0.31]}><meshStandardMaterial color={new THREE.Color(c2).offsetHSL(0, 0, -0.12)} roughness={0.8} /></mesh>
         </group>
       ))}
       {[-1, 0, 1].map((k) => <Mesh key={k} geo={g.bc} pos={[k * ((w - 0.44) / 3), 0.75, -0.2]} rot={[-0.18, 0, 0]}><PMat kind="fabric" base={c2} seed={7 + k} sheen={c2} /></Mesh>)}
-      {[-1, 1].flatMap((x) => [-1, 1].map((z) => <Mesh key={`${x}${z}`} geo={g.leg} pos={[x * (w / 2 - 0.08), 0, z * 0.33]} rot={[Math.PI, 0, 0]}><PMat kind="wood" base="#4A2E1C" /></Mesh>))}
+      {[-1, 1].flatMap((x) => [-1, 1].map((z) => <Mesh key={`${x}${z}`} geo={g.leg} pos={[x * (w / 2 - 0.08), 0, z * 0.33]}><PMat kind="wood" base="#4A2E1C" /></Mesh>))}
     </group>
   );
 };
@@ -71,6 +71,7 @@ export const WoodTable: React.FC<{ pos: V3; size?: [number, number]; h?: number;
     s.quadraticCurveTo(w / 2, d / 2, w / 2 - r, d / 2); s.lineTo(-w / 2 + r, d / 2); s.quadraticCurveTo(-w / 2, d / 2, -w / 2, d / 2 - r); s.lineTo(-w / 2, -d / 2 + r); s.quadraticCurveTo(-w / 2, -d / 2, -w / 2 + r, -d / 2);
     const top = new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 3, curveSegments: 6 });
     top.rotateX(-Math.PI / 2);
+    const uv = top.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + w / 2, uv.getY(i) + d / 2);   // the wood picture starts at the corner: no seam across the middle
     return { top, leg: legGeo(h - 0.04), apron: rb(w - 0.1, 0.07, d - 0.1, 0.01), shelf: rb(w - 0.12, 0.025, d - 0.12, 0.008) };
   }, [w, d, h]);
   return (
@@ -78,7 +79,7 @@ export const WoodTable: React.FC<{ pos: V3; size?: [number, number]; h?: number;
       <Mesh geo={g.top} pos={[0, h - 0.03, 0]}><PMat kind="wood" base={wood} repeat={[1, 1]} /></Mesh>
       <Mesh geo={g.apron} pos={[0, h - 0.08, 0]}><PMat kind="wood" base={new THREE.Color(wood).offsetHSL(0, 0, -0.06).getStyle()} /></Mesh>
       {shelf && <Mesh geo={g.shelf} pos={[0, 0.14, 0]}><PMat kind="wood" base={wood} seed={4} /></Mesh>}
-      {[-1, 1].flatMap((x) => [-1, 1].map((z) => <Mesh key={`${x}${z}`} geo={g.leg} pos={[x * (w / 2 - 0.06), h - 0.04, z * (d / 2 - 0.06)]} rot={[Math.PI, 0, 0]}><PMat kind="wood" base={wood} seed={9} /></Mesh>))}
+      {[-1, 1].flatMap((x) => [-1, 1].map((z) => <Mesh key={`${x}${z}`} geo={g.leg} pos={[x * (w / 2 - 0.06), 0, z * (d / 2 - 0.06)]}><PMat kind="wood" base={wood} seed={9} /></Mesh>))}
     </group>
   );
 };
@@ -90,18 +91,19 @@ export const WindowDressing: React.FC<{ pos: V3; size: [number, number]; frame?:
     const s = new THREE.Shape(); s.moveTo(-w / 2 - b, -h / 2 - b); s.lineTo(w / 2 + b, -h / 2 - b); s.lineTo(w / 2 + b, h / 2 + b); s.lineTo(-w / 2 - b, h / 2 + b); s.closePath();
     const hole = new THREE.Path(); hole.moveTo(-w / 2, -h / 2); hole.lineTo(-w / 2, h / 2); hole.lineTo(w / 2, h / 2); hole.lineTo(w / 2, -h / 2); hole.closePath(); s.holes.push(hole);
     const frameGeo = new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
-    const cw = (w / 2 + 0.2) * (1 - open * 0.55), ch = h + 0.35, pg = new THREE.PlaneGeometry(cw, ch, 48, 8), p = pg.attributes.position;
+    const cw = (w / 2 + 0.2) * (1 - open * 0.55), ch = h + 0.26, pg = new THREE.PlaneGeometry(cw, ch, 48, 8), p = pg.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), fold = Math.sin((x / cw) * Math.PI * 9) * 0.035 * (1 + (ch / 2 - y) * 0.25); p.setZ(i, fold); }
     pg.computeVertexNormals();
-    return { frameGeo, sill: rb(w + 0.3, 0.05, 0.2, 0.015), rod: new THREE.CylinderGeometry(0.014, 0.014, w + 0.7, 12), fin: new THREE.SphereGeometry(0.03, 12, 8), curtain: pg, cw, ch };
+    return { frameGeo, sill: rb(w + 0.3, 0.05, 0.2, 0.015), rod: new THREE.CylinderGeometry(0.014, 0.014, w + 0.7, 12), fin: new THREE.SphereGeometry(0.03, 12, 8), bracket: new THREE.CylinderGeometry(0.009, 0.009, 0.18, 10), curtain: pg, cw, ch };
   }, [w, h, open]);
   return (
     <group position={pos}>
       <Mesh geo={g.frameGeo}><meshStandardMaterial color={frame} roughness={0.45} /></Mesh>
       <Mesh geo={g.sill} pos={[0, -h / 2 - b - 0.02, 0.06]}><meshStandardMaterial color={frame} roughness={0.4} /></Mesh>
-      <Mesh geo={g.rod} pos={[0, h / 2 + 0.2, 0.12]} rot={[0, 0, Math.PI / 2]}><meshStandardMaterial color="#B08A3A" roughness={0.25} metalness={0.8} /></Mesh>
-      {[-1, 1].map((k) => <Mesh key={k} geo={g.fin} pos={[k * (w / 2 + 0.35), h / 2 + 0.2, 0.12]}><meshStandardMaterial color="#B08A3A" roughness={0.25} metalness={0.8} /></Mesh>)}
-      {[-1, 1].map((k) => <group key={`c${k}`} position={[0, h / 2 + 0.2, 0.1]} rotation={[0.035 * Math.sin(f / 38 + k), 0, 0.012 * Math.sin(f / 51 + k * 2)]}>   {/* a breeze through the window */}
+      <Mesh geo={g.rod} pos={[0, h / 2 + 0.2, 0.15]} rot={[0, 0, Math.PI / 2]}><meshStandardMaterial color="#B08A3A" roughness={0.25} metalness={0.8} /></Mesh>
+      {[-1, 1].map((k) => <Mesh key={`b${k}`} geo={g.bracket} pos={[k * (w / 2 + 0.3), h / 2 + 0.2, 0.06]} rot={[Math.PI / 2, 0, 0]}><meshStandardMaterial color="#B08A3A" roughness={0.25} metalness={0.8} /></Mesh>)}
+      {[-1, 1].map((k) => <Mesh key={k} geo={g.fin} pos={[k * (w / 2 + 0.35), h / 2 + 0.2, 0.15]}><meshStandardMaterial color="#B08A3A" roughness={0.25} metalness={0.8} /></Mesh>)}
+      {[-1, 1].map((k) => <group key={`c${k}`} position={[0, h / 2 + 0.2, 0.145]} rotation={[0.035 * Math.sin(f / 38 + k), 0, 0.012 * Math.sin(f / 51 + k * 2)]}>   {/* a breeze through the window */}
         <Mesh geo={g.curtain} pos={[k * (w / 2 + 0.2 - g.cw / 2), -g.ch / 2, 0]} edges={false}><PMat kind="fabric" base={curtain} sheen={curtain} side={THREE.DoubleSide} /></Mesh></group>)}
     </group>
   );

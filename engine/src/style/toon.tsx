@@ -4,7 +4,7 @@
  */
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './roundedBox';
 import { PC } from '../film/quality';
 
 type V3 = [number, number, number];
@@ -30,7 +30,7 @@ export function rbox(w: number, h: number, d: number, r: number) {
   const rr = Math.max(0.001, Math.min(r, Math.min(w, h, d) * 0.49));
   const key = `${w.toFixed(3)}|${h.toFixed(3)}|${d.toFixed(3)}|${rr.toFixed(3)}`;
   let g = rbCache.get(key);
-  if (!g) { g = new RoundedBoxGeometry(w, h, d, 3, rr); rbCache.set(key, g); }
+  if (!g) { g = roundedBox(w, h, d, 3, rr); rbCache.set(key, g); }
   return g;
 }
 

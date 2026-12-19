@@ -125,7 +125,7 @@ function wear(ctx: Ctx, d: CastDesign, col: string, { s, b, h }: Shape, accent: 
   if (g === 'duster') {   // house dress: lace neckline, patch pocket
     scoop(s * 0.74, 0.28, skin);
     for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI; btn(-Math.cos(a) * s * 0.76, h + 0.02 - Math.pow(Math.sin(a), 0.8) * 0.3, 0.048); }
-    pocket(b * 0.45, h * 0.34, 0.26, 0.24);
+    if (!(d as any).noPocket) pocket(b * 0.45, h * 0.34, 0.26, 0.24);
   } else if (g === 'blazer') {
     poly(ctx, [[-s * 0.62, T], [s * 0.62, T], [0, h * 0.3]]); ctx.fillStyle = inner; ctx.fill(); line(ctx, fine);
     for (let i = 0; i < 3; i++) btn(0, h * 0.74 - i * 0.16);
@@ -244,7 +244,7 @@ const OPEN: Record<string, V[]> = {
 };
 const HAIRLINE: Record<string, string> = { side: 'side', spiky: 'side', short: 'short', buzz: 'short', curly: 'swept', bun: 'swept', long: 'centre', bob: 'bob', pomp: 'pomp', bald: 'bald',
   // 2026-12-15 : new styles, same glossy cap
-  receding: 'receding', shaggy: 'short', undercut: 'side', pixie: 'swept', wavy: 'bob', ponytail: 'swept', claw: 'swept', perm: 'swept' };
+  receding: 'receding', shaggy: 'short', undercut: 'side', pixie: 'swept', wavy: 'bob', ponytail: 'swept', claw: 'swept', perm: 'swept', updo: 'swept' };
 const TURNED: Record<string, string> = { bald: 'baldTurned', pomp: 'pompTurned', side: 'sideTurned', spiky: 'sideTurned', undercut: 'sideTurned', short: 'shortTurned', buzz: 'shortTurned', receding: 'shortTurned', shaggy: 'shortTurned' };
 
 function hairShape(ctx: Ctx, style: string, R: number) {
@@ -254,7 +254,7 @@ function hairShape(ctx: Ctx, style: string, R: number) {
     for (let i = 0; i <= N; i++) { const a = -0.62 + (i / N) * A, x = Math.cos(a) * 1.27 * R, y = (Math.sin(a) * 1.12 + 0.07) * R, m = a - A / N / 2; if (i) ctx.quadraticCurveTo(Math.cos(m) * 1.52 * R, (Math.sin(m) * 1.36 + 0.07) * R, x, y); else ctx.moveTo(x, y); }
     ctx.closePath(); return;
   }
-  const bald = style === 'bald', buzz = style === 'buzz', tight = style === 'pixie' || style === 'ponytail' || style === 'claw';
+  const bald = style === 'bald', buzz = style === 'buzz', tight = style === 'pixie' || style === 'ponytail' || style === 'claw' || style === 'updo';
   const rx = bald ? 1.23 : buzz || tight || style === 'receding' ? 1.19 : style === 'wavy' ? 1.42 : style === 'perm' ? 1.32 : 1.26, top = bald ? 0.985 : buzz || tight || style === 'receding' ? 1.04 : style === 'wavy' ? 1.3 : style === 'perm' ? 1.18 : 1.12;
   const low = style === 'long' || style === 'bob' || style === 'wavy' ? -1.02 : style === 'shaggy' ? -0.82 : bald || tight ? -0.52 : -0.68;
   const P = ([[-rx * 0.9, low], [-rx, low * 0.35], [-rx * 0.97, 0.28], [-rx * 0.74, 0.76], [-rx * 0.34, top * 0.97], [0.04, top], [rx * 0.4, top * 0.94], [rx * 0.76, 0.73], [rx * 0.97, 0.26], [rx, low * 0.35], [rx * 0.9, low]] as V[]).map(([x, y]) => [x * R, y * R] as V);
@@ -329,7 +329,7 @@ function hairCap(ctx: Ctx, d: CastDesign, R: number, turn: number, back: boolean
   o.save(); hairShape(o, style, R); o.clip();
   if (style === 'curly') for (let i = 0; i < 34; i++) { const a = i * 2.399, r = 0.45 + 0.8 * Math.sqrt((i % 17) / 17); o.beginPath(); o.arc(Math.cos(a) * r * R * 1.12, (Math.sin(a) * r + 0.08) * R, R * 0.12, 0.4, 3.9); line(o, 0.026, tint(hc, i % 3 ? 0.2 : 0.45)); }
   else if (!bald && style !== 'buzz') {   // grey strands combed from the crown, one thin white edge, dark cuts between the locks
-    const mid = ['long', 'bun', 'wavy', 'perm', 'ponytail', 'claw'].includes(style), cx = mid ? 0 : -0.3;
+    const mid = ['long', 'bun', 'wavy', 'perm', 'ponytail', 'claw', 'updo'].includes(style), cx = mid ? 0 : -0.3;
     const strand = (k: number, r: number, a: number, w: number, c: string) => { path(o, [[(cx + k * a) * R, r * R], [(cx + k * (a + 0.36)) * R, (r - 0.07) * R], [(cx + k * (a + 0.66)) * R, (r - 0.28) * R]]); line(o, w, c); };
     for (const k of mid ? [-1, 1] : [1]) { strand(k, 0.94, 0.16, 0.075, tint(hc, 0.3)); strand(k, 0.8, 0.22, 0.05, tint(hc, 0.24)); strand(k, 1.02, 0.28, 0.024, 'rgba(255,255,255,0.9)'); }
     if (style === 'pomp') for (const j of [0, 1, 2, 3]) { path(o, [[(-0.72 + j * 0.2) * R, (0.8 + j * 0.02) * R], [(-0.5 + j * 0.26) * R, (1.1 + j * 0.02) * R], [(0.0 + j * 0.28) * R, (1.22 - j * 0.04) * R], [(0.5 + j * 0.2) * R, (1.1 - j * 0.1) * R]]); line(o, j % 2 ? 0.03 : 0.05, tint(hc, j % 2 ? 0.42 : 0.24)); }
@@ -356,7 +356,7 @@ function hairCap(ctx: Ctx, d: CastDesign, R: number, turn: number, back: boolean
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LAYER, 0, 0); ctx.restore();
 }
 
-const LADY = (d: CastDesign) => ['long', 'bun', 'bob', 'wavy', 'ponytail', 'claw', 'perm', 'pixie'].includes(d.hair ?? '');
+const LADY = (d: CastDesign) => ['long', 'bun', 'bob', 'wavy', 'ponytail', 'claw', 'perm', 'pixie', 'updo'].includes(d.hair ?? '');
 // ── faces: drawings that swap ────────────────────────────────────────────
 type Eye = 'half' | 'dot' | 'wide' | 'joy' | 'shut';
 type Mouth = 'smile' | 'smirk' | 'flat' | 'frown' | 'small-o' | 'open' | 'grin' | 'teeth' | 'wavy' | 'gasp' | 'plead';
@@ -413,7 +413,13 @@ function drawFace(ctx: Ctx, d: CastDesign, pose: Pose, R: number, skin: string, 
       const dx = lx * 0.03; ctx.beginPath(); ctx.moveTo(dx - r, 0); ctx.lineTo(dx + r, 0); ctx.bezierCurveTo(dx + r, -r * 2.1, dx - r, -r * 2.1, dx - r, 0); ctx.closePath(); ctx.fillStyle = INK; ctx.fill();
       ctx.beginPath(); ctx.moveTo(-r * 1.75, 0); ctx.lineTo(r * 1.75, 0); line(ctx, 0.052); path(ctx, [[-r * 1.1, -r * 2.25], [0, -r * 2.55], [r * 1.2, -r * 2.15]]); line(ctx, 0.018, crease);
     } else if (eye === 'dot') { ctx.beginPath(); ctx.ellipse(lx * 0.035, ly * 0.03 - 0.02, r * 0.75, r * 1.1, 0, 0, TAU); ctx.fillStyle = INK; ctx.fill(); }
-    else if (eye === 'wide') { const w = r * 2.05; dot(ctx, 0, 0, w, INK); dot(ctx, 0, 0, w - 0.042, '#FFFFFF'); dot(ctx, lx * w * 0.4, ly * w * 0.35, r * 0.72 * Math.min(1.5, pose.pupil), INK); path(ctx, [[-r, -r * 2.6], [0.02, -r * 2.8], [r * 1.2, -r * 2.5]]); line(ctx, 0.018, crease); }
+    else if (eye === 'wide') {   // owner 2026-12-18 "creepy eye when shocked": was a black ring + white + a tiny pupil (a target); now a soft oval, a big dark iris and a glint
+      const w = r * 1.45, h = r * 1.85, ov = (x: number, y: number, a: number, b: number, c: string) => { ctx.beginPath(); ctx.ellipse(x, y, a, b, 0, 0, TAU); ctx.fillStyle = c; ctx.fill(); };
+      ov(0, 0, w, h, INK); ov(0, 0, w - 0.026, h - 0.026, '#FFFFFF');
+      const px = lx * w * 0.3, py = ly * h * 0.25 - r * 0.15, pr = r * 1.0 * Math.min(1.3, pose.pupil);
+      ov(px, py, pr, pr * 1.15, INK); dot(ctx, px + pr * 0.35, py + pr * 0.45, pr * 0.3, '#FFFFFF'); dot(ctx, px - pr * 0.3, py - pr * 0.4, pr * 0.13, '#FFFFFF');
+      path(ctx, [[-r, h + r * 0.45], [0.02, h + r * 0.62], [r * 1.2, h + r * 0.4]]); line(ctx, 0.018, crease);
+    }
     else { path(ctx, [[-r * 1.6, -r * 0.55], [-r * 0.8, r * 0.45], [0, r * 0.72], [r * 0.8, r * 0.45], [r * 1.6, -r * 0.55]]); line(ctx, 0.056); }
     if (lash) { ctx.beginPath(); ctx.moveTo(k * r * 2.1, r * 0.5); ctx.lineTo(k * r * 2.9, r * 1.1); ctx.moveTo(k * r * 2.2, 0); ctx.lineTo(k * r * 3.1, r * 0.25); line(ctx, 0.026); }
     const by = eye === 'wide' ? r * 3 : r * 2.1, i = mood === 'angry' ? -0.12 : bi, u = mood === 'angry' ? 0.1 : bo;

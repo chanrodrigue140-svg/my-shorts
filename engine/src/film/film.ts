@@ -20,8 +20,8 @@ export interface WorldProps { f: number; voice?: number[] }
 export interface FilmDef {
   frames: number;
   serye?: boolean;                    // short-drama pacing: hard cuts by default (STORY §3)
-  voice?: string;                     // engine/public/<file>.wav: the film clock; NOT in the video (rules/SOUND.md), make.mjs masters it to out/<film>-voiceover.wav
-  sfx?: string;                       // engine/public/<file>.wav: the video's only audio (effects on a silent bed)
+  voice?: string;                     // engine/public/<file>.wav: the film clock; make.mjs masters it and puts it in the finished video (rules/SOUND.md)
+  sfx?: string;                       // engine/public/<file>.wav: the effects on a silent bed
   preview?: boolean;                  // true while planning: the voice plays inside drafts so timing can be judged
   words?: string;                     // engine/public/<file>.json from tools/voice/align.py (captions)
   mouth?: string;                     // engine/public/<file>.json from tools/voice/mouth_env.py (lip-sync)

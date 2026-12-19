@@ -8,6 +8,7 @@
  */
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { gradientMap } from './toon';
 import { INK, BUILD, LEG_K, drawFace, hairCap, body as drawBody } from './troupe';
 import { drawPrint } from './NexusFigure';
@@ -120,14 +121,22 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
       p.push(new THREE.Vector2((skirt && y < 0.1 ? b.b * 1.06 : b.b) + (b.s * 1.07 - b.b) * Math.pow(u, 1.6), y));
     }
     for (let i = 1; i <= 7; i++) { const a = (i / 7) * Math.PI / 2; p.push(new THREE.Vector2(Math.max(0.001, b.s * 1.07 * Math.cos(a)), b.h - 0.28 + 0.3 * Math.sin(a))); }
-    const g = new THREE.LatheGeometry(p, 48);
-    const X = b.b * 1.35, Y0 = -0.65, Y1 = b.h + 0.4, ps = g.attributes.position, uv = g.attributes.uv;
-    for (let i = 0; i < ps.count; i++) uv.setXY(i, (ps.getX(i) + X) / (2 * X), (ps.getY(i) - Y0) / (Y1 - Y0));
-    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * (Y1 - Y0) / (2 * X));
+    // front half and back half, each with its own drawing: no collar, buttons, pockets or ID on anyone's back
+    const X = b.b * 1.35, Y0 = -0.65, Y1 = b.h + 0.4;
+    const g = mergeGeometries([0, 1].map((side) => {
+      const q = new THREE.LatheGeometry(p, 24, side ? Math.PI / 2 : -Math.PI / 2, Math.PI), ps = q.attributes.position, uv = q.attributes.uv;
+      for (let i = 0; i < ps.count; i++) uv.setXY(i, ((ps.getX(i) + X) / (2 * X) + side) / 2, (ps.getY(i) - Y0) / (Y1 - Y0));
+      return q;
+    }));
+    const cv = document.createElement('canvas'); cv.width = 2048; cv.height = Math.round(1024 * (Y1 - Y0) / (2 * X));
     const ctx = cv.getContext('2d')!; ctx.fillStyle = color; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.save(); ctx.translate(cv.width / 2, cv.height * Y1 / (Y1 - Y0)); ctx.scale(cv.width / (2 * X), -cv.width / (2 * X));
-    drawBody(ctx, d, color, b, '#F2C230', skin, false, () => { if (d.print) drawPrint(ctx, d.print, d.printColor ?? '#FFFFFF', b.b * 2, b.h); });
-    ctx.restore();
+    const plain = { ...d, garment: 'back', necklace: undefined, schoolId: undefined, patch: undefined, stain: undefined, pen: undefined, apron: undefined } as unknown as CastDesign;
+    [d, plain].forEach((dd, side) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(side * 1024, 0, 1024, cv.height); ctx.clip();
+      ctx.translate(512 + side * 1024, cv.height * Y1 / (Y1 - Y0)); ctx.scale(1024 / (2 * X), -1024 / (2 * X));
+      drawBody(ctx, dd, color, b, '#F2C230', skin, false, () => { (d as any).ownPrint?.(ctx, b); if (d.print) drawPrint(ctx, d.print, d.printColor ?? '#FFFFFF', b.b * 2, b.h); });
+      ctx.restore();
+    });
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
     return { body: g, bodyTex: tx };
   }, [b, d, color, skin]);
@@ -146,19 +155,31 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
     return { head: g, faceTex: tx, faceCtx: cv.getContext('2d')! };
   }, []);
-  const faceKey = JSON.stringify([P.expression, P.look, P.blink, P.talk, P.face, P.fx, P.pupil, d, skin]);
+  const weep = P.expression === 'crying' || P.expression === 'teary', drip = weep ? Math.floor(t * 8) % 8 : 0;   // tears run in 8 held steps
+  const faceKey = JSON.stringify([drip, P.expression, P.look, P.blink, P.talk, P.face, P.fx, P.pupil, d, skin]);
   useMemo(() => {
     const ctx = faceCtx, W = 1.4 * R;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = skin; ctx.fillRect(0, 0, 1024, 1024);
     ctx.save(); ctx.translate(512, 512); ctx.scale(512 / W, -512 / W);
     drawFace(ctx, d, P, R, skin, 0);
+    if (weep) for (const k of [-1, 1]) {   // wet tracks + a drop running down each cheek
+      const x = k * R * 0.36, y = -R * 0.14;
+      ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(120,200,245,0.75)'; ctx.lineWidth = R * 0.085; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + k * R * 0.05, y - R * 0.42); ctx.stroke();
+      const q = ((drip + (k > 0 ? 4 : 0)) % 8) / 8, dy = y - R * (0.08 + 0.4 * q), s = R * 0.085;
+      ctx.beginPath(); ctx.moveTo(x, dy + s * 1.8); ctx.quadraticCurveTo(x + s * 1.6, dy - s, x, dy - s * 1.1); ctx.quadraticCurveTo(x - s * 1.6, dy - s, x, dy + s * 1.8); ctx.closePath();
+      ctx.fillStyle = '#BFE7FA'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 0.022; ctx.stroke();
+    }
+    if ((d as any).faceShadow) {   // a face kept in shadow (someone not shown): the features are hidden, the light stops at the chin with a clean cel edge
+      const c = new THREE.Color(skin).lerp(new THREE.Color('#1E1A3A'), 0.93).getStyle();
+      ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-W, W); ctx.lineTo(W, W); ctx.lineTo(W, -R * 0.3); ctx.quadraticCurveTo(R * 0.2, -R * 0.72, -W, -R * 0.62); ctx.closePath(); ctx.fill();
+    }
     hairCap(ctx, d, R, 0, false);
     ctx.restore();
     ctx.fillStyle = d.hair === 'bald' || d.hair === 'none' ? skin : hairC; ctx.fillRect(0, 0, 40, 40);   // the back of the skull
     faceTex.needsUpdate = true;
   }, [faceKey]);
 
-  const H = useMemo(() => buildHair(d.hair ?? 'short', R, d.accent), [d.hair, d.accent]);
+  const H = useMemo(() => buildHair((d as any).hair3 ?? d.hair ?? 'short', R, d.accent), [(d as any).hair3, d.hair, d.accent]);
   const hTex = hairTex(hairC);
   const hatGeo = useMemo(() => ({ brim: new THREE.CylinderGeometry(R * 2.05, R * 2.1, R * 0.07, 40), crown: new THREE.CylinderGeometry(R * 0.85, R * 1.0, R * 0.6, 32), band: new THREE.CylinderGeometry(R * 1.01, R * 1.02, R * 0.16, 32) }), []);
   const ball = useMemo(() => new THREE.SphereGeometry(0.12, 20, 14), []);
@@ -209,16 +230,16 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
           {inHandR && <group position={arms[1].hd} scale={1 / k}>{inHandR}</group>}
           <group position={[0, b.h + R * 0.78 - 0.02, 0.02]} rotation={[0, 0, -(P.headTilt ?? 0) - (P.lean ?? 0) * 0.3]}>
             {/* 3D hair (hair3d.ts): the cap + top locks ride the head, the long locks and the tail swing on the hair spring; a breeze keeps it alive */}
-            {H.shell && <Part geo={H.shell} color={hairC} ink={0.03} />}
-            {H.curls && <Part geo={H.curls} color={hairC} map={hTex} ink={0.022} />}
+            {H.shell && <Part geo={H.shell} color={hairC} ink={0.02} />}
+            {H.curls && <Part geo={H.curls} color={hairC} map={hTex} ink={0.014} />}
             <group position={[0, R * 0.9, 0]} rotation={[hairBob * 0.4, 0, hairSwing * 0.15 + Math.sin(t * 1.7) * 0.006]}>
-              {H.top && <group position={[0, -R * 0.9, 0]}><Part geo={H.top} color={hairC} map={hTex} ink={0.022} /></group>}
+              {H.top && <group position={[0, -R * 0.9, 0]}><Part geo={H.top} color={hairC} map={hTex} ink={0.014} /></group>}
             </group>
             <group position={[0, R * 0.9, 0]} rotation={[hairBob * 1.5 + Math.sin(t * 1.3) * 0.012, 0, hairSwing * 0.6 + Math.sin(t * 1.1 + 1) * 0.015]}>
-              {H.back && <group position={[0, -R * 0.9, 0]}><Part geo={H.back} color={hairC} map={hTex} ink={0.022} /></group>}
+              {H.back && <group position={[0, -R * 0.9, 0]}><Part geo={H.back} color={hairC} map={hTex} ink={0.014} /></group>}
             </group>
             <group position={H.tailPivot.toArray()} rotation={[hairBob * 4 + Math.sin(t * 1.4) * 0.04, 0, hairSwing * 1.6 + Math.sin(t * 1.2) * 0.05]}>
-              {H.tail && <group position={H.tailPivot.clone().negate().toArray()}><Part geo={H.tail} color={hairC} map={hTex} ink={0.022} /></group>}
+              {H.tail && <group position={H.tailPivot.clone().negate().toArray()}><Part geo={H.tail} color={hairC} map={hTex} ink={0.014} /></group>}
             </group>
             {H.extras.map((e, i) => <Part key={i} geo={e.geo} color={e.color || hairC} map={e.color ? undefined : hTex} ink={0.025} />)}
             <Part geo={head} color={skin} map={faceTex} ink={0.05} />

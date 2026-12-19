@@ -6,7 +6,7 @@
  */
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './roundedBox';
 import { useCanvasTex } from './toon';
 import { continueRender, delayRender, staticFile } from 'remotion';
 import { Glow } from './kit';
@@ -14,7 +14,7 @@ import { PMat, Edges } from './furniture';
 import { PC } from '../film/quality';
 
 type V3 = [number, number, number];
-const rb = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, Math.min(w, h, d) * 0.49));
+const rb = (w: number, h: number, d: number, r: number) => roundedBox(w, h, d, 3, Math.min(r, Math.min(w, h, d) * 0.49));
 const lathe = (pts: [number, number][], seg = 28) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
 const M: React.FC<{ geo: THREE.BufferGeometry; pos?: V3; rot?: V3; edges?: boolean; children: React.ReactNode }> = ({ geo, pos, rot, edges = true, children }) => (
   <group position={pos} rotation={rot}><mesh geometry={geo} castShadow receiveShadow>{children}</mesh>{edges && <Edges geo={geo} />}</group>
@@ -100,13 +100,15 @@ export const Monitor: React.FC<{ pos: V3; f: number; rotY?: number; w?: number; 
 /** an office/gaming chair: seat, curved back, armrests, a gas lift and a five-star base on wheels; faces +z */
 export const DeskChair: React.FC<{ pos: V3; rotY?: number; color?: string; seatH?: number }> = ({ pos, rotY = 0, color = '#2E2E3A', seatH = 0.48 }) => {
   const dy = seatH - 0.48;
-  const g = useMemo(() => ({ seat: rb(0.5, 0.1, 0.48, 0.05), back: rb(0.46, 0.62, 0.08, 0.06), arm: rb(0.05, 0.04, 0.3, 0.015), post: new THREE.CylinderGeometry(0.03, 0.03, 0.36, 10), leg: rb(0.3, 0.03, 0.05, 0.012), wheel: new THREE.SphereGeometry(0.03, 10, 8) }), []);
+  const g = useMemo(() => ({ seat: rb(0.5, 0.1, 0.48, 0.05), back: rb(0.46, 0.62, 0.08, 0.06), arm: rb(0.05, 0.04, 0.3, 0.015), armPost: rb(0.03, 0.18, 0.05, 0.01), bar: rb(0.12, 0.3, 0.02, 0.008), post: new THREE.CylinderGeometry(0.03, 0.03, 0.36, 10), leg: rb(0.3, 0.03, 0.05, 0.012), wheel: new THREE.SphereGeometry(0.03, 10, 8) }), []);
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
       <M geo={g.seat} pos={[0, 0.48 + dy, 0]}><PMat kind="fabric" base={color} /></M>
       <M geo={g.back} pos={[0, 0.86 + dy, -0.24]} rot={[-0.12, 0, 0]}><PMat kind="fabric" base={color} seed={3} /></M>
       {[-1, 1].map((k) => <M key={k} geo={g.arm} pos={[k * 0.25, 0.66 + dy, 0]}><meshStandardMaterial color="#1A1A1E" roughness={0.5} /></M>)}
-      <M geo={g.post} pos={[0, 0.28 + dy / 2, 0]} edges={false}><meshStandardMaterial color="#888" metalness={0.8} roughness={0.25} /></M>
+      {[-1, 1].map((k) => <M key={`p${k}`} geo={g.armPost} pos={[k * 0.25, 0.57 + dy, 0]}><meshStandardMaterial color="#1A1A1E" roughness={0.5} /></M>)}
+      <M geo={g.bar} pos={[0, 0.58 + dy, -0.255]}><meshStandardMaterial color="#1A1A1E" roughness={0.5} /></M>
+      <mesh geometry={g.post} position={[0, 0.28 + dy / 2, 0]} scale={[1, 1 + dy / 0.36, 1]} castShadow><meshStandardMaterial color="#888" metalness={0.8} roughness={0.25} /></mesh>
       {[0, 1, 2, 3, 4].map((i) => <group key={i} rotation={[0, (i / 5) * Math.PI * 2, 0]}><M geo={g.leg} pos={[0.15, 0.08, 0]}><meshStandardMaterial color="#1A1A1E" roughness={0.4} /></M><mesh geometry={g.wheel} position={[0.29, 0.03, 0]}><meshStandardMaterial color="#111" /></mesh></group>)}
     </group>
   );
@@ -141,8 +143,8 @@ export const LedStrip: React.FC<{ from: V3; to: V3; f: number; hue?: number }> =
 /** a bed: frame, mattress, a rumpled blanket, two pillows; head against -z */
 export const Bed: React.FC<{ pos: V3; rotY?: number; blanket?: string; w?: number }> = ({ pos, rotY = 0, blanket = '#3C6FD6', w = 1.2 }) => {
   const g = useMemo(() => {
-    const bl = new THREE.PlaneGeometry(w + 0.1, 1.5, 24, 24), p = bl.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.sin(x * 9) * 0.02 + Math.sin(y * 7 + x * 3) * 0.025 - Math.max(0, Math.abs(x) - w / 2 + 0.05) * 1.6); }
+    const bl = new THREE.PlaneGeometry(w + 0.1, 1.56, 32, 32), p = bl.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.sin(x * 9) * 0.02 + Math.sin(y * 7 + x * 3) * 0.025 - Math.max(0, Math.abs(x) - w / 2) * 3.2 - Math.max(0, -y - 0.725) * 3); }   // lies over the mattress, falls over both sides and the foot
     bl.computeVertexNormals();
     return { frame: rb(w + 0.1, 0.3, 2.05, 0.03), head: rb(w + 0.1, 0.7, 0.08, 0.03), mat: rb(w, 0.2, 1.95, 0.08), pil: rb(0.45, 0.12, 0.3, 0.06), bl };
   }, [w]);
@@ -152,7 +154,7 @@ export const Bed: React.FC<{ pos: V3; rotY?: number; blanket?: string; w?: numbe
       <M geo={g.head} pos={[0, 0.55, -1.0]}><PMat kind="wood" base="#6A4028" seed={4} /></M>
       <M geo={g.mat} pos={[0, 0.4, 0]} edges={false}><meshStandardMaterial color="#F2EEE6" roughness={0.9} /></M>
       {[-1, 1].map((k) => <M key={k} geo={g.pil} pos={[k * w * 0.24, 0.56, -0.78]} rot={[0.15, 0, 0]} edges={false}><PMat kind="fabric" base="#F6F2EA" /></M>)}
-      <mesh geometry={g.bl} position={[0, 0.52, 0.22]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow><PMat kind="fabric" base={blanket} sheen={blanket} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={g.bl} position={[0, 0.55, 0.25]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow><PMat kind="fabric" base={blanket} sheen={blanket} side={THREE.DoubleSide} /></mesh>
     </group>
   );
 };
@@ -235,8 +237,8 @@ export const WoodChair: React.FC<{ pos: V3; rotY?: number; wood?: string }> = ({
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
       <M geo={g.seat} pos={[0, 0.45, 0]}><PMat kind="wood" base={wood} /></M>
-      {[-1, 1].map((k) => <M key={k} geo={g.post} pos={[k * 0.19, 0.48, -0.18]}><PMat kind="wood" base={wood} seed={2} /></M>)}
-      {[-1, 1].map((k) => <M key={`l${k}`} geo={g.leg} pos={[k * 0.19, 0.22, 0.17]}><PMat kind="wood" base={wood} seed={3} /></M>)}
+      {[-1, 1].map((k) => <M key={k} geo={g.post} pos={[k * 0.19, 0.475, -0.18]}><PMat kind="wood" base={wood} seed={2} /></M>)}
+      {[-1, 1].map((k) => <M key={`l${k}`} geo={g.leg} pos={[k * 0.19, 0.225, 0.17]}><PMat kind="wood" base={wood} seed={3} /></M>)}
       {[0, 1, 2].map((i) => <M key={`s${i}`} geo={g.slat} pos={[0, 0.66 + i * 0.12, -0.18]}><PMat kind="wood" base={wood} seed={5 + i} /></M>)}
     </group>
   );

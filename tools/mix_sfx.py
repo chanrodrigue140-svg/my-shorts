@@ -8,9 +8,10 @@ Usage: python3 tools/mix_sfx.py <voice.wav> <sfx-events.json> <output.wav> <sfx_
 
 sfx-events.json format:
 [
-  {"time": 1.2, "sfx": "whoosh", "volume": 0.6},
-  {"time": 4.8, "sfx": "impact", "volume": 0.8}
+  {"frame": 806, "sfx": "coin", "volume": 1.5, "see": "the coin drops into the jar"}
 ]
+"frame" = the exact frame of the movement (30 fps), from the film code. Optional "start"/"length" (s) = only a part of the recording.
+After a mix: tools/sfx_check.py shows the picture around every sound.
 
 If the library dir has no file for an SFX, a synthesized one is generated
 (numpy: filtered-noise whooshes, pitched thuds, bell partials — not plain beeps).
@@ -25,7 +26,10 @@ from pathlib import Path
 
 import numpy as np
 
+from sfx_real import CATALOG
+
 SR = 44100
+OWN = Path(__file__).resolve().parent.parent / "channel" / "sounds"
 NAMES = ["whoosh", "pop", "impact", "glitch", "ding", "horror_sting", "crowd_gasp",
          "typing", "explosion", "slide_whistle",
          # v4.12
@@ -457,11 +461,25 @@ BANNED = {"crickets", "creak", "door", "squeak", "cheer"}   # cheer = teens shou
 SFX_ONLY_LUFS = -26.0   # the SFX track sits ~10 dB under the -16 LUFS voiceover (tools/voice/vo_master.py), every video
 
 
-def _is_silent(path):
+SFX_PEAK_DB = -10.5     # a track with few sounds is never pushed up until its hits jump out over the voice
+
+
+def _peak(path):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
     import re as _re
     m = _re.findall(r"max_volume:\s+(-?[\d.inf]+) dB", r.stderr)
-    return not m or m[-1] in ("-inf",) or float(m[-1]) < -60
+    return float(m[-1]) if m else float("-inf")
+
+
+def _is_silent(path):
+    return _peak(path) < -60
+
+
+def check_events(events):
+    """every sound belongs to a movement on screen: the exact frame it lands on + what the viewer sees there (rules/SOUND.md)"""
+    for e in events:
+        if "frame" not in e or not e.get("see"):
+            print(f"WARNING {e.get('sfx')} at {e.get('time', e.get('frame'))}: no \"frame\" + \"see\" (which movement makes this sound?). Tie it to the animation or delete it")
 
 
 def mix(voice_path: str, events_path: str, output_path: str, sfx_dir: str):
@@ -470,7 +488,10 @@ def mix(voice_path: str, events_path: str, output_path: str, sfx_dir: str):
     sfx_only = _is_silent(voice_path)   # the YT track: voice is a separate file, this is SFX only
     target = SFX_ONLY_LUFS if sfx_only else -14.0
     post = "lowpass=f=12000," if sfx_only else ""   # real recordings keep their sparkle, no hiss on top
-    generate_sfx_tones(sfx_dir)
+    if sfx_only:
+        check_events(events)
+    else:   # computer-made sounds are only for the old voice+SFX mix
+        generate_sfx_tones(sfx_dir)
 
     inputs = ["-i", voice_path]
     parts, labels = [], ["[0:a]"]
@@ -481,17 +502,23 @@ def mix(voice_path: str, events_path: str, output_path: str, sfx_dir: str):
             continue
         if key in NOISE_BEDS:  # + 2026-12-01: "out of coverage tv or radio sound" = filtered-noise beds
             continue
-        path = Path(sfx_dir).parent / "sfx-real" / f"{key}.wav"   # REAL recordings first (tools/sfx_real.py)
-        if not path.exists() and sfx_only:   # 
-            raise SystemExit(f"{key}: no real recording. Add one to CATALOG in tools/sfx_real.py and run it (computer-made sounds are not used)")
+        path = OWN / f"{key}.wav"   # the user's own sound first (tools/sfx_own.py), then the pack's recordings (tools/sfx_real.py)
+        if not path.exists():
+            path = Path(sfx_dir).parent / "sfx-real" / f"{key}.wav"
+            if sfx_only and (key not in CATALOG or not path.exists()):
+                raise SystemExit(f"{key}: no real recording. Add one with tools/sfx_own.py (.claude/commands/sounds.md); computer-made sounds are not used")
         if not path.exists():
             path = Path(sfx_dir) / f"{key}.wav"
         if not path.exists():
             path = Path(sfx_dir) / "pop.wav"
         vol = ev.get("volume", 0.6) * 0.2  # ≈ -14 dB under voice
-        delay = max(0, int(ev.get("time", 0) * 1000))
+        delay = max(0, int((ev["frame"] / 30 if "frame" in ev else ev.get("time", 0)) * 1000))
+        cut = ""   # "start"/"length" (s): only the part of the recording that fits the movement
+        if "start" in ev or "length" in ev:
+            n = ev.get("length", 30)
+            cut = f"atrim=start={ev.get('start', 0)}:duration={n},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={max(0, n - 0.4)}:d=0.4,"
         inputs += ["-i", str(path)]
-        parts.append(f"[{len(labels)}:a]aresample={SR},adelay={delay}|{delay},volume={vol:.3f}[s{i}]")
+        parts.append(f"[{len(labels)}:a]{cut}aresample={SR},adelay={delay}|{delay},volume={vol:.3f}[s{i}]")
         labels.append(f"[s{i}]")
 
     if parts:
@@ -508,6 +535,8 @@ def mix(voice_path: str, events_path: str, output_path: str, sfx_dir: str):
     m = _re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
     if m:
         gain = target - float(m[-1])
+        if sfx_only and events:
+            gain = min(gain, SFX_PEAK_DB - _peak(output_path))
         if abs(gain) > 0.3:
             tmp = output_path + ".tmp.wav"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", output_path, "-af",

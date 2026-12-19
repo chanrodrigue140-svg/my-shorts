@@ -50,7 +50,7 @@ export interface CastDesign {
   rank?: number;                      // rank chevrons on the upper arm/shoulder (0–3)
   // v3 character detail (dressed humans)
   hair?: 'none' | 'short' | 'side' | 'curly' | 'bun' | 'long' | 'buzz' | 'bald' | 'spiky' | 'bob' | 'pomp'
-    | 'receding' | 'shaggy' | 'undercut' | 'pixie' | 'wavy' | 'ponytail' | 'claw' | 'perm';   // 2026-12-15: troupe only
+    | 'receding' | 'shaggy' | 'undercut' | 'pixie' | 'wavy' | 'ponytail' | 'claw' | 'perm' | 'updo';   // 2026-12-15: troupe only
   catEye?: string; lips?: string; mole?: boolean; stubble?: boolean; goatee?: boolean; eyeBags?: boolean; wrinkles?: boolean; waistBelt?: boolean | string; watch?: boolean | string; bracelet?: boolean | string; stain?: boolean | string; patch?: boolean | string; necklace?: boolean | string; bandAid?: boolean; pen?: boolean | string; smileLines?: boolean;   // caricature marks (flood-control 2026-12-08): thin frame colour, lip colour
   kLogo?: boolean;                    // the mascot mascot: the small playful K badge on the upper chest
   hairColor?: string;

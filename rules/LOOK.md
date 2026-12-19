@@ -97,4 +97,4 @@ Every scene plan sorts its objects into three tiers; detail goes where the camer
 Flicker is judged by eye on the contact sheet (the meter also flags motion blur).
 
 ## 6. Before delivery
-look_check PASS · contact sheet of the final mp4 checked (hook, no giant faces, nobody squeezed, nothing walls the lens, props held) · video has no voice · voiceover WAV + cover + phone copy ready.
+look_check PASS · contact sheet of the final mp4 checked (hook, no giant faces, nobody squeezed, nothing walls the lens, props held) · the voice is inside the video · cover + phone copy ready.

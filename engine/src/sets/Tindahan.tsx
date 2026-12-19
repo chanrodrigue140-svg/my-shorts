@@ -32,7 +32,7 @@ const House: React.FC<{ x: number; color: string; roof: string; rot?: number }> 
   </group>
 );
 
-export const Tindahan: React.FC<{ f: number }> = ({ f }) => (
+export const Tindahan: React.FC<{ f: number; owner?: string }> = ({ f, owner = 'Aling Mila' }) => (
   <>
     {/* never a plain sky: clouds, far hills, a second row of houses and trees above the roofline, more wires */}
     <SkyDome time="day" f={f} />
@@ -62,7 +62,7 @@ export const Tindahan: React.FC<{ f: number }> = ({ f }) => (
     <TBox size={[2.0, 0.08, 0.12]} pos={[0, 2.15, -1.4]} color="#2F8C5A" />
     {Array.from({ length: 11 }, (_, i) => <TCyl key={i} r={0.018} h={1.25} pos={[-0.9 + i * 0.18, 1.52, -1.38]} color="#2F8C5A" />)}
     <Sign text="BAWAL UTANG" pos={[0.62, 1.12, -1.34]} w={0.42} h={0.16} bg="#FFFFFF" fg="#C0302A" border="#C0302A" size={0.55} />
-    <Sign text="SARI-SARI STORE" sub="Tindahan ni Aling Mila" pos={[0, 2.55, -1.42]} w={2.6} h={0.6} bg="#E84A3C" fg="#FFF6DC" border="#7A1E16" size={0.42} />
+    <Sign text="SARI-SARI STORE" sub={`Tindahan ni ${owner}`} pos={[0, 2.55, -1.42]} w={2.6} h={0.6} bg="#E84A3C" fg="#FFF6DC" border="#7A1E16" size={0.42} />
     {/* inside: back wall, shelves of goods, sachet strips, a bulb */}
     <Wall kind="planks" a="#B08458" b="#9A7048" size={[3.2, 3.0]} pos={[0, 1.5, -3.0]} repeat={[3, 2]} />
     <Floor kind="tiles" a="#D9CDB6" b="#C4B79C" size={[3.2, 1.5]} repeat={[3, 2]} pos={[0, 0.005, -2.25]} />

@@ -1,7 +1,7 @@
 /**
  * hair3d — real 3D hair for Person3D (owner 2026-12-16: "don't make it just a flat head").
  * Every style is built from anime LOCKS: tapered, flattened tubes that grow from the crown and lie on the skull, each with its own
- * ink outline (so the clumps read like the drawing's strand lines), a dark root, a glossy shine band and lighter tips.
+ * ink outline (so the clumps read like the drawing's strand lines), a soft root shade, a faint matte sheen and rounded ends (owner 2026-12-18 "looks like plastic": no white glint, locks hug the skull so the head stays round).
  * Fringe, temples, the long curtain, buns, tails and curls are all separate 3D pieces; the drawn hairline on the face stays.
  * Head space = Person3D's head group: skull ellipsoid 1.14R × 0.94R × 0.86R at the origin, +z = the face.
  */
@@ -20,7 +20,7 @@ function lockGeo(pts: THREE.Vector3[], w0: number, flat: number, c: THREE.Vector
   for (let i = 0; i <= N; i++) {
     const t = i / N, p = curve.getPointAt(t), T = curve.getTangentAt(t);
     const out = p.clone().sub(c).normalize(), Nn = out.addScaledVector(T, -out.dot(T)).normalize(), Bn = new THREE.Vector3().crossVectors(T, Nn);
-    const w = Math.max(0.002, w0 * Math.pow(1 - t, 0.8) * (0.82 + 0.32 * Math.sin(Math.PI * t * 0.9)));
+    const w = Math.max(0.002, w0 * (0.35 + 0.65 * smooth(0, 0.14, t)) * Math.sqrt(Math.max(0, 1 - Math.pow(t, 3))) * (0.86 + 0.2 * Math.sin(Math.PI * t * 0.9)));   // owner 2026-12-18 "plastic": rounded tips, no needle shards under the ink
     for (let j = 0; j <= M; j++) {
       const a = (j / M) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
       pos.push(p.x + Bn.x * ca * w + Nn.x * sa * w * flat, p.y + Bn.y * ca * w + Nn.y * sa * w * flat, p.z + Bn.z * ca * w + Nn.z * sa * w * flat);
@@ -35,6 +35,9 @@ function lockGeo(pts: THREE.Vector3[], w0: number, flat: number, c: THREE.Vector
 }
 
 export interface HairGeo { top?: THREE.BufferGeometry; back?: THREE.BufferGeometry; tail?: THREE.BufferGeometry; shell?: THREE.BufferGeometry; curls?: THREE.BufferGeometry; tailPivot: THREE.Vector3; extras: { geo: THREE.BufferGeometry; color: string }[] }
+
+/** a channel's own hair styles, registered from its own file: design.hair3 = the name; returns the pivot the tails swing on */
+export const OWN_HAIR: Record<string, (k: any) => THREE.Vector3> = {};
 
 export function buildHair(style: string, R: number, accent = '#E07A9A'): HairGeo {
   const A = 1.17 * R, B = 0.99 * R, C = 0.91 * R, c = new THREE.Vector3(0, 0.02 * R, -0.03 * R);
@@ -108,6 +111,14 @@ export function buildHair(style: string, R: number, accent = '#E07A9A'): HairGeo
       extras.push({ geo: place(new THREE.TorusGeometry(0.33 * R, 0.05 * R, 8, 24), at(G, 1.04), n), color: accent });   // the coloured tie
       break;
     }
+    case 'updo': {   // 2026-12-18 bridal chignon: swept back to a low side knot behind one ear, a row of pearl pins, two soft strands by the cheeks
+      const G: PA = [1.55, PI - 0.85]; pulled(G); tailPivot = at(G, 1.05);   // low and to one side, so it shows from the front
+      const n = at(G).sub(c).normalize();
+      extras.push({ geo: place(new THREE.SphereGeometry(1, 20, 14), at(G, 1.16), n, new THREE.Vector3(0.52 * R, 0.36 * R, 0.34 * R)), color: '' });   // the knot
+      extras.push({ geo: place(new THREE.TorusGeometry(0.36 * R, 0.1 * R, 10, 24), at(G, 1.08), n, new THREE.Vector3(1.2, 0.8, 1)), color: '' });   // the roll round it
+      for (const k of [-2, -1, 0, 1, 2]) extras.push({ geo: new THREE.SphereGeometry(0.065 * R, 10, 8).translate(...at([1.3 + Math.abs(k) * 0.08, PI - 0.85 + k * 0.22], 1.12).toArray()), color: accent });   // pearl pins
+      break;
+    }
     case 'ponytail': case 'claw': {
       const G: PA = style === 'ponytail' ? [0.75, PI] : [1.0, PI]; pulled(G);
       const g0 = at(G, 1.04), n = g0.clone().sub(c).normalize(); tailPivot = g0.clone();
@@ -121,7 +132,8 @@ export function buildHair(style: string, R: number, accent = '#E07A9A'): HairGeo
       }
       break;
     }
-    default: shortCut({ sweep: style === 'short' ? 0.25 : 0.35 });   // short, and any style without its own cut
+    default: if (OWN_HAIR[style]) { tailPivot = OWN_HAIR[style]({ R, c, at, place, pulled, L, extras, accent }); break; }
+      shortCut({ sweep: style === 'short' ? 0.25 : 0.35 });   // short, and any style without its own cut
   }
 
   // build the locks (lerp + normalise between the control directions, lift off the skull, flick the tips, fall past the head)
@@ -135,7 +147,7 @@ export function buildHair(style: string, R: number, accent = '#E07A9A'): HairGeo
         const t = i / 12, s = t * (D.length - 1), k = Math.min(D.length - 2, Math.floor(s));
         const u = D[k].clone().lerp(D[k + 1], s - k).normalize();
         if (l.wave) u.applyAxisAngle(new THREE.Vector3(0, 1, 0), l.wave * Math.sin(t * PI * 3));
-        const out = 1.03 + (l.lift ?? 0.05) * Math.sin(PI * Math.min(1, t * 1.15)) + (l.flick ?? 0) * t * t * t;
+        const out = 1.055 + (l.lift ?? 0.05) * 0.55 * Math.sin(PI * Math.min(1, t * 1.15)) + (l.flick ?? 0) * t * t * t;
         const p = onSkull(u).multiplyScalar(out).add(c);
         if (l.fall) { const f = l.fall * smooth(0.5, 1, t); p.y -= f; p.z -= f * 0.3; const sp = 1 + 0.12 * f / R; p.x *= sp; }
         pts.push(p);
@@ -145,7 +157,7 @@ export function buildHair(style: string, R: number, accent = '#E07A9A'): HairGeo
   }
   const m = (a: THREE.BufferGeometry[]) => (a.length ? mergeGeometries(a) ?? undefined : undefined);
   const res: HairGeo = { top: m(groups.top), back: m(groups.back), tail: m(groups.tail), extras, tailPivot };
-  if (shellTop > 0) { const g = new THREE.SphereGeometry(1, 48, 24, 0, PI * 2, 0, shellTop); g.scale(1.16 * R, 0.98 * R, 0.8 * R); g.translate(0, 0.05 * R, -0.2 * R); res.shell = g; }   // set back so the face stays clear
+  if (shellTop > 0) { const g = new THREE.SphereGeometry(1, 48, 24, 0, PI * 2, 0, shellTop); g.scale(1.12 * R, 0.96 * R, 0.8 * R); g.translate(0, 0.05 * R, -0.2 * R); res.shell = g; }   // set back so the face stays clear
   if (curl) {   // a cloud of curls over the cap (spheres on a golden spiral), the face kept clear
     const balls: THREE.BufferGeometry[] = [], n = Math.round(2.6 / (curl * curl));
     for (let i = 0; i < n; i++) {
@@ -171,12 +183,11 @@ export function hairTex(color: string) {
   const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)), lum = (rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11) / 255;
   const lifted = lum < 0.13 ? rgb.map((v) => v + (0.13 - lum) * 255) : rgb;   // black hair still reads as hair under the shine
   const sh = (k: number) => 'rgb(' + lifted.map((v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)).join(',') + ')';
-  const mid = sh(0), g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, sh(-0.45)); g.addColorStop(0.25, mid); g.addColorStop(0.8, mid); g.addColorStop(1, sh(0.12));
+  const mid = sh(0), g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, sh(-0.3)); g.addColorStop(0.25, mid); g.addColorStop(0.8, mid); g.addColorStop(1, sh(0.12));
   x.fillStyle = g; x.fillRect(0, 0, 256, 64);
-  const hi = x.createLinearGradient(0, 0, 256, 0); hi.addColorStop(0.2, 'rgba(255,255,255,0)'); hi.addColorStop(0.34, sh(0.5)); hi.addColorStop(0.46, sh(0.3)); hi.addColorStop(0.58, 'rgba(255,255,255,0)');
+  const hi = x.createLinearGradient(0, 0, 256, 0); hi.addColorStop(0.2, 'rgba(255,255,255,0)'); hi.addColorStop(0.36, sh(0.16)); hi.addColorStop(0.48, sh(0.08)); hi.addColorStop(0.58, 'rgba(255,255,255,0)');
   x.fillStyle = hi; x.fillRect(0, 34, 256, 24);   // outer side of the tube (v 0.1–0.45)
-  x.fillStyle = 'rgba(255,255,255,0.95)'; x.fillRect(80, 44, 30, 4); x.fillRect(150, 50, 10, 2);   // the white glint
-  for (let i = 0; i < 9; i++) { x.strokeStyle = i % 3 ? sh(-0.5) : sh(0.2); x.lineWidth = 1.2; x.beginPath(); const y = 4 + i * 6.5; x.moveTo(20, y); x.quadraticCurveTo(140, y + 2, 250, y - 1); x.stroke(); }
+  for (let i = 0; i < 9; i++) { x.strokeStyle = i % 3 ? sh(-0.25) : sh(0.08); x.lineWidth = 1.0; x.beginPath(); const y = 4 + i * 6.5; x.moveTo(20, y); x.quadraticCurveTo(140, y + 2, 250, y - 1); x.stroke(); }
   t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; texCache.set(color, t);
   return t;
 }

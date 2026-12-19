@@ -40,7 +40,7 @@ export type NexusExpression =
   | 'smug'
   | 'deadpan'
   | 'thinking'
-  | 'laughing'
+  | 'happy' | 'laughing'
   | 'panic'
   | 'proud'
   | 'embarrassed'
@@ -1213,7 +1213,7 @@ export function poseFromTrack(track: Track, frame: number, fps: number, dist: nu
     const t = frame / fps, mood = cb.mood ?? 'calm';
     const env = clamp01(Math.min((frame - cb.f + 1) / 3, (cb.say + 4 - frame) / 4));
     const ph = 2 * Math.PI * (4.4 * t + 0.18 * Math.sin(2 * Math.PI * 1.1 * t));
-    const held = frame - (frame % 2), v = track.voice?.[held];   // each mouth drawing is held 2 frames // real lip-sync when the film loaded the voice envelope; else the syllable flap
+    const held = Math.floor(frame / 2) * 2, v = track.voice?.[held];   // each mouth drawing is held 2 frames // real lip-sync when the film loaded the voice envelope; else the syllable flap
     const syl = v !== undefined ? v : Math.pow(Math.max(0, Math.sin(2 * Math.PI * 4.4 * held / fps)), 0.8) * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(held / fps * 7.3)));
     const open = clamp01(syl * (mood === 'shout' ? 1.15 : mood === 'angry' ? 0.95 : 0.85)) * env;
     pose.talk = { open, mood };

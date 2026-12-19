@@ -4,14 +4,14 @@ Order when two lines clash: the user's own words, channel/PROFILE.md, this file,
 ## The 10 non-negotiables
 1. **Actions, not faces.** Every story event is ACTED on screen (setup → action → result → reaction) with real logic and physics. A shocked face is never the beat. → STORY
 2. **One smooth guided story.** The camera travels through the 3D world. Shots join by a soft dissolve while the camera keeps moving; a hard cut is the exception. No super zooms, no whoosh transitions. → STORY
-3. **No voice pauses, no rush.** The film runs on the raw voice. One visual phrase spans several sentences; only 1–2 hit words per scene are synced. → STORY §0, SOUND
+3. **Natural voice pauses, no dead air, no rush.** Never strip the breaths out of the voice (SOUND §1). The film runs on the raw voice. One visual phrase spans several sentences; only 1–2 hit words per scene are synced. → STORY §0, SOUND
 4. **Room to breathe.** Nobody squeezed, nobody huge in the foreground, the camera never in the actors' path. → STORY
 5. **No pops, no flicker.** Nobody appears out of nowhere; flicker is fixed at the source, never masked. → LOOK
 6. **2D paper characters in a 3D world, always lit.** Nobody looks at the camera. Smooth motion on every frame. Hands hold every prop; characters are brighter than the set in every light. → CHARACTERS
 7. **Rich, detailed, clean worlds**, true to the place and time of the story. No HDRIs. → LOOK, WORLD
 8. **Hook in under 2 s.** Frame 0 = the hook shown literally and big, mid-action. → STORY
 9. **Few, clear sounds on story beats, no music.** → SOUND
-10. **Every video ships with:** the mp4 (no voice inside), the voice as its own WAV, a cover that doesn't look AI-made, and a phone copy if it is over 30 MB. → PIPELINE §5
+10. **Every video ships with:** the mp4 with the voice inside (ready to post), a cover that doesn't look AI-made, and a phone copy if it is over 30 MB. → PIPELINE §5
 
 ## Working with the user
 - They may not be technical. Few messages, short, plain, in the language they chat in. Never ask about technical settings.

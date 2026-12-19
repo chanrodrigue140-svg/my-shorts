@@ -190,7 +190,7 @@ export function chunkWords(words: Word[]) {
 }
 
 /** mode 'chunk' = 1–3 words (default) · 'single' = one word at a time, lowercase as spoken (story/history style). */
-export const Captions: React.FC<{ words: Word[]; fps: number; y?: number; mode?: 'chunk' | 'single'; size?: number }> = ({ words, fps, y = 0.69, mode = 'chunk', size = 72 }) => {
+export const Captions: React.FC<{ words: Word[]; fps: number; y?: number; mode?: 'chunk' | 'single'; size?: number }> = ({ words, fps, y = 0.69, mode = 'chunk', size = 54 }) => {   // size: owner 2026-12-18 "cc smaller", was 72
   const frame = useCurrentFrame();
   const t = frame / fps;
   const chunks = useMemo(() => (mode === 'single' ? words.map((w) => [w]) : chunkWords(words)), [words, mode]);
@@ -212,7 +212,7 @@ export const Captions: React.FC<{ words: Word[]; fps: number; y?: number; mode?:
           const label = mode === 'single' ? (w.raw ?? w.word).replace(/[;:"“”]/g, '').replace(/’/g, "'") : w.word.replace(/[.,;:"“”]/g, '').replace(/’/g, "'");   // refs 2026-12-14: the word as spoken, its own case and . , ? kept
           return (
             <span key={i} style={{
-              display: 'inline-block', margin: '0 12px', transform: `scale(${s})`, fontFamily: 'Nunito, sans-serif', fontWeight: 900, fontSize: size, fontStyle: 'normal',   // refs captions are upright bold sans
+              display: 'inline-block', textAlign: 'center', margin: '0 12px', transform: `scale(${s})`, fontFamily: 'Nunito, sans-serif', fontWeight: 900, fontSize: size, fontStyle: 'normal',   // refs captions are upright bold sans
               color: '#FFFFFF', WebkitTextStroke: `${size < 60 ? 2 : 3}px #000`, paintOrder: 'stroke fill', lineHeight: 1.05,
               textShadow: size < 60 ? '0 2px 0 #000, 0 0 10px rgba(0,0,0,0.45)' : '0 5px 0 #000, 0 0 18px rgba(0,0,0,0.55)', letterSpacing: '0.01em',
             }}>{label}</span>

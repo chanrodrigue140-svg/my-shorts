@@ -12,18 +12,19 @@ If they only want to change their channel ("questions"), do only Part 2 and Part
 4. Still MISSING afterwards: read the error, fix that one item, run the check again. If a download is blocked by the session's network (npm, PyPI, the Remotion browser or the Whisper model from Hugging Face), tell the user in plain words that the cloud environment needs internet access turned on for those sites (Claude app → the environment's settings → network access), and stop there. Never say setup is done while something is MISSING.
 5. Remotion is free for individuals and companies of up to 3 people; bigger companies need its paid licence (remotion.dev/license). Say this once.
 
-## Part 2. The channel (plain questions, at most 4 at a time, numbered so they can answer "1b 2a")
-If `channel/PROFILE.md` exists, show it in 5 lines and ask what to change; keep the rest.
-Round 1:
-1. "What kind of videos do you want?" Knowledge (true facts and how things work, told as a story) · Relatable stories (made-up stories about everyday life) · something else.
-2. "What should they be about?" Offer 3–4 narrow ideas that fit answer 1 if it is known, otherwise broad ones (history, science, money, animals / family, work, school, love); they can type their own.
-3. "What language is the voice?" English · Tagalog · Spanish · other.
-4. "Where do the stories happen?" Anywhere (changes per video) · their country · another place.
-Round 2:
-5. "What mood?" Funny · Serious and interesting · Heartfelt · A mix.
-6. "How long?" About 60 seconds · 60–90 seconds · up to 3 minutes.
-7. "What is your channel called?" They type it, or "not yet".
-8. "Anything we should never make?" (politics, religion, scary things, nothing special).
+## Part 2. The channel (question form)
+Ask every question with the AskUserQuestion tool (the multiple-choice form), never as plain chat text. Up to 4 questions per form. Each one is short, has a header of at most 12 characters and 2–4 short option labels. The form adds an "Other" box for typed answers by itself, so never add an "Other" option. Use multiSelect only where it says so. Only if that tool is not available: ask the same questions as plain text, numbered with lettered options, so they can answer "1b 2a".
+If `channel/PROFILE.md` exists, show it in 5 lines, then one form: "What do you want to change?" (multiSelect) Video kind · Topic · Voice language · Mood and length. Ask only those questions again; keep the rest.
+Form 1:
+1. Kind: "What kind of videos?" Knowledge (true facts told as a story) · Stories (made-up everyday life).
+2. Language: "Voice language?" English · Tagalog · Spanish.
+3. Place: "Where do stories happen?" Anywhere · My country · Another place.
+4. Mood: "What mood?" Funny · Serious · Heartfelt · A mix.
+Form 2 (after Form 1, because the topic options fit the kind):
+5. Topic: "What about?" 3–4 narrow ideas that fit the kind (knowledge e.g. history · science · money · animals; stories e.g. family · work · school · love).
+6. Length: "How long?" About 60 s · 60–90 s · Up to 3 min.
+7. Name: "Channel name?" Not yet · Pick one for me (they type their own name in Other).
+8. Avoid: "Never make?" (multiSelect) Politics · Religion · Scary things · Nothing special.
 Language: Whisper times the words in most languages; captions always use the script's spelling. Languages with other alphabets (Arabic, Hindi, Japanese, Russian …) are not tested yet: say so honestly.
 
 Write the answers to `channel/PROFILE.md` in exactly the shape of `setup/PROFILE-EXAMPLE.md`. "Format" is `knowledge` or `stories`. For any other kind, pick the closer one as the base, copy it to `formats/<short-name>.md`, adapt it, and use that name.
@@ -35,4 +36,5 @@ Run as a background task: `node engine/make.mjs test_sala stills 20,105` (a few 
 - Setup is finished only when this picture is right. If it isn't, say what failed.
 
 ## Part 4. Finish
+Tell them once, in one line: the pack has its own sounds; for a bigger professional library (free), say "better sounds" any time (`sounds.md`). Optional, so don't start it now.
 Say it is ready in 4 short lines: say "ideas" = video ideas · "write it" = a script · then they record the voice (or make it in a voice app) and send it here · "make the video" = they get the video. Ask if they want their first ideas now; on yes, do `topics.md`.
