@@ -24,10 +24,10 @@ const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
 const ANDOY = CAST.ben;
 const PILAR = CAST.mering;
-const ANDOY_GOWN = { ...ANDOY, design: D({ troupe: 'skinny', hair: 'bald', hairColor: '#ECECEC', spectacles: true, garment: 'polo', wrinkles: true }), color: '#8CB8D8', pants: '#8CB8D8' };
-const PILAR_GOWN = { ...PILAR, design: D({ troupe: 'small', hair: 'bun', hairColor: '#C4C4C8', spectacles: true, garment: 'blouse', print: 'dots', printColor: '#FFFFFF', wrinkles: true }), color: '#E8B0C4', pants: '#E8B0C4' };
-const NURSE1 = { design: D({ troupe: 'standard', hair: 'bun', hairColor: '#2A1E18', garment: 'blouse', collar: true }), skin: '#E0AA80', color: '#F6F6F2', pants: '#F6F6F2', height: 1.5 };
-const NURSE2 = { design: D({ troupe: 'skinny', hair: 'ponytail', hairColor: '#3A2418', garment: 'blouse', collar: true }), skin: '#C89068', color: '#F6F6F2', pants: '#F6F6F2', height: 1.46 };
+export const ANDOY_GOWN = { ...ANDOY, design: D({ troupe: 'skinny', hair: 'bald', hairColor: '#ECECEC', spectacles: true, garment: 'polo', wrinkles: true }), color: '#8CB8D8', pants: '#8CB8D8' };
+export const PILAR_GOWN = { ...PILAR, design: D({ troupe: 'small', hair: 'bun', hairColor: '#C4C4C8', spectacles: true, garment: 'blouse', print: 'dots', printColor: '#FFFFFF', wrinkles: true }), color: '#E8B0C4', pants: '#E8B0C4' };
+export const NURSE1 = { design: D({ troupe: 'standard', hair: 'bun', hairColor: '#2A1E18', garment: 'blouse', collar: true }), skin: '#E0AA80', color: '#F6F6F2', pants: '#F6F6F2', height: 1.5 };
+export const NURSE2 = { design: D({ troupe: 'skinny', hair: 'ponytail', hairColor: '#3A2418', garment: 'blouse', collar: true }), skin: '#C89068', color: '#F6F6F2', pants: '#F6F6F2', height: 1.46 };
 const DOCTOR = { design: D({ troupe: 'standard', hair: 'side', spectacles: true, garment: 'blazer', inner: '#8CB8D8' }), skin: '#E8B890', color: '#F8F8F8', pants: '#3A4A6A', height: 1.6 };
 
 const Tray: React.FC = () => (
@@ -39,7 +39,7 @@ const Tray: React.FC = () => (
 );
 
 /** a hospital bed on wheels (Bed + metal base + wheels) */
-const WardBed: React.FC<{ pos: V3; blanket: string }> = ({ pos, blanket }) => (
+export const WardBed: React.FC<{ pos: V3; blanket: string }> = ({ pos, blanket }) => (
   <group position={pos}>
     <group position={[0, 0.08, 0]}><Bed pos={[0, 0, 0]} blanket={blanket} w={0.95} /></group>
     {[[-0.42, -0.9], [0.42, -0.9], [-0.42, 0.9], [0.42, 0.9]].map(([x, z], i) => <TCyl key={i} r={0.045} h={0.04} pos={[x, 0.045, z]} rot={[0, 0, PI / 2]} color="#2A2A30" />)}
