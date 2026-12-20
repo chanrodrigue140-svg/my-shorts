@@ -47,10 +47,10 @@ const WardBed: React.FC<{ pos: V3; blanket: string }> = ({ pos, blanket }) => (
   </group>
 );
 
-const World: React.FC<WorldProps> = ({ f, voice }) => {
+export const World: React.FC<WorldProps> = ({ f, voice }) => {
   // ───── HOOK, OSPITAL DAY (0–133): Lola's bed is wheeled away from Lolo's ─────
   if (f < 133) {
-    const lolaBed = keys3(f, [[0, [-0.7, 0, -1.2]], [120, [-0.9, 0, 1.6]]]);
+    const lolaBed = keys3(f, [[0, [-0.6, 0, -1.25]], [125, [-1.7, 0, 0.9]]]);
     return (
       <>
         <Ospital f={f} furnish={false} />
@@ -137,7 +137,7 @@ const S = (f: number, pos: V3, target: V3, fov: number, to?: [V3, V3, number?], 
   ({ f, from: { pos, target, fov }, ...(to ? { to: { pos: to[0], target: to[1], fov: to[2] ?? fov } } : {}), ...(trans ? { trans } : {}) });
 
 const shots: Shot[] = [
-  S(0, [2.0, 1.35, 1.3], [-0.1, 0.9, -0.6], 60, [[1.8, 1.3, 1.6], [-0.4, 0.9, 0.0]]),                       // hook: her bed rolls away, he reaches after her
+  S(0, [1.3, 1.3, 1.7], [-0.3, 0.9, -0.7], 62, [[1.1, 1.2, 1.2], [0.4, 0.95, -1.0], 54]),                       // hook: her bed rolls away, he reaches after her
   S(133, [0.15, 1.15, 1.9], [0.15, 0.85, -0.95], 56, [[0.15, 1.05, 1.4], [0.15, 0.85, -0.95], 50]),          // 65 years: the two of them on the sofa
   S(383, [1.5, 1.2, 1.2], [-0.1, 0.75, -0.5], 54, [[1.3, 1.15, 1.0], [0.0, 0.8, -0.6]]),                    // his morning coffee, two spoons of sugar
   S(620, [0.2, 1.2, 1.9], [0.15, 1.0, -0.3], 56, [[0.2, 1.15, 1.6], [0.15, 1.0, -0.3]]),                    // one night: they both fall sick
