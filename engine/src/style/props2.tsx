@@ -1,11 +1,12 @@
 /**
  * props2.tsx — more multi-part props (rules/threejs_environment_master.md §4):
- * Monitor (a live editing-app screen), DeskChair, RingLight, LedStrip, Bed, BookShelf (InstancedMesh books), Poster,
+ * Monitor (a live editing-app screen), DeskChair, RingLight, LedStrip, Bed, BookShelf (bound books with printed spines), Poster,
  * Rice/plate/bowl/pot/pitcher table setting (Lathe) with steam, HangingLamp (Tube cord + Lathe shade), WoodChair,
  * MarketStall (frame + striped tarpaulin + crates of fruit as InstancedMesh + price signs), Banderitas (Tube string + flags).
  */
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { roundedBox } from './roundedBox';
 import { useCanvasTex } from './toon';
 import { continueRender, delayRender, staticFile } from 'remotion';
@@ -142,6 +143,18 @@ export const LedStrip: React.FC<{ from: V3; to: V3; f: number; hue?: number }> =
 
 /** a bed: frame, mattress, a rumpled blanket, two pillows; head against -z */
 export const Bed: React.FC<{ pos: V3; rotY?: number; blanket?: string; w?: number }> = ({ pos, rotY = 0, blanket = '#3C6FD6', w = 1.2 }) => {
+  // a patchwork quilt in shades of the blanket colour: plain, dotted, striped and checked patches with stitched seams
+  const quilt = useCanvasTex(1024, 1024, (c) => {
+    const sh = (h: number, l: number) => '#' + new THREE.Color(blanket).offsetHSL(h, -0.05, l).getHexString(), cols = [sh(0, 0), sh(0.04, 0.12), sh(-0.05, -0.08), '#EFE6D2', sh(0.08, 0.04)], S = 128;
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      const i = (x * 3 + y * 5 + ((x * y) % 3)) % 5, X = x * S, Y = y * S, ink = i === 3 ? cols[0] : '#EFE6D2'; c.fillStyle = cols[i]; c.fillRect(X, Y, S, S); c.fillStyle = ink; c.globalAlpha = 0.55;
+      const p = (x + y * 3) % 4;
+      if (p === 1) for (let k = 0; k < 9; k++) { c.beginPath(); c.arc(X + 24 + (k % 3) * 40, Y + 24 + Math.floor(k / 3) * 40, 8, 0, 7); c.fill(); }
+      if (p === 2) for (let k = 0; k < 4; k++) c.fillRect(X + 14 + k * 30, Y, 9, S);
+      if (p === 3) for (let k = 0; k < 8; k++) c.fillRect(X + (k % 4) * 32, Y + (Math.floor(k / 4) * 64) + (k % 2) * 32, 32, 32);
+      c.globalAlpha = 1; c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 3; c.setLineDash([12, 9]); c.strokeRect(X + 8, Y + 8, S - 16, S - 16); c.setLineDash([]); c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = 4; c.strokeRect(X, Y, S, S);
+    }
+  }, [blanket]);
   const g = useMemo(() => {
     const bl = new THREE.PlaneGeometry(w + 0.1, 1.56, 32, 32), p = bl.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.sin(x * 9) * 0.02 + Math.sin(y * 7 + x * 3) * 0.025 - Math.max(0, Math.abs(x) - w / 2) * 3.2 - Math.max(0, -y - 0.725) * 3); }   // lies over the mattress, falls over both sides and the foot
@@ -154,26 +167,70 @@ export const Bed: React.FC<{ pos: V3; rotY?: number; blanket?: string; w?: numbe
       <M geo={g.head} pos={[0, 0.55, -1.0]}><PMat kind="wood" base="#6A4028" seed={4} /></M>
       <M geo={g.mat} pos={[0, 0.4, 0]} edges={false}><meshStandardMaterial color="#F2EEE6" roughness={0.9} /></M>
       {[-1, 1].map((k) => <M key={k} geo={g.pil} pos={[k * w * 0.24, 0.56, -0.78]} rot={[0.15, 0, 0]} edges={false}><PMat kind="fabric" base="#F6F2EA" /></M>)}
-      <mesh geometry={g.bl} position={[0, 0.55, 0.25]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow><PMat kind="fabric" base={blanket} sheen={blanket} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={g.bl} position={[0, 0.55, 0.25]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow><meshPhysicalMaterial map={quilt} roughness={0.92} sheen={0.6} sheenColor={blanket} side={THREE.DoubleSide} /></mesh>
     </group>
   );
 };
 
 /** a wall shelf of books (InstancedMesh), each book its own colour, height and tilt; faces +z */
+/** one drawing for every book: cell 0 = page edges, the rest = cloth and paper spines with bands and a title */
+const TITLES = ['ATLAS', 'STORIES', 'THE SEA', 'RECIPES', 'HISTORY', 'GARDEN', 'SCIENCE', 'POEMS', 'MYSTERY', 'TRAVEL', 'MUSIC', 'LETTERS', 'THE STARS', 'ANIMALS', 'OLD TALES', 'HOME'];
+const COVERS = ['#A8322C', '#2F5F8F', '#E0B040', '#3F7248', '#6E4A86', '#E6DCC2', '#2B2E3A', '#C8743A', '#1F6E6A', '#8A4A32', '#C98A94', '#4A5568', '#B8463A', '#7A8A4A', '#5A2E36', '#D8C49A'];
+let bookTex: THREE.CanvasTexture | null = null;
+function bookAtlas() {
+  if (bookTex) return bookTex;
+  const cv = document.createElement('canvas'); cv.width = 17 * 120; cv.height = 640; const g = cv.getContext('2d')!;
+  g.fillStyle = '#F1E7CF'; g.fillRect(0, 0, 120, 640); for (let i = 0; i < 40; i++) { g.fillStyle = i % 3 ? 'rgba(150,120,80,0.22)' : 'rgba(110,80,50,0.4)'; g.fillRect(i * 3, 0, 1, 640); }
+  COVERS.forEach((c, i) => {
+    const x = (i + 1) * 120, light = new THREE.Color(c).getHSL({ h: 0, s: 0, l: 0 }).l > 0.45, gold = light ? '#4A2E22' : '#EBCB78', k = i % 4;
+    g.save(); g.beginPath(); g.rect(x, 0, 120, 640); g.clip(); g.fillStyle = c; g.fillRect(x, 0, 120, 640);
+    for (let j = 0; j < 320; j++) { g.fillStyle = j % 2 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.07)'; g.fillRect(x + (j * 37) % 120, (j * 211) % 640, 2, 14); }   // cloth weave
+    g.fillStyle = gold;
+    if (k === 0) for (const y of [40, 54, 572, 586]) g.fillRect(x, y, 120, 6);                                  // double gold lines
+    if (k === 1) { g.fillStyle = light ? '#A8322C' : '#F1E7CF'; g.fillRect(x, 150, 120, 340); }                   // a paper label
+    if (k === 2) for (const y of [90, 200, 440, 550]) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(x, y + 12, 120, 6); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(x, y, 120, 12); }   // raised bands
+    if (k === 3) { g.fillRect(x, 0, 120, 60); g.fillRect(x, 580, 120, 60); }                                      // coloured ends
+    g.save(); g.translate(x + 60, 320); g.rotate(Math.PI / 2); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = k === 1 ? (light ? '#F1E7CF' : '#2B2320') : gold;
+    g.font = `900 66px ${k % 2 ? 'Nunito, sans-serif' : 'Georgia, serif'}`; g.fillText(TITLES[i], 0, 4, k === 2 ? 220 : 310); g.restore();
+    g.fillStyle = gold; g.beginPath(); g.arc(x + 60, k === 2 ? 600 : 530, k === 1 ? 0 : 13, 0, 7); g.fill();        // the publisher's mark
+    g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(x, 0, 5, 640); g.fillRect(x + 115, 0, 5, 640); g.restore();        // the hinge
+  });
+  bookTex = new THREE.CanvasTexture(cv); bookTex.colorSpace = THREE.SRGBColorSpace; bookTex.anisotropy = 8; return bookTex;
+}
+/** one book standing on y = 0, its left side at x = 0, the rounded spine to the front */
+function bookGeo(cover: number, w: number, h: number, d: number) {
+  const N = 17, cell = (g: THREE.BufferGeometry, i: number, plain: boolean) => { const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, (i + (plain ? 0.5 : 0.02 + uv.getX(k) * 0.96)) / N, plain ? 0.22 : uv.getY(k)); return g; };
+  const t = 0.0025, box = (bw: number, bh: number, bd: number, x: number, y: number, z: number) => new THREE.BoxGeometry(bw, bh, bd).translate(x, y, z);
+  const spine = new THREE.CylinderGeometry(w / 2, w / 2, h, 10, 1, false, -Math.PI / 2, Math.PI), n = spine.attributes.normal, side = 22;   // the first 22 points are the curved side, the rest its two caps
+  cell(spine, cover + 1, false); for (let k = side; k < n.count; k++) spine.attributes.uv.setXY(k, (cover + 1.5) / N, 0.22);
+  spine.scale(1, 1, 0.4).translate(w / 2, h / 2, d / 2 - 0.004);
+  return mergeGeometries([cell(box(w - 2 * t, h - 0.008, d - 0.008, w / 2, h / 2, 0), 0, false), cell(box(t, h, d, t / 2, h / 2, 0), cover + 1, true), cell(box(t, h, d, w - t / 2, h / 2, 0), cover + 1, true), spine])!;
+}
+
 export const BookShelf: React.FC<{ pos: V3; rotY?: number; w?: number; rows?: number }> = ({ pos, rotY = 0, w = 1.0, rows = 2 }) => {
   const g = useMemo(() => {
-    const plank = rb(w, 0.03, 0.24, 0.006), book = new THREE.BoxGeometry(1, 1, 1);
-    const im = new THREE.InstancedMesh(book, new THREE.MeshStandardMaterial({ roughness: 0.6 }), rows * 26); im.castShadow = true;
-    const cols = ['#C8302A', '#2E6FB8', '#F2C230', '#3E8A3A', '#8C5AD6', '#E8E2D2', '#2A2A33', '#E08A3A'];
-    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(); let n = 0, s = 5; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-    for (let row = 0; row < rows; row++) { let x = -w / 2 + 0.02; while (x < w / 2 - 0.08 && n < rows * 26) { const bw = 0.025 + r() * 0.03, bh = 0.17 + r() * 0.07, tilt = r() < 0.1 ? 0.25 : 0; q.setFromEuler(new THREE.Euler(0, 0, tilt)); m4.compose(new THREE.Vector3(x + bw / 2, row * 0.32 + 0.015 + bh / 2, 0), q, new THREE.Vector3(bw, bh, 0.17)); im.setMatrixAt(n, m4); im.setColorAt(n, c.set(cols[Math.floor(r() * cols.length)])); n++; x += bw + 0.004 + tilt * 0.05; } }
-    im.count = n;
-    return { plank, im };
+    let s = 5; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280), books: THREE.BufferGeometry[] = [];
+    let last = 3; const pick = () => (last = (last + 7) % COVERS.length);   // every cover once before one comes back
+    for (let row = 0; row < rows; row++) {
+      const y = row * 0.32 + 0.015, end = w / 2 - 0.02, flatAt = -w / 2 + w * (row % 2 ? 0.12 : 0.6); let x = -w / 2 + 0.02, flat = false;
+      while (x < end - 0.03) {
+        if (!flat && x >= flatAt && x + 0.22 < end) {   // a little pile lying down, the next book leans on it or stands free
+          let py = y; for (let k = 0; k < 3; k++) { const t = 0.028 + r() * 0.016, len = 0.2 - k * 0.012, b = bookGeo(pick(), t, len, 0.15); b.rotateZ(Math.PI / 2).translate(x + 0.105 + len / 2 + (r() - 0.5) * 0.008, py, 0.015 + (r() - 0.5) * 0.015); books.push(b); py += t; }
+          x += 0.215; flat = true; continue;
+        }
+        const bw = Math.min(0.024 + r() * 0.026, end - x), bh = 0.175 + r() * 0.07, d = 0.14 + r() * 0.035, b = bookGeo(pick(), bw, bh, d), z = 0.095 - d / 2 - r() * 0.012;
+        const lean = r() < 0.14 && x > -w / 2 + 0.1 && x + 0.1 < end ? 0.16 : 0, gap = lean ? Math.sin(lean) * bh : 0;   // the foot stands away by what the top leans over
+        if (lean) b.rotateZ(lean); books.push(b.translate(x + gap, y, z)); x += gap + bw + 0.0015;
+      }
+    }
+    const brace = new THREE.Shape(); brace.moveTo(0, 0); brace.lineTo(0.19, 0); brace.quadraticCurveTo(0.03, -0.02, 0.015, -0.11); brace.lineTo(0, -0.11); brace.closePath();
+    return { plank: rb(w, 0.03, 0.24, 0.006), books: mergeGeometries(books)!, brace: new THREE.ExtrudeGeometry(brace, { depth: 0.018, bevelEnabled: false }).rotateY(-Math.PI / 2) };
   }, [w, rows]);
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
       {Array.from({ length: rows }, (_, i) => <M key={i} geo={g.plank} pos={[0, i * 0.32, 0]}><PMat kind="wood" base="#8A5A3C" /></M>)}
-      <primitive object={g.im} />
+      {[-1, 1].map((k) => <M key={k} geo={g.brace} pos={[k * w * 0.36 + 0.009, -0.015, -0.12]}><PMat kind="wood" base="#6A4028" /></M>)}
+      <M geo={g.books} edges={false}><meshStandardMaterial map={bookAtlas()} roughness={0.62} /></M>
     </group>
   );
 };

@@ -275,7 +275,7 @@ import { ToneMappingMode } from 'postprocessing';
 export const Grade: React.FC<{ bloom?: number; sat?: number; contrast?: number; bright?: number; vignette?: number; focusDist?: number; blur?: number; ao?: number }> = ({ bloom = 0.4, sat = 0.08, contrast = 0.15, bright = -0.12, vignette = 0.55, focusDist, blur = 3.5, ao = PC ? 3.0 : 0 }) => {
   const sun = useSun();
   return (
-  <EffectComposer multisampling={4}>
+  <EffectComposer multisampling={4} autoClear={false}>{/* autoClear wipes the depth GodRays needs: the sun then shines through walls and faces */}
     {sun && PC ? <GodRays sun={sun} samples={80} density={0.98} decay={0.95} weight={0.85} exposure={0.85} clampMax={1} blur /> : <></>}
     {ao > 0 ? <N8AO aoRadius={PC ? 0.8 : 0.6} distanceFalloff={0.6} intensity={ao} quality={PC ? 'high' : 'medium'} halfRes={!PC} /> : <></>}
     {focusDist && PC ? <DepthOfField worldFocusDistance={focusDist} worldFocusRange={Math.max(1.6, focusDist * 0.55)} bokehScale={blur} /> : <></>}

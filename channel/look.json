@@ -1,0 +1,24 @@
+{
+ "wall": "#706CBB",
+ "trim": "#2B295A",
+ "sofa": "#5D9E55",
+ "curtain": "#C1E3B4",
+ "rug": [
+  "#3B7B32",
+  "#A7CB86"
+ ],
+ "night": "#632E6E",
+ "blanket": "#85A145",
+ "dining": "#E0A4CB",
+ "store": "#90C578",
+ "storeTrim": "#2A4773",
+ "sign": "#165579",
+ "roof": "#7A4A6A",
+ "front": "tile",
+ "awning": "tin",
+ "houses": [
+  "#9FD8B4",
+  "#A1C893",
+  "#BE95D1"
+ ]
+}

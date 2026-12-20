@@ -21,7 +21,9 @@ mkdirSync(OUT, { recursive: true });
 // engine/.gl (written by the v2 PC setup: angle when a graphics card is found) sets the default; GL= overrides it
 const GL = process.env.GL ?? (existsSync(join(ENGINE, '.gl')) ? readFileSync(join(ENGINE, '.gl'), 'utf8').trim() : 'swangle');
 const quality = process.env.QUALITY ?? (GL === 'angle' ? 'pc' : 'phone');   // v1 phone (cloud, software GL) · v2 pc (graphics card)
-const propsFile = join(OUT, `.${film}-props.json`); writeFileSync(propsFile, JSON.stringify({ film, quality }));   // a file: Windows shells eat JSON quotes
+const lookFile = join(ROOT, 'channel', 'look.json');   // this channel's own colours (tools/channel_look.py)
+const base = { film, quality, ...(existsSync(lookFile) ? { channelLook: JSON.parse(readFileSync(lookFile, 'utf8')) } : {}) };
+const propsFile = join(OUT, `.${film}-props.json`); writeFileSync(propsFile, JSON.stringify(base));   // a file: Windows shells eat JSON quotes
 const gl = `--gl=${GL}`, props = `--props=${propsFile}`, slow = '--timeout=300000';   // software GL can need minutes for a heavy frame
 const size = quality === 'pc' ? ['--scale=1.5'] : [];   // v2 renders 1080×1920 (the same film, 1.5× the pixels); v1 720×1280
 const run = (args) => execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['remotion', ...args], { cwd: ENGINE, stdio: 'inherit', shell: process.platform === 'win32' });
@@ -38,10 +40,10 @@ if (mode === 'stills') {
     execFileSync(process.platform === 'win32' ? 'py' : 'python3', [...(process.platform === 'win32' ? ['-3.13'] : []), join(ROOT, 'tools', 'storyboard_sheet.py'), dir, frames.join(',')], { stdio: 'inherit' });
   } catch { console.log('(no sheet: tools/storyboard_sheet.py failed; the stills are in ' + dir + ')'); }
 } else if (mode === 'ref') {   // the cover reference still: one clean frame (no captions, no overlay) → out/<film>-ref.png
-  writeFileSync(propsFile, JSON.stringify({ film, quality, clean: true }));
+  writeFileSync(propsFile, JSON.stringify({ ...base, clean: true }));
   run(['still', 'src/index.ts', 'Film', join(OUT, `${film}-ref.png`), `--frame=${arg ?? 0}`, gl, props, slow, ...size]);
 } else if (mode === 'draft') {   // drafts carry the voice too, so story and timing can be judged
-  writeFileSync(propsFile, JSON.stringify({ film, quality, withVoice: true }));
+  writeFileSync(propsFile, JSON.stringify({ ...base, withVoice: true }));
   run(['render', 'src/index.ts', 'Film', join(OUT, `${film}-draft.mp4`), '--scale=0.5', gl, props, slow]);
 } else if (mode === 'full') {
   // Light mode (owner 2026-12-18: the PC stays usable, the render still comes first): below-normal priority (the render's browser

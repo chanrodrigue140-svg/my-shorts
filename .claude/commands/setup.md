@@ -31,6 +31,8 @@ Write the answers to `channel/PROFILE.md` in exactly the shape of `setup/PROFILE
 Then write 12 starting ideas that fit the profile into `channel/TOPICS.md` (columns: # · title · first moment · mood · status; status = new). Ideas only: no research now.
 Then run `python3 tools/writer_prompt.py`: it makes `channel/SCRIPT-WRITER-PROMPT.md`, for people who like writing scripts in ChatGPT or another AI.
 
+Then run `python3 tools/channel_look.py`: it rolls this channel's own wall, shop, sofa, roof and house colours and building style, so their world doesn't look like anybody else's. Never pick or edit these colours yourself; only when the user doesn't like them, run it again with `new`.
+
 ## Part 3. Test picture (only when nothing is MISSING)
 Run as a background task: `node engine/make.mjs test_sala stills 20,105` (a few minutes the first time). Look at the stills in `out/test_sala_stills/` yourself: two drawn 3D people in a rich, warm living room, the mother scolding. Push them and send the link (rules/PIPELINE.md §5); on a computer, send them as chat attachments instead.
 - Setup is finished only when this picture is right. If it isn't, say what failed.

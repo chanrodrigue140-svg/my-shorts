@@ -2,6 +2,34 @@
 
 To update: send Claude the new zip and say **update the pack**. Your channel, your videos and your own notes stay.
 
+## 1.4 (2026-12-20)
+**Places**
+- **Your own world.** Every channel now gets its own wall, shop, sofa, roof and house colours and its own building style, picked at random once. Don't like yours? Say "new colours".
+- **The store is rebuilt.** Labelled goods on every shelf, sachets and candy jars, an awning, a brick, block, wood or tile front, a bench, bottle crates and a paved street.
+- **Every new place too.** The places Claude builds for your own stories now follow the same standard, in your own colours, and are checked against the store before you see them.
+- **Richer bedroom, dining room and market.** A patchwork quilt and string lights, a real plate cabinet and a set table, stalls with signs, sacks and a market floor.
+- **Richer living room.** A woven rug, a wood lower wall, and small things people leave around.
+- **Fixed (V2):** in the living room, sunlight could shine through walls and faces as a white patch. It now comes only through the window.
+- **Leafier trees.** Crowns made of small leaves instead of smooth balls.
+
+**Camera**
+- **The camera travels instead of cutting.** Inside a scene it now glides from one person or thing to the next in one smooth move, so the story is easier to follow. Hard cuts are kept for the big hits only.
+- **New places blend in properly.** When one place fades into another, the old place stays in the picture until it's gone.
+
+**Scripts**
+- **Scripts sound like a person telling a friend.** Longer, joined sentences instead of choppy ones, one clear timeline, nothing said twice, and no "I couldn't believe it" lines.
+- **Faster start.** The first seconds show what's at stake, with no introduction and no side stories.
+
+**Animation**
+- **The animation follows the voice line by line.** People do the action on the word that names it, and each scene grows out of the one before.
+- **Nobody just stands there.** Listeners react while the other person talks, hands stay busy, and each face in the picture shows its own feeling.
+
+The new camera, script and animation rules work on the next video you make. Finished videos don't change.
+
+## 1.3 (2026-12-20)
+**Rooms and furniture**
+- **Real books on the wall shelf.** The plain colour blocks are now books with rounded spines, titles, gold lines and paper edges. Some lie in a small pile, some lean. You'll see them in the bedroom.
+
 ## 1.2 (2026-12-19)
 **Sounds**
 - **Add your own sounds.** Say **better sounds** (v2: `/sounds`) and Claude helps you connect a free professional sound library on your computer, or use sound files you send. You download the library yourself from its official site, then Claude finds the right sound and cuts it to the movement. On the phone you send single files.

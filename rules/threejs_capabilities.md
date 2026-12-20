@@ -3,7 +3,7 @@ Use the whole three.js API to make every scene rich. Never fall back on bare pri
 
 **Two quality tiers, one engine** (`QUALITY` in `engine/src/film/quality.ts`, set by `engine/make.mjs`):
 - **v1 phone** — cloud session, no graphics card (`--gl=swangle`): everything below, at half-res AO, 2048 shadow maps, transmission glass only on hero windows.
-- **Environment master on both tiers** (owner 2026-12-16 "pwede din sa v1, hindi masyado, mas lamang padin ang v2"): v1 also gets real exteriors, edge lines, hair bounce, swaying curtains, fans and plants, but lighter (fewer tree leaves, no dust motes, no god rays, no mirror floor, no bump, half AO off); v2 keeps every showpiece.
+- **Environment master on both tiers**: v1 also gets real exteriors, edge lines, hair bounce, swaying curtains, fans and plants, but lighter (fewer tree leaves, no dust motes, no god rays, no mirror floor, no bump, half AO off); v2 keeps every showpiece.
 - **v2 PC + phone** — a PC with a graphics card (`GL=angle`, written to `engine/.gl` by setup), driven from the phone by Remote Control: **1080×1920** (make.mjs `--scale=1.5`), full-res AO (stronger, wider), 4096 shadow maps, bump maps on every surface, mipmap bloom, real `transmission` glass (`GlassSlat`), and **automatic depth of field on every shot** (focus = the distance from the lens to the shot's target: the subject sharp, the room softly blurred in front and behind). The difference must be visible side by side; if a v2 feature can't be seen, make it stronger.
 
 ## 1. Renderer, tone mapping, colour

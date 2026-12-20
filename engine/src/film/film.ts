@@ -4,19 +4,22 @@
  * Shots run from their `f` to the next shot's `f`. The camera never stops: it moves from `from` to `to`
  * (default: a slow push-in, 12 % nearer the subject) on an ease that keeps a little speed at both ends,
  * and a dissolve join keeps the OLD shot moving under the new one for 9 frames.
+ * `via` = the framings the camera passes through on its way, each reached on its own frame: one travelling shot for a whole scene.
  */
 import type React from 'react';
 
 export type V3 = [number, number, number];
 export interface Cam { pos: V3; target: V3; fov?: number; roll?: number }
+export interface Stop extends Cam { f: number }   // a framing the camera REACHES on frame f
 export interface Shot {
   f: number;                          // first frame
   from: Cam;                          // camera at the start
+  via?: Stop[];                       // framings reached on the way, in frame order, inside this shot (STORY §3 travel first)
   to?: Cam;                           // camera at the end (default: push-in 12 %)
   trans?: 'dissolve' | 'cut' | 'flash';   // how this shot JOINS the one before (default: dissolve; serye: cut)
   fly?: boolean;                      // a motivated flight between places (faster move allowed)
 }
-export interface WorldProps { f: number; voice?: number[] }
+export interface WorldProps { f: number; voice?: number[]; /** true in the fading-out view of a dissolve: draw the place BEFORE the join */ old?: boolean }
 export interface FilmDef {
   frames: number;
   serye?: boolean;                    // short-drama pacing: hard cuts by default (STORY §3)
@@ -47,13 +50,17 @@ export function pushIn(c: Cam, k = 0.12): Cam {
 }
 
 function camIn(shot: Shot, end: number, f: number): Required<Cam> {
-  const to = shot.to ?? pushIn(shot.from);
-  const u = (f - shot.f) / Math.max(1, end - shot.f);
+  const stops: Stop[] = [{ ...shot.from, f: shot.f }, ...(shot.via ?? [])];
+  let i = 0;
+  while (i + 1 < stops.length && f >= stops[i + 1].f) i++;
+  const from = stops[i], next: Stop = stops[i + 1] ?? { ...(shot.to ?? pushIn(from)), f: end };
+  if (next.f <= from.f) throw new Error(`shot ${shot.f}: the camera stop on frame ${next.f} must come after frame ${from.f}`);
+  const u = (f - from.f) / (next.f - from.f);
   const k = flow(u);
   // a subtle handheld breathing drift on top of every move (DP rules: zero dead cameras), ~1.5 cm, never jarring
   const t = f / 30, dr: V3 = [Math.sin(t * 0.9) * 0.012, Math.sin(t * 1.3 + 1) * 0.008, Math.sin(t * 0.7 + 2) * 0.01];
-  const pos = lerp3(shot.from.pos, to.pos, k);
-  return { pos: [pos[0] + dr[0], pos[1] + dr[1], pos[2] + dr[2]], target: lerp3(shot.from.target, to.target, k), fov: lerp(shot.from.fov ?? FOV, to.fov ?? shot.from.fov ?? FOV, k), roll: lerp(shot.from.roll ?? 0, to.roll ?? 0, k) };
+  const pos = lerp3(from.pos, next.pos, k), fov = from.fov ?? FOV;
+  return { pos: [pos[0] + dr[0], pos[1] + dr[1], pos[2] + dr[2]], target: lerp3(from.target, next.target, k), fov: lerp(fov, next.fov ?? fov, k), roll: lerp(from.roll ?? 0, next.roll ?? 0, k) };
 }
 
 /** the camera(s) on frame f: `a` = current shot; during a dissolve `b` = the old shot still moving, faded out by `mix` (1 → 0) */
@@ -77,5 +84,9 @@ export function selfCheck() {
   if (!(c49.a.pos[2] < 5 && c49.a.pos[2] > 4.3)) throw new Error('push-in should end ~12 % nearer');
   if (!c50.b || c50.mix !== 1) throw new Error('dissolve should start fully on the old shot');
   if (c59.b) throw new Error('dissolve lasts 9 frames');
+  const trip = { frames: 90, shots: [{ f: 0, from: { pos: [0, 1, 5], target: [0, 1, 0] }, via: [{ f: 40, pos: [2, 1, 3], target: [1, 1, 0] }], to: { pos: [-2, 1, 3], target: [-1, 1, 0] } }], World: () => null } as unknown as FilmDef;
+  const x = (f: number) => camAt(trip, f).a.target[0];
+  if (Math.abs(x(40) - 1) > 1e-6) throw new Error('the camera must reach a stop on its own frame');
+  for (let f = 1; f < 90; f++) if (Math.abs(x(f) - x(f - 1)) > 0.08 || x(f) === x(f - 1)) throw new Error(`the travelling camera jumps or stands still on frame ${f}`);
   return 'ok';
 }

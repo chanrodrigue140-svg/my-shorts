@@ -49,7 +49,7 @@ export type NexusExpression =
   | 'mindblow'
   | 'angry'
   | 'sad' | 'worried' | 'tired'
-  | 'forced' | 'teary' | 'crying' | 'nervous' | 'bitter' | 'eyeroll' | 'beam' | 'happy' | 'asleep';   //
+  | 'forced' | 'teary' | 'crying' | 'nervous' | 'bitter' | 'eyeroll' | 'beam' | 'asleep';   //
 
 export type NexusAction =
   | 'idle'

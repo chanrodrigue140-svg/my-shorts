@@ -103,12 +103,17 @@ export const NeighborHouse: React.FC<{ pos: V3; rotY?: number; w?: number; h?: n
 /** a tree: a trunk and clumps of leaves (InstancedMesh) swaying in the breeze */
 export const Tree: React.FC<{ pos: V3; f: number; s?: number; leaf?: string; seed?: number }> = ({ pos, f, s = 1, leaf = '#4E9A3A', seed = 3 }) => {
   const leaves = useMemo(() => {
-    const n = PC ? 60 : 28, g = new THREE.IcosahedronGeometry(0.55, 1), m = new THREE.MeshStandardMaterial({ color: leaf, roughness: 0.7 });
+    const n = PC ? 1800 : 900, g = new THREE.IcosahedronGeometry(0.13, 0), m = new THREE.MeshStandardMaterial({ roughness: 0.75, flatShading: true });
     const im = new THREE.InstancedMesh(g, m, n); im.castShadow = true;
     let r = seed; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-    const pts = Array.from({ length: n }, () => [(rnd() - 0.5) * 2.6, 2.6 + rnd() * 2.2, (rnd() - 0.5) * 2.6, 0.6 + rnd() * 0.7, rnd()] as number[]);
+    // small leaf tufts on the skin of 9 clumps: an uneven crown, light on top and dark underneath, never smooth balls
+    const clump = Array.from({ length: 9 }, (_, i) => [Math.cos(i * 2.4) * (0.35 + rnd() * 0.75), 2.8 + (i / 8) * 1.5 + rnd() * 0.3, Math.sin(i * 2.4) * (0.35 + rnd() * 0.75), 0.6 + rnd() * 0.3]);
+    const pts = Array.from({ length: n }, (_, i) => {
+      const [cx, cy, cz, R] = clump[i % 9], a = rnd() * 6.283, u = rnd() * 2 - 1, q = Math.sqrt(1 - u * u), d = R * (0.75 + rnd() * 0.35);
+      return [cx + Math.cos(a) * q * d, cy + u * d * 0.85, cz + Math.sin(a) * q * d, 0.6 + rnd() * 0.75, rnd() * 0.5 + (u + 1) * 0.25] as number[];
+    });
     const col = new THREE.Color();
-    pts.forEach((p, i) => im.setColorAt(i, col.set(leaf).offsetHSL(0, 0, (p[4] - 0.5) * 0.16)));
+    pts.forEach((p, i) => im.setColorAt(i, col.set(leaf).offsetHSL((p[4] - 0.5) * 0.03, 0, (p[4] - 0.55) * 0.26)));
     return { im, pts };
   }, [leaf, seed]);
   const M = new THREE.Matrix4(), sway = Math.sin(f / 30 * 1.3 + seed) * 0.06;

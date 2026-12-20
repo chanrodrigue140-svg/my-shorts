@@ -26,6 +26,6 @@ Read before building any place, prop or shot (step 5), together with `rules/thre
 
 ## 5. Nothing is frozen
 - **Hair bounce and secondary motion:** hair pieces (bangs, back hair, buns, ponytails) and hanging accessories lag behind the head on a damped spring: overshoot and settle on every move or reaction (kit: Person3D hair spring).
-- **Hair is real 3D, never a flat cap** (owner 2026-12-16): every style is built from separate tapered locks (`engine/src/style/hair3d.ts`): fringe, temples, crown, curtain, bun/tail/curls, each lock inked, dark roots, a whitish shine band and glint (black hair never pure black). New style = a new recipe in `buildHair`, never a smooth dome.
+- **Hair is real 3D, never a flat cap**: every style is built from separate tapered locks (`engine/src/style/hair3d.ts`): fringe, temples, crown, curtain, bun/tail/curls, each lock inked, dark roots, a whitish shine band and glint (black hair never pure black). New style = a new recipe in `buildHair`, never a smooth dome.
 - **Environment life in every shot:** curtains, foliage and cables sway gently, fans spin, lights and TVs flicker softly, dust drifts, clouds move.
 - **Camera:** smooth, motivated, always moving (dolly, lateral parallax, organic drift), clear sightlines, no accidental obstruction and no empty-void framing (rules/master_cinematography.md).

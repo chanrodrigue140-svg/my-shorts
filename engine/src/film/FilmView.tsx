@@ -33,12 +33,12 @@ function useJson<T>(file?: string): T | null {
   return v;
 }
 
-const View: React.FC<{ film: FilmDef; cam: Required<Cam>; f: number; voice?: number[] }> = ({ film, cam, f, voice }) => (
+const View: React.FC<{ film: FilmDef; cam: Required<Cam>; f: number; voice?: number[]; old?: boolean }> = ({ film, cam, f, voice, old }) => (
   <ThreeCanvas width={720} height={1280} shadows gl={{ antialias: true, toneMapping: THREE.NoToneMapping }}>
     <SunProvider>
     <CameraRig pos={cam.pos} target={cam.target} fov={cam.fov} roll={cam.roll} />
     <Env />
-    <LookCtx.Provider value={film.look ?? 'real'}><CharStyleCtx.Provider value={film.characters ?? 'volume'}><film.World f={f} voice={voice} /></CharStyleCtx.Provider></LookCtx.Provider>
+    <LookCtx.Provider value={film.look ?? 'real'}><CharStyleCtx.Provider value={film.characters ?? 'volume'}><film.World f={f} voice={voice} old={old} /></CharStyleCtx.Provider></LookCtx.Provider>
     <Grade focusDist={Math.hypot(cam.pos[0] - cam.target[0], cam.pos[1] - cam.target[1], cam.pos[2] - cam.target[2])} {...(film.grade ?? {})} />
     </SunProvider>
   </ThreeCanvas>
@@ -59,7 +59,7 @@ export const FilmView: React.FC<Record<string, unknown>> = (props) => {
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       {ready && <AbsoluteFill><View film={film} cam={a} f={f} voice={voice} /></AbsoluteFill>}
-      {b && mix > 0 && <AbsoluteFill style={{ opacity: mix }}><View film={film} cam={b} f={f} voice={voice} /></AbsoluteFill>}
+      {b && mix > 0 && <AbsoluteFill style={{ opacity: mix }}><View film={film} cam={b} f={f} voice={voice} old /></AbsoluteFill>}
       {flash > 0 && <AbsoluteFill style={{ background: '#FFFFFF', opacity: flash }} />}
       {film.overlay && !CLEAN && <film.overlay f={f} voice={voice} />}
       {film.sfx && <Audio src={staticFile(film.sfx)} />}

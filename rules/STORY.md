@@ -8,6 +8,17 @@ The voice narrates; the picture is a continuous story the viewer lives (POV of o
 - Shots last ≥ 1.2 s (36 f); a new angle, size or perspective every 2–4 s (60–120 f on average, inside a continuous move too); never one framing over 4 s (rules/master_cinematography.md). Check it on the stills.
 - Never fix pacing with silence, a slower voice or held dead frames.
 
+### From the voice to the animation, line by line
+- **Each sentence = one camera move with a purpose:** reveal it, follow it, or travel to the next thing named. A joke or twist is shown BY the move, landing on its word, never told first and shown after.
+- **The person does the verb ON its word:** "shook her head" = she shakes it, "texted" = he types. A quoted line = the speaker's mouth and one arm gesture, face readable.
+- **The picture belongs to its line.** If you can't say which words a picture is for, it is the wrong picture. A feeling with nothing to show = the person it is about, living it (looks down, puts the spoon away).
+- **Every scene grows out of the one before:** show how they got there and what they did (she steps out of the store → the bandage → the scared neighbours). What was put down stays where it was left.
+- **Not a slideshow:** a good part of the shots are a reaction, an aftermath or a contrast, not only the object the voice names.
+- **Nobody waits for their turn:** between beats people still act (lean in, glance, fiddle with the prop); listeners react in the SAME shot while the other talks. Hands are busy with something from the story.
+- **One clear feeling per face, different for each person in the frame**, changing with every phrase. Never the same blank or shocked face shot after shot.
+- **People turn:** they walk away, look back over the shoulder, go in through a door; the camera follows them inside.
+- Time passing fast = a fast-forward in one framing: the clock spins, the light slides from night to dawn, the work piles up.
+
 ## 1. Acting
 - **Two or more people acting together are BOTH seen.** Stage them side by side or in a clear 3/4 with space between them, the camera across the line that joins them (never along it, where the near one covers the far one). Check on the still: never a shot where a subject's face is behind another subject.
 - **A thing handed over, held up or given is BIG and clearly seen:** sized to the big-headed people (about a head wide or more, never hand-sized), with its own close insert right after the two-shot of the hand-over; when it opens, what's inside is built in detail.
@@ -44,13 +55,18 @@ The voice narrates; the picture is a continuous story the viewer lives (POV of o
 
 ## 3. Camera
 - **★ `rules/master_cinematography.md` is the camera law** (framing, lens, thirds, leading lines, motivated + rim light, 2–4 s pacing, constant motion): it wins over every older camera line below.
-- **Series / short-drama pacing** (on when the film sets `serye: true`): a new picture per voice line, 40–100 frames per shot on average, HARD cuts (a dissolve at most 1 join in 8), each shot held with a slow push-in (every held shot ends 12 % nearer its subject) while the people act; people 20–45 % of the frame in their room is the base (wide + insert ≥ 45 %), close only as a punch-in (≤ 15 %); at least two flights per part (a reveal, a scene change). check it on the sheet.
+- **★ TRAVEL FIRST, CUT LAST (every video, series too).** Many hard cuts make a story confusing. The pictures still match the words; what changes is how we get from one to the next:
+  1. Plan by SCENE (one place, one stretch of time). Open it with a wide that shows where we are and who stands where.
+  2. Inside a scene the camera goes to the named person or thing in ONE smooth move (pan, slide, follow, push, crane), staying about 1 s on each thing it reaches. 4–10 s per continuous move is right as long as the framing keeps changing. People and props stay where the wide showed them. In code: one shot with `via` stops (ENGINE §2).
+  3. A new place or time = a 9-frame dissolve, or a travel through a door, down the road, over the roofs.
+  4. Hard cut = only a hit: a punchline, a blow, a quick exchange of lines, a cliffhanger. At most 1 join in 4, never two in a row, never across the line between two people.
+  5. The storyboard says for every picture how it is reached (pan, follow, dissolve, or cut + why). Too many words to picture in one move = show the main one.
 - Between PLACES the camera travels or uses a motivated transition. Inside a scene it covers the moment with VARIED angles: eye level, slight low, slight high, side, over-the-shoulder, foreground-framed, close-up, medium, changing on a look, a gesture or a line, never two near-identical framings in a row, never the same distance and angle for a whole scene. **One setup holds several pictures**: phone → pull back to the person; face → pan over the wall → the next face; push into the screen. Travel first, join second. Ways from one picture to the next, in order of preference:
   1. Continuous move: the camera FLIES there through the world in ~2–5 s (rise over a rim, race low over fields, crane up past the hero), keeping one anchor in frame (the moon).
   2. Motivated transition: match-dissolve that keeps the subject on the same screen spot · push through a lens/eye/window into the next place or a POV · follow a thrown prop · a dust/smoke cloud engulfs the lens · a walker passes the lens as a wipe · a fireball white-out (never a black frame).
   3. **Cross-dissolve, 9 frames, while BOTH shots keep moving (automatic: `trans='dissolve'`; a shot no longer eases to a stop at its end): the NORMAL join, also between angles inside a scene**.
   4. Accents, rarely: a fast pan inside one shot (`fly=True`), a flash to white (`story.flash(film, [(f, up, down)])` on the join), a ◀◀ REW overlay for a jump back (`film.rew = [[from, to]]`), a sign in the world before an explainer.
-  5. Hard cut: the exception, for a punchline or a hit word; at most 1 join in 3. Never two cuts inside one small action, never a cut that only zooms.
+  5. Hard cut: the exception, for a punchline or a hit; at most 1 join in 4. Never two cuts inside one small action, never a cut that only zooms.
 - The camera is alive but calm: land on the action, then ease back to show the place (pull-out), a slow push-in on a reveal, or a near-still hold with a gentle drift while the actors work. Speed limit: ≤ 25 % of the subject distance per second (1.5 m/s at 6 m) and ≤ 25°/s; a motivated flight between places marks its shot `fly=True` (check it on the stills). Never a dead-still frame.
 - Every new place gets room: open with an establishing wide or a reveal move (crane, dolly past a foreground object, track along the street) that shows how it connects to the last place, then go in.
 - Every move and lens change has a reason (follow, reveal, POV). No zoom in/out pairs, no snap zooms, no whoosh, no inserts of a prop the wide already shows.

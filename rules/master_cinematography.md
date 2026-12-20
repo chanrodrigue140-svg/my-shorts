@@ -21,8 +21,9 @@ Read this before planning the storyboard (step 2) and again before building the 
 
 ## 4. Pacing: 2–4 s visual beats
 - **A new angle, shot size or perspective every 2.0–4.0 s (60–120 f at 30 fps).** Never one framing held 6–10 s.
-- **No two similar shots in a row:** every cut changes BOTH size AND angle (wide establishing → low-angle medium two-shot → tight prop/hand insert → over-the-shoulder reverse).
-- **Micro-cuts on emphasis:** punchlines, reveals and emotional turns get 1.2–2.0 s pattern interrupts: a whip-pan, a punch-in to the object or the reaction, a wide cutaway of everyone's reaction.
+- **Reach the new framing by moving there, not by cutting** (rules/STORY.md §3 "Travel first, cut last"): the 2–4 s beat is a new framing inside one move; a hard cut is at most 1 join in 4.
+- **No two similar framings in a row:** every stop or cut changes BOTH size AND angle (wide establishing → low-angle medium two-shot → tight prop/hand insert → over-the-shoulder reverse).
+- **Emphasis:** punchlines, reveals and emotional turns get 1.2–2.0 s pattern interrupts: a quick pan, a punch-in to the object or the reaction, a wide cutaway of everyone's reaction.
 - Shots last ≥ 1.2 s (36 f).
 
 ## 5. Constant motivated motion
@@ -39,7 +40,7 @@ Read this before planning the storyboard (step 2) and again before building the 
 | 3 | foreground · midground · background all present |
 | 4 | subject on a third, leading lines point at it |
 | 5 | visible light source + rim on the characters |
-| 6 | 36–120 f long; size AND angle differ from the shot before |
+| 6 | a new framing every 36–120 f (reached by a move; a cut only for a hit); size AND angle differ from the one before |
 | 7 | the camera moves (push, pull, truck or drift) with a reason |
 | 8 | something moves in the scene besides the camera |
 | 9 | no void, wall edge, face cut or wall clipping |

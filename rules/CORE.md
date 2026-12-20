@@ -3,7 +3,7 @@ Order when two lines clash: the user's own words, channel/PROFILE.md, this file,
 
 ## The 10 non-negotiables
 1. **Actions, not faces.** Every story event is ACTED on screen (setup → action → result → reaction) with real logic and physics. A shocked face is never the beat. → STORY
-2. **One smooth guided story.** The camera travels through the 3D world. Shots join by a soft dissolve while the camera keeps moving; a hard cut is the exception. No super zooms, no whoosh transitions. → STORY
+2. **One smooth guided story.** The camera travels through the 3D world. Travel first, cut last: inside a scene it glides from one thing to the next; a new place joins by a soft dissolve while the camera keeps moving; a hard cut is only for a hit. No super zooms, no whoosh transitions. → STORY
 3. **Natural voice pauses, no dead air, no rush.** Never strip the breaths out of the voice (SOUND §1). The film runs on the raw voice. One visual phrase spans several sentences; only 1–2 hit words per scene are synced. → STORY §0, SOUND
 4. **Room to breathe.** Nobody squeezed, nobody huge in the foreground, the camera never in the actors' path. → STORY
 5. **No pops, no flicker.** Nobody appears out of nowhere; flicker is fixed at the source, never masked. → LOOK

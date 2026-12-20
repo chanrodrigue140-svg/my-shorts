@@ -13,9 +13,9 @@ Runs in the cloud session with NO graphics card (software GL, `--gl=swangle`). M
 - `GL=angle` uses a graphics card when the machine has one.
 
 ## 2. A film
-`engine/src/films/<topic>.tsx` exports a `FilmDef` (engine/src/film/film.ts) and gets one line in `engine/src/films/index.ts`. Code reference: `engine/src/films/test_sala.tsx` (a place, two people, scolding with lip-sync, three shots: push-in, dissolve, cut).
+`engine/src/films/<topic>.tsx` exports a `FilmDef` (engine/src/film/film.ts) and gets one line in `engine/src/films/index.ts`. Code reference: `engine/src/films/test_sala.tsx` (a place, two people, scolding with lip-sync, one travelling shot with a `via` stop, then a cut).
 - `frames` = voice seconds × 30 + 15. `voice`, `words`, `mouth` are file names in `engine/public/` (rules/PIPELINE.md §1).
-- `shots`: `{ f, from: {pos, target, fov}, to?, trans?: 'dissolve'|'cut'|'flash', fly? }`. A shot without `to` pushes in 12 %. The camera never stops; a dissolve keeps the old shot moving under the new one for 9 frames. `serye: true` makes hard cuts the default (rules/STORY.md §3).
+- `shots`: `{ f, from: {pos, target, fov}, via?: [{ f, pos, target, fov }], to?, trans?: 'dissolve'|'cut'|'flash', fly? }`. One shot = one scene: `via` lists the framings the camera reaches on the way, each on its word's frame, so it travels without a jump. A shot without `to` pushes in 12 %. The camera never stops; a dissolve keeps the old shot moving under the new one for 9 frames. A dissolve between two PLACES: `World` also gets `old` (true in the fading-out picture): draw the place before the join there. `serye: true` makes hard cuts the default: only older films use it, never set it on a new one (rules/STORY.md §3).
 - `World({ f, voice })` draws the set and the cast for frame f. Pass `voice` into the speaker's `track` so the mouth follows the voice inside `say` windows.
 - `grade` tunes the finish per film (default: AO, bloom, ACES Filmic, saturation, contrast, vignette; `ao`, `bloom` … per film). `look`: 'real' (default, PBR world + reflections) or 'toon'. Quality tier v1 phone / v2 pc: `engine/src/film/quality.ts`.
 - **New story = new cast:** design each lead fresh (`design`: troupe body, hair, garment, print, colours, skin) and check nobody repeats an earlier video's look (rules/CHARACTERS.md).

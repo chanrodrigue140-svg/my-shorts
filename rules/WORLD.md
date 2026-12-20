@@ -11,9 +11,20 @@ The profile's "World" and "People" lines decide. Nothing here is a default count
 ## 2. Ready-made places (`engine/src/sets/`)
 | name | what it is |
 |---|---|
-| `Sala` | a lived-in Filipino living room at dusk: sofa, jalousie window, lamp, clock, photos, plant, rug |
+| `Sala` | a lived-in Filipino living room at dusk or night |
+| `Tindahan` | a sari-sari store on a sunny street |
+| `Kwarto` · `Hapag` · `Palengke` (`Rooms2.tsx`) | a young creator's bedroom at night · a family dining room at night · a market street by day |
 
-- The phone kit is young: most stories need a NEW place. Build it as `engine/src/sets/<Place>.tsx` (its own light, rich dressing, rules/LOOK.md), never inside a film, so the next video has it too. Never save on a place's look.
+- **No two channels share a world.** Every place takes its main colours and building style from `LOOK` (`engine/src/style/look.ts`, rolled per channel into `channel/look.json`); a new place does too. Between videos change the dressing: which furniture, where it stands, the pictures, the goods, the time of day.
+- **These five are examples, not the channel's world.** Most stories need a NEW place, true to that story. Use a ready-made one only when the story really happens there, and not in two videos in a row.
+- **★ Every new place is as rich as the ready-made ones, or richer.** Open `engine/src/sets/Tindahan.tsx` first: it is the standard. Build `engine/src/sets/<Place>.tsx` (never inside a film, so the next video has it too) with:
+  1. its main colours and building style from `LOOK`, so it belongs to this channel;
+  2. a real surface on everything big (`PMat`: wood, plaster, brick, tile, concrete, tin, fabric), never a bare flat colour on a wall, a floor, a bed or a table;
+  3. a floor with a pattern, joints, a rug or wear; a wall with a lower part, an edge or things on it;
+  4. 15 or more objects that belong to that place, three of them telling who lives or works there, with labels and signs that can be read;
+  5. small things people leave around, and something that moves;
+  6. its own light, and something to see through every door and window.
+- **Check it:** render one wide still of the new place next to one of `Tindahan` (`demo_tindahan`, frame 200). If yours looks emptier or plainer, add to it before any storyboard is shown.
 - A place with Filipino signs or details is only for Filipino stories; for another country, add an option for what is fixed.
 
 ## 3. Voice language

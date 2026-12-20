@@ -134,7 +134,7 @@ function wear(ctx: Ctx, d: CastDesign, col: string, { s, b, h }: Shape, accent: 
   } else if (g === 'polo') {
     poly(ctx, [[-0.055, h], [0.055, h], [0.055, h * 0.46], [-0.055, h * 0.46]]); ctx.fillStyle = lt; ctx.fill(); line(ctx, 0.022); btn(0, h * 0.72); btn(0, h * 0.58);
     for (const k of [-1, 1]) { poly(ctx, [[0, h - 0.14], [k * s * 0.42, T], [k * s * 0.98, h - 0.06], [k * s * 0.66, h - 0.34]]); ctx.fillStyle = lt; ctx.fill(); line(ctx, fine); }
-    pocket(b * 0.46, h * 0.55);
+    if (!d.kLogo) pocket(b * 0.46, h * 0.55);   // the badge sits there
   } else if (g === 'blouse') {   // round neck, beads, two patch pockets
     scoop(s * 0.5, 0.16, skin);
     for (let i = 0; i <= 8; i++) { const a = (i / 8) * Math.PI; btn(-Math.cos(a) * s * 0.78, h - 0.08 - Math.sin(a) * 0.2, 0.038); }

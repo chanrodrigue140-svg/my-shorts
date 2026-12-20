@@ -1,4 +1,4 @@
-/** test_sala — engine check: two people in the Sala, mama scolds with lip-sync, 3 shots (dissolve + cut), captions + voice. */
+/** test_sala — engine check: two people in the Sala, mama scolds with lip-sync; one travelling shot (wide → mama → son), then a cut on the hit. */
 import React from 'react';
 import type { FilmDef, WorldProps } from '../film/film';
 import { Sala } from '../sets/Sala';
@@ -23,8 +23,9 @@ const film: FilmDef = {
   frames: 180,
   // no voice files: the pack ships no one's voice; the mouth uses the syllable flap inside say
   shots: [
-    { f: 0, from: { pos: [1.6, 2.2, 4.4], target: [0.0, 1.0, -0.2], fov: 66 }, to: { pos: [1.1, 2.0, 3.9], target: [0.0, 1.0, -0.2], fov: 66 } },   // wide high 3/4 of the room, people ~35 %
-    { f: 70, from: { pos: [1.35, 0.75, 2.0], target: [-0.45, 1.25, 0.3], fov: 60 }, to: { pos: [0.95, 0.75, 2.0], target: [-0.45, 1.25, 0.3], fov: 60 } },   // low medium over the son's shoulder onto mama, lateral truck
+    { f: 0, from: { pos: [1.6, 2.2, 4.4], target: [0.0, 1.0, -0.2], fov: 66 },   // wide high 3/4: where we are, who stands where
+      via: [{ f: 55, pos: [0.5, 1.5, 3.1], target: [-0.45, 1.1, 0.3], fov: 62 }],   // glide down to mama while she scolds
+      to: { pos: [-0.7, 1.35, 3.0], target: [0.5, 1.1, 0.3], fov: 62 } },   // past her to the son: his reaction
     { f: 120, trans: 'cut', from: { pos: [-1.9, 1.7, 3.2], target: [0.5, 1.1, 0.2], fov: 70 } },                    // reverse wide from mama's side: the son small, the window behind
   ],
   World,

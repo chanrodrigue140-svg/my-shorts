@@ -80,9 +80,9 @@ export interface Person3DProps {
   track?: Track; frame?: number;                    // OR: acted by puppet.ts like the Blender cast (beats → pose each frame)
   tOffset?: number;                                 // idle clock offset so two people never breathe in sync
   reachL?: V3; reachR?: V3;                         // hand targets in figure units (x right, y up from the ground, z forward)
-  path?: (f: number) => V3;                         // a walk: the position on every frame (wins over pos); the legs stride with the distance covered
   inHandL?: React.ReactNode; inHandR?: React.ReactNode;   // a prop held in that hand (metres, origin = the ball hand): it follows every action
   hat?: 'straw';                                    // a 3D hat on the head (straw: wide brim + red band)
+  path?: (f: number) => V3;                         // a walk: the position on every frame (wins over pos); the legs stride with the distance covered
 }
 
 export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pants = '#2E3A4E', pos: pos0 = [0, 0, 0], rotY = 0, height = 1.55, pose, track, frame = 0, tOffset = 0, reachL, reachR, path, inHandL, inHandR, hat }) => {
@@ -130,11 +130,12 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     }));
     const cv = document.createElement('canvas'); cv.width = 2048; cv.height = Math.round(1024 * (Y1 - Y0) / (2 * X));
     const ctx = cv.getContext('2d')!; ctx.fillStyle = color; ctx.fillRect(0, 0, cv.width, cv.height);
-    const plain = { ...d, garment: 'back', necklace: undefined, schoolId: undefined, patch: undefined, stain: undefined, pen: undefined, apron: undefined } as unknown as CastDesign;
+    const plain = { ...d, garment: 'back', kLogo: undefined, necklace: undefined, schoolId: undefined, patch: undefined, stain: undefined, pen: undefined, apron: undefined } as unknown as CastDesign;
     [d, plain].forEach((dd, side) => {
       ctx.save(); ctx.beginPath(); ctx.rect(side * 1024, 0, 1024, cv.height); ctx.clip();
       ctx.translate(512 + side * 1024, cv.height * Y1 / (Y1 - Y0)); ctx.scale(1024 / (2 * X), -1024 / (2 * X));
       drawBody(ctx, dd, color, b, '#F2C230', skin, false, () => { (d as any).ownPrint?.(ctx, b); if (d.print) drawPrint(ctx, d.print, d.printColor ?? '#FFFFFF', b.b * 2, b.h); });
+      (d as any).ownOver?.(ctx, b, side === 1);   // a channel's own outfit, painted over the shirt
       ctx.restore();
     });
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
