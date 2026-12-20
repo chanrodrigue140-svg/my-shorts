@@ -1,0 +1,82 @@
+[
+ {
+  "time": 0.55,
+  "frame": 16,
+  "sfx": "clack",
+  "volume": 0.35,
+  "why": "the slap lands (Kevin hand)",
+  "see": "the slap lands (Kevin hand)"
+ },
+ {
+  "time": 8.0,
+  "frame": 240,
+  "sfx": "crinkle",
+  "volume": 0.2,
+  "why": "pandesal bag handed over",
+  "see": "pandesal bag handed over"
+ },
+ {
+  "time": 15.8,
+  "frame": 474,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "lunchbox thrown",
+  "see": "lunchbox thrown"
+ },
+ {
+  "time": 16.5,
+  "frame": 495,
+  "sfx": "thud",
+  "volume": 0.3,
+  "why": "lunchbox lands",
+  "see": "lunchbox lands"
+ },
+ {
+  "time": 20.6,
+  "frame": 618,
+  "sfx": "taps",
+  "volume": 0.1,
+  "why": "broom sweeping, next morning",
+  "see": "broom sweeping, next morning"
+ },
+ {
+  "time": 25.0,
+  "frame": 750,
+  "sfx": "door_shut",
+  "volume": 0.15,
+  "why": "hospital door",
+  "see": "hospital door"
+ },
+ {
+  "time": 27.7,
+  "frame": 831,
+  "sfx": "paper",
+  "volume": 0.2,
+  "why": "the old photo picked up",
+  "see": "the old photo picked up"
+ },
+ {
+  "time": 32.3,
+  "frame": 969,
+  "sfx": "ding",
+  "volume": 0.12,
+  "why": "Anak, lolo mo iyan",
+  "see": "Anak, lolo mo iyan"
+ },
+ {
+  "time": 38.1,
+  "frame": 1143,
+  "sfx": "door_shut",
+  "volume": 0.15,
+  "why": "Kevin comes in",
+  "see": "Kevin comes in"
+ },
+ {
+  "time": 42.2,
+  "frame": 1266,
+  "sfx": "ding",
+  "volume": 0.18,
+  "why": "the lesson",
+  "see": "the lesson"
+ }
+]
