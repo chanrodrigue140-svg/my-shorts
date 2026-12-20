@@ -55,10 +55,14 @@ const Monitor: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const Ospital: React.FC<{ f: number; photoOnTable?: boolean }> = ({ f, photoOnTable = true }) => (
+/** `furnish={false}`: no beds, IV, bedside table or curtain (the film brings its own, e.g. beds that move). `night`: moonlit window, tube lights off, a warm wall lamp. */
+export const Ospital: React.FC<{ f: number; photoOnTable?: boolean; furnish?: boolean; night?: boolean }> = ({ f, photoOnTable = true, furnish = true, night = false }) => (
   <>
-    <SkyDome time="day" f={f} />
-    <Lights keyColor="#FFF4E0" keyPos={[-3, 5, 4]} keyI={2.6} fill="#CFE4F4" fillI={1.3} amb={0.45} shadowBox={5} target={[0, 0.8, -0.8]} rim="#FFE6C0" />
+    <SkyDome time={night ? 'night' : 'day'} f={f} />
+    {night
+      ? <Lights keyColor="#C8D8FF" keyPos={[-3, 5, 4]} keyI={1.5} fill="#8AA0D8" fillI={0.9} amb={0.32} shadowBox={5} target={[0, 0.8, -0.8]} rim="#FFD8A0" />
+      : <Lights keyColor="#FFF4E0" keyPos={[-3, 5, 4]} keyI={2.6} fill="#CFE4F4" fillI={1.3} amb={0.45} shadowBox={5} target={[0, 0.8, -0.8]} rim="#FFE6C0" />}
+    {night && <><TBox size={[0.3, 0.12, 0.1]} pos={[0.2, 2.1, -2.52]} color="#F6E2B4" emissive="#FFD890" emissiveIntensity={1.4} outline={0} /><Glow pos={[0.2, 2.05, -2.4]} size={1.4} color="#FFD890" opacity={0.45} /><pointLight position={[0.2, 1.9, -1.9]} color="#FFD8A0" intensity={4} distance={5} /></>}
     {/* floor: speckled vinyl tiles; walls: mint upper, pale green tiled lower, white ceiling */}
     <Floor kind="tiles" a="#E2E6E0" b="#CFD6CE" size={[5, 6]} repeat={[7, 8]} pos={[0, 0.002, 0.3]} />
     <Wall kind="stone" a="#D8EDE4" b="#CCE2D8" size={[5, 3]} pos={[1.25, 1.5, -2.6]} repeat={[2, 2]} />
@@ -77,22 +81,22 @@ export const Ospital: React.FC<{ f: number; photoOnTable?: boolean }> = ({ f, ph
     <TBox size={[0.05, 1.5, 0.08]} pos={[-1.7, 1.65, -2.6]} color="#F2F2EE" />
     <NeighborHouse pos={[-2.4, 0, -8]} w={3.6} h={5.4} color="#E8D8B8" roof="#7A4A6A" seed={6} f={f} />
     <NeighborHouse pos={[1.2, 0, -10]} w={4.2} h={6.4} color="#C8D8E8" roof="#3E5C8A" seed={3} f={f} />
-    <Glow pos={[-1.7, 1.7, -2.4]} size={1.6} color="#FFF6DC" opacity={0.35} />
+    <Glow pos={[-1.7, 1.7, -2.4]} size={1.6} color={night ? '#9AB8FF' : '#FFF6DC'} opacity={0.35} />
     {/* bed + IV + monitor + oxygen panel + call button */}
-    <Bed pos={[0.4, 0, -1.5]} blanket="#7FB0D8" w={1.0} />
-    <TBox size={[1.2, 0.07, 0.07]} pos={[0.4, 0.62, -0.47]} color="#B8BCC0" />
-    <group position={[1.25, 0, -1.9]}>
+    {furnish && <><Bed pos={[0.4, 0, -1.5]} blanket="#7FB0D8" w={1.0} />
+    <TBox size={[1.2, 0.07, 0.07]} pos={[0.4, 0.62, -0.47]} color="#B8BCC0" /></>}
+    {furnish && <group position={[1.25, 0, -1.9]}>
       <TCyl r={0.18} r2={0.2} h={0.04} pos={[0, 0.03, 0]} color="#8A8E92" />
       <TCyl r={0.015} h={1.9} pos={[0, 0.98, 0]} color="#C8CCD0" />
       <TBox size={[0.3, 0.015, 0.015]} pos={[0, 1.92, 0]} color="#C8CCD0" outline={0} />
       <TBox size={[0.14, 0.2, 0.05]} pos={[0.1, 1.75, 0]} color="#E6F4FA" />
       <TCyl r={0.004} h={1.0} pos={[0.05, 1.2, 0.1]} rot={[0.3, 0, 0.4]} color="#E0F0F4" outline={0} />
-    </group>
+    </group>}
     <Monitor f={f} />
     <TBox size={[1.4, 0.14, 0.05]} pos={[0.4, 1.35, -2.55]} color="#C8D0D0" />
     {[-0.1, 0.2, 0.6, 0.9].map((x, i) => <TCyl key={i} r={0.03} h={0.06} pos={[x, 1.35, -2.5]} rot={[Math.PI / 2, 0, 0]} color={['#2E8C5A', '#F2F2EE', '#E0C030', '#2E6FB8'][i]} outline={0} />)}
     {/* bedside table: jug, glass, fruit basket, the old photo */}
-    <group position={[-0.55, 0, -1.9]}>
+    {furnish && <group position={[-0.55, 0, -1.9]}>
       <TBox size={[0.5, 0.7, 0.45]} pos={[0, 0.35, 0]} color="#E8E2D2" />
       <TBox size={[0.44, 0.02, 0.02]} pos={[0, 0.5, 0.23]} color="#8A8E92" outline={0} />
       <TCyl r={0.06} r2={0.07} h={0.2} pos={[-0.15, 0.8, -0.08]} color="#BEE0F4" />
@@ -100,11 +104,11 @@ export const Ospital: React.FC<{ f: number; photoOnTable?: boolean }> = ({ f, ph
       <TCyl r={0.12} r2={0.09} h={0.08} pos={[0.12, 0.74, -0.05]} color="#B8834E" />
       {['#E84A3C', '#F2C230', '#47B05A', '#F08A2C'].map((c, i) => <TSphere key={i} r={0.045} pos={[0.08 + (i % 2) * 0.08, 0.81, -0.09 + Math.floor(i / 2) * 0.08]} color={c} />)}
       {photoOnTable && <OldPhoto pos={[0.02, 0.83, 0.12]} rot={[-0.15, 0.25, 0]} />}
-    </group>
+    </group>}
     {/* privacy curtain on its rail + the second bed behind it (right) */}
-    <TCyl r={0.015} h={4} pos={[1.8, 2.85, 0.5]} rot={[Math.PI / 2, 0, 0]} color="#C8CCD0" />
+    {furnish && <><TCyl r={0.015} h={4} pos={[1.8, 2.85, 0.5]} rot={[Math.PI / 2, 0, 0]} color="#C8CCD0" />
     {Array.from({ length: 9 }, (_, i) => <TBox key={i} size={[0.05, 2.2, 0.32]} pos={[1.8 + (i % 2) * 0.05, 1.72, 1.1 + i * 0.27]} rot={[0, 0.3 * ((i % 2) * 2 - 1), 0]} color="#8EC4D8" />)}
-    <Bed pos={[2.0, 0, -1.4]} blanket="#D8B87F" w={0.8} />
+    <Bed pos={[2.0, 0, -1.4]} blanket="#D8B87F" w={0.8} /></>}
     {/* left wall: sink + mirror + soap, the door, a chair, rules sign */}
     <group position={[-2.3, 0, -0.6]}>
       <TBox size={[0.35, 0.12, 0.5]} pos={[0, 0.85, 0]} color="#F4F4F0" />
@@ -127,7 +131,7 @@ export const Ospital: React.FC<{ f: number; photoOnTable?: boolean }> = ({ f, ph
     <PottedPlant pos={[-2.1, 0, -2.2]} s={0.8} f={f} />
     <TCyl r={0.13} r2={0.11} h={0.32} pos={[-0.2, 0.16, -1.9]} color="#5A7A9A" />
     {/* ceiling tube lights */}
-    {[[-0.8, -1.0], [0.8, 1.2]].map(([x, z], i) => <group key={i}><TBox size={[0.18, 0.05, 1.2]} pos={[x, 2.96, z]} color="#FFFFF4" emissive="#FFFFF0" emissiveIntensity={1.6} outline={0} /><Glow pos={[x, 2.9, z]} size={0.9} color="#FFFFF0" opacity={0.3} /></group>)}
-    <pointLight position={[0, 2.6, 0]} color="#FFF8EC" intensity={5} distance={7} />
+    {[[-0.8, -1.0], [0.8, 1.2]].map(([x, z], i) => <group key={i}><TBox size={[0.18, 0.05, 1.2]} pos={[x, 2.96, z]} color="#FFFFF4" emissive="#FFFFF0" emissiveIntensity={night ? 0.1 : 1.6} outline={0} />{!night && <Glow pos={[x, 2.9, z]} size={0.9} color="#FFFFF0" opacity={0.3} />}</group>)}
+    <pointLight position={[0, 2.6, 0]} color={night ? '#B8C8F0' : '#FFF8EC'} intensity={night ? 2.5 : 5} distance={7} />
   </>
 );

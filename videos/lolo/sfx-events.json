@@ -1,0 +1,90 @@
+[
+ {
+  "time": 0.2,
+  "frame": 6,
+  "sfx": "rattle",
+  "volume": 0.2,
+  "why": "Lola bed wheels rolling away",
+  "see": "Lola bed wheels rolling away"
+ },
+ {
+  "time": 14.6,
+  "frame": 438,
+  "sfx": "clink",
+  "volume": 0.25,
+  "why": "spoon stirring the cup",
+  "see": "spoon stirring the cup"
+ },
+ {
+  "time": 16.6,
+  "frame": 498,
+  "sfx": "clink",
+  "volume": 0.2,
+  "why": "second spoon of sugar",
+  "see": "second spoon of sugar"
+ },
+ {
+  "time": 20.8,
+  "frame": 624,
+  "sfx": "thud",
+  "volume": 0.12,
+  "why": "the night they fall sick",
+  "see": "the night they fall sick"
+ },
+ {
+  "time": 26.4,
+  "frame": 792,
+  "sfx": "door_shut",
+  "volume": 0.18,
+  "why": "separate rooms",
+  "see": "separate rooms"
+ },
+ {
+  "time": 27.8,
+  "frame": 834,
+  "sfx": "clink",
+  "volume": 0.2,
+  "why": "the food tray",
+  "see": "the food tray"
+ },
+ {
+  "time": 41.5,
+  "frame": 1245,
+  "sfx": "door_shut",
+  "volume": 0.12,
+  "why": "the nurse goes to the doctor",
+  "see": "the nurse goes to the doctor"
+ },
+ {
+  "time": 45.0,
+  "frame": 1350,
+  "sfx": "rattle",
+  "volume": 0.2,
+  "why": "his bed wheeled in",
+  "see": "his bed wheeled in"
+ },
+ {
+  "time": 49.4,
+  "frame": 1482,
+  "sfx": "clack",
+  "volume": 0.2,
+  "why": "the beds side by side",
+  "see": "the beds side by side"
+ },
+ {
+  "time": 62.9,
+  "frame": 1887,
+  "sfx": "ding",
+  "volume": 0.1,
+  "why": "hand in hand",
+  "see": "hand in hand"
+ },
+ {
+  "time": 70.3,
+  "frame": 2109,
+  "sfx": "ding",
+  "volume": 0.15,
+  "why": "the lesson",
+  "see": "the lesson"
+ }
+]
