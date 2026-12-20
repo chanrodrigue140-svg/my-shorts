@@ -10,5 +10,6 @@ import look_hair from './look_hair';
 import inaapi from './inaapi';
 import carlo from './carlo';
 import ethan from './ethan';
+import ethan_thumb from './ethan_thumb';
 
-export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan };
+export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb };

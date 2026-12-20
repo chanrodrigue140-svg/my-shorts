@@ -48,7 +48,7 @@ const LOLO_K: V3 = [-1.95, SW, -1.05];
 const ETH_K: V3 = [-1.3, SW, -0.65];
 const KCAM: [number, number] = [-1.0, 2.4];
 
-const World: React.FC<WorldProps> = ({ f, voice }) => {
+export const World: React.FC<WorldProps> = ({ f, voice }) => {
   // ───── KANTO, NOON (0–615) ─────
   if (f < 615) {
     const kevPos: V3 = f < 375 ? keys3(f, [[220, [-0.6, SW, -0.4]], [260, [0.1, SW, -0.35]]]) : f < 450 ? [-0.35, SW, -0.35] : [-0.7, SW, -0.45];
