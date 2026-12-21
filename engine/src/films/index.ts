@@ -14,5 +14,6 @@ import ethan_thumb from './ethan_thumb';
 import lolo from './lolo';
 import lolo_thumb from './lolo_thumb';
 import janitor from './janitor';
+import janitor_thumb from './janitor_thumb';
 
-export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb, lolo, lolo_thumb, janitor };
+export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb, lolo, lolo_thumb, janitor, janitor_thumb };

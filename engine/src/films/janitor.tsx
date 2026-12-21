@@ -19,13 +19,13 @@ const D = (d: Record<string, unknown>) => d as any;
 const face = (a: V3, b: [number, number]) => Math.atan2(b[0] - a[0], b[1] - a[2]);
 const faceMix = (a: V3, b: [number, number], cam: [number, number] = [0.4, 4.0]) => face(a, [(b[0] + cam[0]) / 2, (b[1] + cam[1]) / 2]);
 
-const TONY = { ...CAST.berto, design: D({ troupe: 'big', hair: 'short', hairColor: '#B8B8B8', garment: 'polo', collar: true, stubble: true, wrinkles: true, patch: '#7A8A9A', stain: true }), color: '#5E6E80', pants: '#3A3A40' };
-const BRIX = { ...CAST.migs, design: D({ troupe: 'big', hair: 'undercut', garment: 'polo', collar: true }), color: '#F4F4F0', pants: '#22283A' };
-const BIANCA = { design: D({ troupe: 'skinny', hair: 'long', garment: 'blouse', collar: true, lips: '#D0405A' }), skin: '#F0C49C', color: '#E86A9A', pants: '#2A2A40', height: 1.48 };
-const RICO = { design: D({ troupe: 'standard', hair: 'side', garment: 'polo', collar: true }), skin: '#E8B48A', color: '#3A5AA8', pants: '#2A2A34', height: 1.5 };
+export const TONY = { ...CAST.berto, design: D({ troupe: 'big', hair: 'short', hairColor: '#B8B8B8', garment: 'polo', collar: true, stubble: true, wrinkles: true, patch: '#7A8A9A', stain: true }), color: '#5E6E80', pants: '#3A3A40' };
+export const BRIX = { ...CAST.migs, design: D({ troupe: 'big', hair: 'undercut', garment: 'polo', collar: true }), color: '#F4F4F0', pants: '#22283A' };
+export const BIANCA = { design: D({ troupe: 'skinny', hair: 'long', garment: 'blouse', collar: true, lips: '#D0405A' }), skin: '#F0C49C', color: '#E86A9A', pants: '#2A2A40', height: 1.48 };
+export const RICO = { design: D({ troupe: 'standard', hair: 'side', garment: 'polo', collar: true }), skin: '#E8B48A', color: '#3A5AA8', pants: '#2A2A34', height: 1.5 };
 const MATE1 = { design: D({ troupe: 'standard', hair: 'pomp', garment: 'polo' }), skin: '#D8A070', color: '#C84A3A', pants: '#2A2A34', height: 1.45 };
 const MATE3 = { design: D({ troupe: 'small', hair: 'bob', garment: 'blouse', print: 'dots' }), skin: '#C89068', color: '#E0A040', pants: '#2A2A34', height: 1.38 };
-const SUIT = { design: D({ troupe: 'standard', hair: 'side', garment: 'blazer', inner: '#FFFFFF', accent: '#1A1A1A' }), skin: '#D8A070', color: '#1E2028', pants: '#1E2028', height: 1.62 };
+export const SUIT = { design: D({ troupe: 'standard', hair: 'side', garment: 'blazer', inner: '#FFFFFF', accent: '#1A1A1A' }), skin: '#D8A070', color: '#1E2028', pants: '#1E2028', height: 1.62 };
 
 const Broom: React.FC = () => (
   <group rotation={[0.2, 0, 0.15]}>
