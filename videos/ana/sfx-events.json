@@ -1,0 +1,170 @@
+[
+ {
+  "time": 0.0,
+  "frame": 0,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "hook photo",
+  "see": "hook photo"
+ },
+ {
+  "time": 3.67,
+  "frame": 110,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "shock",
+  "see": "shock"
+ },
+ {
+  "time": 12.67,
+  "frame": 380,
+  "sfx": "paper",
+  "volume": 0.6,
+  "why": "photos box",
+  "see": "photos box"
+ },
+ {
+  "time": 17.5,
+  "frame": 525,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "stops",
+  "see": "stops"
+ },
+ {
+  "time": 28.87,
+  "frame": 866,
+  "sfx": "clink",
+  "volume": 0.9,
+  "why": "glass breaks",
+  "see": "glass breaks"
+ },
+ {
+  "time": 28.93,
+  "frame": 868,
+  "sfx": "clang",
+  "volume": 0.4,
+  "why": "glass",
+  "see": "glass"
+ },
+ {
+  "time": 31.0,
+  "frame": 930,
+  "sfx": "paper",
+  "volume": 0.6,
+  "why": "grabs photo",
+  "see": "grabs photo"
+ },
+ {
+  "time": 37.03,
+  "frame": 1111,
+  "sfx": "paper",
+  "volume": 0.7,
+  "why": "turns photo",
+  "see": "turns photo"
+ },
+ {
+  "time": 40.5,
+  "frame": 1215,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "note",
+  "see": "note"
+ },
+ {
+  "time": 56.17,
+  "frame": 1685,
+  "sfx": "paper",
+  "volume": 0.7,
+  "why": "diary",
+  "see": "diary"
+ },
+ {
+  "time": 60.47,
+  "frame": 1814,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "diary page",
+  "see": "diary page"
+ },
+ {
+  "time": 66.67,
+  "frame": 2000,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "twins",
+  "see": "twins"
+ },
+ {
+  "time": 74.93,
+  "frame": 2248,
+  "sfx": "taps",
+  "volume": 0.5,
+  "why": "footsteps",
+  "see": "footsteps"
+ },
+ {
+  "time": 90.23,
+  "frame": 2707,
+  "sfx": "taps",
+  "volume": 0.9,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 92.13,
+  "frame": 2764,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "door",
+  "see": "door"
+ },
+ {
+  "time": 95.6,
+  "frame": 2868,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "look-alike",
+  "see": "look-alike"
+ },
+ {
+  "time": 115.53,
+  "frame": 3466,
+  "sfx": "paper",
+  "volume": 0.6,
+  "why": "photo",
+  "see": "photo"
+ },
+ {
+  "time": 120.4,
+  "frame": 3612,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "note",
+  "see": "note"
+ },
+ {
+  "time": 129.43,
+  "frame": 3883,
+  "sfx": "taps",
+  "volume": 0.4,
+  "why": "backs away",
+  "see": "backs away"
+ },
+ {
+  "time": 137.07,
+  "frame": 4112,
+  "sfx": "thud",
+  "volume": 0.7,
+  "why": "eyes wide",
+  "see": "eyes wide"
+ },
+ {
+  "time": 142.17,
+  "frame": 4265,
+  "sfx": "thunder",
+  "volume": 0.8,
+  "why": "twist",
+  "see": "twist"
+ }
+]
