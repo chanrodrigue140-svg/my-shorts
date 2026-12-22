@@ -1,0 +1,274 @@
+[
+ {
+  "time": 0.0,
+  "frame": 0,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "hook",
+  "see": "hook"
+ },
+ {
+  "time": 5.7,
+  "frame": 171,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "own voice",
+  "see": "own voice"
+ },
+ {
+  "time": 10.17,
+  "frame": 305,
+  "sfx": "door_shut",
+  "volume": 0.5,
+  "why": "moving in",
+  "see": "moving in"
+ },
+ {
+  "time": 23.33,
+  "frame": 700,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "warning",
+  "see": "warning"
+ },
+ {
+  "time": 25.93,
+  "frame": 778,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "hallway",
+  "see": "hallway"
+ },
+ {
+  "time": 35.07,
+  "frame": 1052,
+  "sfx": "ding",
+  "volume": 0.6,
+  "why": "midnight",
+  "see": "midnight"
+ },
+ {
+  "time": 37.13,
+  "frame": 1114,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 41.23,
+  "frame": 1237,
+  "sfx": "thud",
+  "volume": 0.9,
+  "why": "tok",
+  "see": "tok"
+ },
+ {
+  "time": 41.9,
+  "frame": 1257,
+  "sfx": "thud",
+  "volume": 0.9,
+  "why": "tok",
+  "see": "tok"
+ },
+ {
+  "time": 42.7,
+  "frame": 1281,
+  "sfx": "thud",
+  "volume": 0.9,
+  "why": "tok",
+  "see": "tok"
+ },
+ {
+  "time": 53.13,
+  "frame": 1594,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "chill",
+  "see": "chill"
+ },
+ {
+  "time": 60.93,
+  "frame": 1828,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "answer",
+  "see": "answer"
+ },
+ {
+  "time": 69.73,
+  "frame": 2092,
+  "sfx": "thunder",
+  "volume": 0.6,
+  "why": "locked in",
+  "see": "locked in"
+ },
+ {
+  "time": 80.07,
+  "frame": 2402,
+  "sfx": "jingle",
+  "volume": 0.7,
+  "why": "key",
+  "see": "key"
+ },
+ {
+  "time": 81.33,
+  "frame": 2440,
+  "sfx": "clack",
+  "volume": 0.8,
+  "why": "unlock",
+  "see": "unlock"
+ },
+ {
+  "time": 84.1,
+  "frame": 2523,
+  "sfx": "squeak",
+  "volume": 0.4,
+  "why": "door opens",
+  "see": "door opens"
+ },
+ {
+  "time": 89.47,
+  "frame": 2684,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "mirror",
+  "see": "mirror"
+ },
+ {
+  "time": 101.6,
+  "frame": 3048,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "smile",
+  "see": "smile"
+ },
+ {
+  "time": 104.87,
+  "frame": 3146,
+  "sfx": "taps",
+  "volume": 0.9,
+  "why": "tok glass",
+  "see": "tok glass"
+ },
+ {
+  "time": 105.43,
+  "frame": 3163,
+  "sfx": "taps",
+  "volume": 0.9,
+  "why": "tok",
+  "see": "tok"
+ },
+ {
+  "time": 106.0,
+  "frame": 3180,
+  "sfx": "taps",
+  "volume": 0.9,
+  "why": "tok",
+  "see": "tok"
+ },
+ {
+  "time": 106.17,
+  "frame": 3185,
+  "sfx": "fwump",
+  "volume": 0.6,
+  "why": "steps back",
+  "see": "steps back"
+ },
+ {
+  "time": 115.77,
+  "frame": 3473,
+  "sfx": "whoosh",
+  "volume": 0.7,
+  "why": "grab",
+  "see": "grab"
+ },
+ {
+  "time": 118.67,
+  "frame": 3560,
+  "sfx": "whoosh",
+  "volume": 0.9,
+  "why": "pulled in",
+  "see": "pulled in"
+ },
+ {
+  "time": 120.27,
+  "frame": 3608,
+  "sfx": "thunder",
+  "volume": 0.9,
+  "why": "dark",
+  "see": "dark"
+ },
+ {
+  "time": 128.0,
+  "frame": 3840,
+  "sfx": "rattle",
+  "volume": 0.8,
+  "why": "locked",
+  "see": "locked"
+ },
+ {
+  "time": 131.43,
+  "frame": 3943,
+  "sfx": "bang",
+  "volume": 0.5,
+  "why": "shout",
+  "see": "shout"
+ },
+ {
+  "time": 137.17,
+  "frame": 4115,
+  "sfx": "squeak",
+  "volume": 0.5,
+  "why": "door opens",
+  "see": "door opens"
+ },
+ {
+  "time": 158.07,
+  "frame": 4742,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "realize",
+  "see": "realize"
+ },
+ {
+  "time": 162.33,
+  "frame": 4870,
+  "sfx": "thunder",
+  "volume": 0.6,
+  "why": "not me",
+  "see": "not me"
+ },
+ {
+  "time": 176.43,
+  "frame": 5293,
+  "sfx": "taps",
+  "volume": 0.8,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 177.13,
+  "frame": 5314,
+  "sfx": "taps",
+  "volume": 0.8,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 177.9,
+  "frame": 5337,
+  "sfx": "taps",
+  "volume": 0.8,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 181.83,
+  "frame": 5455,
+  "sfx": "taps",
+  "volume": 0.6,
+  "why": "knock",
+  "see": "knock"
+ }
+]
