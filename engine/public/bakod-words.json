@@ -1,0 +1,3593 @@
+[
+  {
+    "word": "DITO",
+    "raw": "Dito",
+    "start": 0.0,
+    "end": 0.34,
+    "frame": 0
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 0.34,
+    "end": 0.48,
+    "frame": 10
+  },
+  {
+    "word": "BARANGAY",
+    "raw": "barangay",
+    "start": 0.48,
+    "end": 0.84,
+    "frame": 14
+  },
+  {
+    "word": "NAMIN,",
+    "raw": "namin,",
+    "start": 0.84,
+    "end": 1.24,
+    "frame": 25
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 1.56,
+    "end": 1.7,
+    "frame": 47
+  },
+  {
+    "word": "BARANGAY",
+    "raw": "Barangay",
+    "start": 1.7,
+    "end": 2.0,
+    "frame": 51
+  },
+  {
+    "word": "SAN",
+    "raw": "San",
+    "start": 2.0,
+    "end": 2.56,
+    "frame": 60
+  },
+  {
+    "word": "ROQUE,",
+    "raw": "Roque,",
+    "start": 2.56,
+    "end": 3.12,
+    "frame": 77
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 3.12,
+    "end": 3.24,
+    "frame": 94
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 3.24,
+    "end": 3.54,
+    "frame": 97
+  },
+  {
+    "word": "BATAS",
+    "raw": "batas",
+    "start": 3.54,
+    "end": 3.92,
+    "frame": 106
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 3.92,
+    "end": 4.06,
+    "frame": 118
+  },
+  {
+    "word": "HINDI",
+    "raw": "hindi",
+    "start": 4.06,
+    "end": 4.36,
+    "frame": 122
+  },
+  {
+    "word": "NAMIN",
+    "raw": "namin",
+    "start": 4.36,
+    "end": 4.72,
+    "frame": 131
+  },
+  {
+    "word": "PWEDENG",
+    "raw": "pwedeng",
+    "start": 4.72,
+    "end": 5.14,
+    "frame": 142
+  },
+  {
+    "word": "LABAGIN",
+    "raw": "labagin",
+    "start": 5.14,
+    "end": 5.58,
+    "frame": 154
+  },
+  {
+    "word": "KAHIT",
+    "raw": "kahit",
+    "start": 5.58,
+    "end": 6.16,
+    "frame": 167
+  },
+  {
+    "word": "KAILAN.",
+    "raw": "kailan.",
+    "start": 6.16,
+    "end": 6.58,
+    "frame": 185
+  },
+  {
+    "word": "BAWAL",
+    "raw": "Bawal",
+    "start": 7.16,
+    "end": 7.76,
+    "frame": 215
+  },
+  {
+    "word": "KANG",
+    "raw": "kang",
+    "start": 7.76,
+    "end": 7.9,
+    "frame": 233
+  },
+  {
+    "word": "LUMABAS",
+    "raw": "lumabas",
+    "start": 7.9,
+    "end": 8.4,
+    "frame": 237
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 8.4,
+    "end": 8.54,
+    "frame": 252
+  },
+  {
+    "word": "BARANGAY",
+    "raw": "barangay",
+    "start": 8.54,
+    "end": 8.98,
+    "frame": 256
+  },
+  {
+    "word": "NAMIN.",
+    "raw": "namin.",
+    "start": 8.98,
+    "end": 9.32,
+    "frame": 269
+  },
+  {
+    "word": "BAWAL",
+    "raw": "Bawal",
+    "start": 9.92,
+    "end": 10.44,
+    "frame": 298
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 10.44,
+    "end": 10.58,
+    "frame": 313
+  },
+  {
+    "word": "BAWAL.",
+    "raw": "bawal.",
+    "start": 10.58,
+    "end": 11.14,
+    "frame": 317
+  },
+  {
+    "word": "AKO",
+    "raw": "Ako",
+    "start": 12.54,
+    "end": 13.18,
+    "frame": 376
+  },
+  {
+    "word": "SI",
+    "raw": "si",
+    "start": 13.18,
+    "end": 13.42,
+    "frame": 395
+  },
+  {
+    "word": "NICO,",
+    "raw": "Nico,",
+    "start": 13.42,
+    "end": 13.66,
+    "frame": 403
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 13.66,
+    "end": 14.2,
+    "frame": 410
+  },
+  {
+    "word": "LABING-SIYAM",
+    "raw": "labing-siyam",
+    "start": 14.2,
+    "end": 14.72,
+    "frame": 426
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 14.72,
+    "end": 14.84,
+    "frame": 442
+  },
+  {
+    "word": "TAON",
+    "raw": "taon",
+    "start": 14.84,
+    "end": 15.06,
+    "frame": 445
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 15.06,
+    "end": 15.2,
+    "frame": 452
+  },
+  {
+    "word": "AKONG",
+    "raw": "akong",
+    "start": 15.2,
+    "end": 15.36,
+    "frame": 456
+  },
+  {
+    "word": "NAKATIRA",
+    "raw": "nakatira",
+    "start": 15.36,
+    "end": 15.76,
+    "frame": 461
+  },
+  {
+    "word": "DITO.",
+    "raw": "dito.",
+    "start": 15.76,
+    "end": 16.12,
+    "frame": 473
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 16.7,
+    "end": 16.88,
+    "frame": 501
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 16.88,
+    "end": 17.0,
+    "frame": 506
+  },
+  {
+    "word": "LOOB",
+    "raw": "loob",
+    "start": 17.0,
+    "end": 17.28,
+    "frame": 510
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 17.28,
+    "end": 17.38,
+    "frame": 518
+  },
+  {
+    "word": "LABING-SIYAM",
+    "raw": "labing-siyam",
+    "start": 17.38,
+    "end": 17.9,
+    "frame": 521
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 17.9,
+    "end": 18.04,
+    "frame": 537
+  },
+  {
+    "word": "TAON",
+    "raw": "taon",
+    "start": 18.04,
+    "end": 18.26,
+    "frame": 541
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 18.26,
+    "end": 18.42,
+    "frame": 548
+  },
+  {
+    "word": "IYON,",
+    "raw": "iyon,",
+    "start": 18.42,
+    "end": 19.1,
+    "frame": 553
+  },
+  {
+    "word": "HINDI",
+    "raw": "hindi",
+    "start": 19.1,
+    "end": 19.34,
+    "frame": 573
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 19.34,
+    "end": 19.52,
+    "frame": 580
+  },
+  {
+    "word": "PA",
+    "raw": "pa",
+    "start": 19.52,
+    "end": 19.66,
+    "frame": 586
+  },
+  {
+    "word": "NAKIKITA",
+    "raw": "nakikita",
+    "start": 19.66,
+    "end": 20.12,
+    "frame": 590
+  },
+  {
+    "word": "KUNG",
+    "raw": "kung",
+    "start": 20.12,
+    "end": 20.36,
+    "frame": 604
+  },
+  {
+    "word": "ANO",
+    "raw": "ano",
+    "start": 20.36,
+    "end": 20.58,
+    "frame": 611
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 20.58,
+    "end": 20.72,
+    "frame": 617
+  },
+  {
+    "word": "NASA",
+    "raw": "nasa",
+    "start": 20.72,
+    "end": 21.44,
+    "frame": 622
+  },
+  {
+    "word": "LABAS.",
+    "raw": "labas.",
+    "start": 21.44,
+    "end": 22.16,
+    "frame": 643
+  },
+  {
+    "word": "ITO",
+    "raw": "Ito",
+    "start": 22.16,
+    "end": 22.4,
+    "frame": 665
+  },
+  {
+    "word": "AY",
+    "raw": "ay",
+    "start": 22.4,
+    "end": 22.5,
+    "frame": 672
+  },
+  {
+    "word": "DAHIL",
+    "raw": "dahil",
+    "start": 22.5,
+    "end": 22.86,
+    "frame": 675
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 22.86,
+    "end": 22.98,
+    "frame": 686
+  },
+  {
+    "word": "BARANGAY",
+    "raw": "barangay",
+    "start": 22.98,
+    "end": 23.4,
+    "frame": 689
+  },
+  {
+    "word": "NAMIN",
+    "raw": "namin",
+    "start": 23.4,
+    "end": 23.8,
+    "frame": 702
+  },
+  {
+    "word": "AY",
+    "raw": "ay",
+    "start": 23.8,
+    "end": 23.98,
+    "frame": 714
+  },
+  {
+    "word": "NAPAPALIBUTAN",
+    "raw": "napapalibutan",
+    "start": 23.98,
+    "end": 24.8,
+    "frame": 719
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 24.8,
+    "end": 25.0,
+    "frame": 744
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 25.0,
+    "end": 25.34,
+    "frame": 750
+  },
+  {
+    "word": "NAPAKATAAS",
+    "raw": "napakataas",
+    "start": 25.34,
+    "end": 26.2,
+    "frame": 760
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 26.2,
+    "end": 26.32,
+    "frame": 786
+  },
+  {
+    "word": "BAKOD.",
+    "raw": "bakod.",
+    "start": 26.32,
+    "end": 26.76,
+    "frame": 790
+  },
+  {
+    "word": "LIMAMPUNG",
+    "raw": "Limampung",
+    "start": 26.76,
+    "end": 27.88,
+    "frame": 803
+  },
+  {
+    "word": "METRO",
+    "raw": "metro",
+    "start": 27.88,
+    "end": 28.24,
+    "frame": 836
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 28.24,
+    "end": 28.42,
+    "frame": 847
+  },
+  {
+    "word": "TAAS",
+    "raw": "taas",
+    "start": 28.42,
+    "end": 28.74,
+    "frame": 853
+  },
+  {
+    "word": "NITO,",
+    "raw": "nito,",
+    "start": 28.74,
+    "end": 29.0,
+    "frame": 862
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 29.0,
+    "end": 29.52,
+    "frame": 870
+  },
+  {
+    "word": "GAWA",
+    "raw": "gawa",
+    "start": 29.52,
+    "end": 29.82,
+    "frame": 886
+  },
+  {
+    "word": "ITO",
+    "raw": "ito",
+    "start": 29.82,
+    "end": 30.08,
+    "frame": 895
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 30.08,
+    "end": 30.2,
+    "frame": 902
+  },
+  {
+    "word": "LUMANG",
+    "raw": "lumang",
+    "start": 30.2,
+    "end": 30.56,
+    "frame": 906
+  },
+  {
+    "word": "BATO",
+    "raw": "bato",
+    "start": 30.56,
+    "end": 30.98,
+    "frame": 917
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 30.98,
+    "end": 31.18,
+    "frame": 929
+  },
+  {
+    "word": "KINAKALAWANG",
+    "raw": "kinakalawang",
+    "start": 31.18,
+    "end": 31.94,
+    "frame": 935
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 31.94,
+    "end": 32.48,
+    "frame": 958
+  },
+  {
+    "word": "YERO.",
+    "raw": "yero.",
+    "start": 32.48,
+    "end": 33.02,
+    "frame": 974
+  },
+  {
+    "word": "WALA",
+    "raw": "Wala",
+    "start": 33.02,
+    "end": 33.18,
+    "frame": 991
+  },
+  {
+    "word": "ITONG",
+    "raw": "itong",
+    "start": 33.18,
+    "end": 33.46,
+    "frame": 995
+  },
+  {
+    "word": "GATE,",
+    "raw": "gate,",
+    "start": 33.46,
+    "end": 33.7,
+    "frame": 1004
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 33.7,
+    "end": 34.24,
+    "frame": 1011
+  },
+  {
+    "word": "WALA",
+    "raw": "wala",
+    "start": 34.24,
+    "end": 34.5,
+    "frame": 1027
+  },
+  {
+    "word": "RIN",
+    "raw": "rin",
+    "start": 34.5,
+    "end": 34.72,
+    "frame": 1035
+  },
+  {
+    "word": "ITONG",
+    "raw": "itong",
+    "start": 34.72,
+    "end": 34.98,
+    "frame": 1042
+  },
+  {
+    "word": "KAHIT",
+    "raw": "kahit",
+    "start": 34.98,
+    "end": 35.52,
+    "frame": 1049
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 35.52,
+    "end": 35.8,
+    "frame": 1066
+  },
+  {
+    "word": "PINTO.",
+    "raw": "pinto.",
+    "start": 35.8,
+    "end": 36.24,
+    "frame": 1074
+  },
+  {
+    "word": "AYON",
+    "raw": "Ayon",
+    "start": 36.24,
+    "end": 37.2,
+    "frame": 1087
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 37.2,
+    "end": 37.36,
+    "frame": 1116
+  },
+  {
+    "word": "KWENTO",
+    "raw": "kwento",
+    "start": 37.36,
+    "end": 37.64,
+    "frame": 1121
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 37.64,
+    "end": 37.82,
+    "frame": 1129
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 37.82,
+    "end": 38.02,
+    "frame": 1135
+  },
+  {
+    "word": "MATATANDA,",
+    "raw": "matatanda,",
+    "start": 38.02,
+    "end": 38.6,
+    "frame": 1141
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 39.2,
+    "end": 39.34,
+    "frame": 1176
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 39.34,
+    "end": 39.66,
+    "frame": 1180
+  },
+  {
+    "word": "HIGANTE",
+    "raw": "higante",
+    "start": 39.66,
+    "end": 40.16,
+    "frame": 1190
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 40.16,
+    "end": 40.36,
+    "frame": 1205
+  },
+  {
+    "word": "NAKABANTAY",
+    "raw": "nakabantay",
+    "start": 40.36,
+    "end": 40.9,
+    "frame": 1211
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 40.9,
+    "end": 41.06,
+    "frame": 1227
+  },
+  {
+    "word": "LABAS",
+    "raw": "labas",
+    "start": 41.06,
+    "end": 41.34,
+    "frame": 1232
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 41.34,
+    "end": 41.46,
+    "frame": 1240
+  },
+  {
+    "word": "BAKOD.",
+    "raw": "bakod.",
+    "start": 41.46,
+    "end": 41.92,
+    "frame": 1244
+  },
+  {
+    "word": "MAS",
+    "raw": "Mas",
+    "start": 42.46,
+    "end": 42.66,
+    "frame": 1274
+  },
+  {
+    "word": "MATAAS",
+    "raw": "mataas",
+    "start": 42.66,
+    "end": 43.14,
+    "frame": 1280
+  },
+  {
+    "word": "PA",
+    "raw": "pa",
+    "start": 43.14,
+    "end": 43.24,
+    "frame": 1294
+  },
+  {
+    "word": "SIYA",
+    "raw": "siya",
+    "start": 43.24,
+    "end": 43.44,
+    "frame": 1297
+  },
+  {
+    "word": "KAYSA",
+    "raw": "kaysa",
+    "start": 43.44,
+    "end": 43.54,
+    "frame": 1303
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 43.54,
+    "end": 43.66,
+    "frame": 1306
+  },
+  {
+    "word": "BAKOD",
+    "raw": "bakod",
+    "start": 43.66,
+    "end": 44.14,
+    "frame": 1310
+  },
+  {
+    "word": "NAMIN.",
+    "raw": "namin.",
+    "start": 44.14,
+    "end": 44.48,
+    "frame": 1324
+  },
+  {
+    "word": "MAHABA",
+    "raw": "Mahaba",
+    "start": 45.12,
+    "end": 45.62,
+    "frame": 1354
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 45.62,
+    "end": 45.84,
+    "frame": 1369
+  },
+  {
+    "word": "KANYANG",
+    "raw": "kanyang",
+    "start": 45.84,
+    "end": 46.16,
+    "frame": 1375
+  },
+  {
+    "word": "ILONG",
+    "raw": "ilong",
+    "start": 46.16,
+    "end": 46.48,
+    "frame": 1385
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 46.48,
+    "end": 46.68,
+    "frame": 1394
+  },
+  {
+    "word": "PARANG",
+    "raw": "parang",
+    "start": 46.68,
+    "end": 47.06,
+    "frame": 1400
+  },
+  {
+    "word": "SANGA",
+    "raw": "sanga",
+    "start": 47.06,
+    "end": 47.42,
+    "frame": 1412
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 47.42,
+    "end": 47.54,
+    "frame": 1423
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 47.54,
+    "end": 47.78,
+    "frame": 1426
+  },
+  {
+    "word": "PATAY",
+    "raw": "patay",
+    "start": 47.78,
+    "end": 48.1,
+    "frame": 1433
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 48.1,
+    "end": 48.22,
+    "frame": 1443
+  },
+  {
+    "word": "PUNO.",
+    "raw": "puno.",
+    "start": 48.22,
+    "end": 48.92,
+    "frame": 1447
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 48.92,
+    "end": 49.22,
+    "frame": 1468
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 49.22,
+    "end": 49.34,
+    "frame": 1477
+  },
+  {
+    "word": "KANYANG",
+    "raw": "kanyang",
+    "start": 49.34,
+    "end": 49.66,
+    "frame": 1480
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 49.66,
+    "end": 49.88,
+    "frame": 1490
+  },
+  {
+    "word": "MATA",
+    "raw": "mata",
+    "start": 49.88,
+    "end": 50.2,
+    "frame": 1496
+  },
+  {
+    "word": "AY",
+    "raw": "ay",
+    "start": 50.2,
+    "end": 50.58,
+    "frame": 1506
+  },
+  {
+    "word": "KULAY",
+    "raw": "kulay",
+    "start": 50.58,
+    "end": 50.98,
+    "frame": 1517
+  },
+  {
+    "word": "PULA",
+    "raw": "pula",
+    "start": 50.98,
+    "end": 51.38,
+    "frame": 1529
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 51.38,
+    "end": 51.8,
+    "frame": 1541
+  },
+  {
+    "word": "PARANG",
+    "raw": "parang",
+    "start": 51.8,
+    "end": 52.14,
+    "frame": 1554
+  },
+  {
+    "word": "BAGA",
+    "raw": "baga",
+    "start": 52.14,
+    "end": 52.58,
+    "frame": 1564
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 52.58,
+    "end": 52.72,
+    "frame": 1577
+  },
+  {
+    "word": "ULING.",
+    "raw": "uling.",
+    "start": 52.72,
+    "end": 53.08,
+    "frame": 1582
+  },
+  {
+    "word": "TUWING",
+    "raw": "Tuwing",
+    "start": 53.66,
+    "end": 54.0,
+    "frame": 1610
+  },
+  {
+    "word": "GABI,",
+    "raw": "gabi,",
+    "start": 54.0,
+    "end": 54.36,
+    "frame": 1620
+  },
+  {
+    "word": "NARIRINIG",
+    "raw": "naririnig",
+    "start": 54.74,
+    "end": 55.32,
+    "frame": 1642
+  },
+  {
+    "word": "DAW",
+    "raw": "daw",
+    "start": 55.32,
+    "end": 55.49,
+    "frame": 1660
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 55.49,
+    "end": 55.66,
+    "frame": 1665
+  },
+  {
+    "word": "KANYANG",
+    "raw": "kanyang",
+    "start": 55.66,
+    "end": 55.94,
+    "frame": 1670
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 55.94,
+    "end": 56.12,
+    "frame": 1678
+  },
+  {
+    "word": "YABAG",
+    "raw": "yabag",
+    "start": 56.12,
+    "end": 56.46,
+    "frame": 1684
+  },
+  {
+    "word": "HABANG",
+    "raw": "habang",
+    "start": 56.46,
+    "end": 56.86,
+    "frame": 1694
+  },
+  {
+    "word": "UMIIKOT",
+    "raw": "umiikot",
+    "start": 56.86,
+    "end": 57.36,
+    "frame": 1706
+  },
+  {
+    "word": "SIYA",
+    "raw": "siya",
+    "start": 57.36,
+    "end": 57.41,
+    "frame": 1721
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 57.36,
+    "end": 57.48,
+    "frame": 1721
+  },
+  {
+    "word": "BAKOD.",
+    "raw": "bakod.",
+    "start": 57.48,
+    "end": 58.42,
+    "frame": 1724
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 58.42,
+    "end": 58.66,
+    "frame": 1753
+  },
+  {
+    "word": "KAPAG",
+    "raw": "kapag",
+    "start": 58.66,
+    "end": 58.94,
+    "frame": 1760
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 58.94,
+    "end": 59.06,
+    "frame": 1768
+  },
+  {
+    "word": "LUMABAS,",
+    "raw": "lumabas,",
+    "start": 59.06,
+    "end": 59.6,
+    "frame": 1772
+  },
+  {
+    "word": "KAKAININ",
+    "raw": "kakainin",
+    "start": 59.6,
+    "end": 60.27,
+    "frame": 1788
+  },
+  {
+    "word": "DAW",
+    "raw": "daw",
+    "start": 60.27,
+    "end": 60.94,
+    "frame": 1808
+  },
+  {
+    "word": "NIYA",
+    "raw": "niya",
+    "start": 60.94,
+    "end": 61.12,
+    "frame": 1828
+  },
+  {
+    "word": "ITO",
+    "raw": "ito",
+    "start": 61.12,
+    "end": 61.32,
+    "frame": 1834
+  },
+  {
+    "word": "NANG",
+    "raw": "nang",
+    "start": 61.32,
+    "end": 61.44,
+    "frame": 1840
+  },
+  {
+    "word": "BUO.",
+    "raw": "buo.",
+    "start": 61.44,
+    "end": 61.8,
+    "frame": 1843
+  },
+  {
+    "word": "KUNG",
+    "raw": "Kung",
+    "start": 62.4,
+    "end": 62.6,
+    "frame": 1872
+  },
+  {
+    "word": "TATANUNGIN",
+    "raw": "tatanungin",
+    "start": 62.6,
+    "end": 63.14,
+    "frame": 1878
+  },
+  {
+    "word": "MO",
+    "raw": "mo",
+    "start": 63.14,
+    "end": 63.32,
+    "frame": 1894
+  },
+  {
+    "word": "KUNG",
+    "raw": "kung",
+    "start": 63.32,
+    "end": 63.48,
+    "frame": 1900
+  },
+  {
+    "word": "PAANO",
+    "raw": "paano",
+    "start": 63.48,
+    "end": 63.86,
+    "frame": 1904
+  },
+  {
+    "word": "KAMI",
+    "raw": "kami",
+    "start": 63.86,
+    "end": 64.04,
+    "frame": 1916
+  },
+  {
+    "word": "NABUBUHAY,",
+    "raw": "nabubuhay,",
+    "start": 64.04,
+    "end": 64.74,
+    "frame": 1921
+  },
+  {
+    "word": "ISA",
+    "raw": "isa",
+    "start": 65.2,
+    "end": 65.4,
+    "frame": 1956
+  },
+  {
+    "word": "LANG",
+    "raw": "lang",
+    "start": 65.4,
+    "end": 65.52,
+    "frame": 1962
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 65.52,
+    "end": 65.64,
+    "frame": 1966
+  },
+  {
+    "word": "SAGOT:",
+    "raw": "sagot:",
+    "start": 65.64,
+    "end": 65.98,
+    "frame": 1969
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 66.46,
+    "end": 66.56,
+    "frame": 1994
+  },
+  {
+    "word": "EROPLANO.",
+    "raw": "eroplano.",
+    "start": 66.56,
+    "end": 67.64,
+    "frame": 1997
+  },
+  {
+    "word": "TUWING",
+    "raw": "Tuwing",
+    "start": 67.64,
+    "end": 67.92,
+    "frame": 2029
+  },
+  {
+    "word": "UNANG",
+    "raw": "unang",
+    "start": 67.92,
+    "end": 68.26,
+    "frame": 2038
+  },
+  {
+    "word": "LUNES",
+    "raw": "Lunes",
+    "start": 68.26,
+    "end": 68.52,
+    "frame": 2048
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 68.52,
+    "end": 68.74,
+    "frame": 2056
+  },
+  {
+    "word": "BUWAN,",
+    "raw": "buwan,",
+    "start": 68.74,
+    "end": 69.14,
+    "frame": 2062
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 69.44,
+    "end": 69.5,
+    "frame": 2083
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 69.5,
+    "end": 69.78,
+    "frame": 2085
+  },
+  {
+    "word": "LUMANG",
+    "raw": "lumang",
+    "start": 69.78,
+    "end": 70.18,
+    "frame": 2093
+  },
+  {
+    "word": "EROPLANO",
+    "raw": "eroplano",
+    "start": 70.18,
+    "end": 70.74,
+    "frame": 2105
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 70.74,
+    "end": 70.86,
+    "frame": 2122
+  },
+  {
+    "word": "DUMADAAN",
+    "raw": "dumadaan",
+    "start": 70.86,
+    "end": 71.42,
+    "frame": 2126
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 71.42,
+    "end": 71.54,
+    "frame": 2143
+  },
+  {
+    "word": "ITAAS",
+    "raw": "itaas",
+    "start": 71.54,
+    "end": 71.88,
+    "frame": 2146
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 71.88,
+    "end": 71.98,
+    "frame": 2156
+  },
+  {
+    "word": "BARANGAY",
+    "raw": "barangay",
+    "start": 71.98,
+    "end": 72.38,
+    "frame": 2159
+  },
+  {
+    "word": "NAMIN.",
+    "raw": "namin.",
+    "start": 72.38,
+    "end": 72.72,
+    "frame": 2171
+  },
+  {
+    "word": "NAGHUHULOG",
+    "raw": "Naghuhulog",
+    "start": 72.72,
+    "end": 73.84,
+    "frame": 2182
+  },
+  {
+    "word": "LANG",
+    "raw": "lang",
+    "start": 73.84,
+    "end": 73.96,
+    "frame": 2215
+  },
+  {
+    "word": "ITO",
+    "raw": "ito",
+    "start": 73.96,
+    "end": 74.16,
+    "frame": 2219
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 74.16,
+    "end": 74.28,
+    "frame": 2225
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 74.28,
+    "end": 74.48,
+    "frame": 2228
+  },
+  {
+    "word": "KAHON",
+    "raw": "kahon",
+    "start": 74.48,
+    "end": 74.82,
+    "frame": 2234
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 74.82,
+    "end": 74.92,
+    "frame": 2245
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 74.92,
+    "end": 75.02,
+    "frame": 2248
+  },
+  {
+    "word": "PARACHUTE.",
+    "raw": "parachute.",
+    "start": 75.02,
+    "end": 75.5,
+    "frame": 2251
+  },
+  {
+    "word": "BIGAS,",
+    "raw": "Bigas,",
+    "start": 76.1,
+    "end": 76.6,
+    "frame": 2283
+  },
+  {
+    "word": "DELATA,",
+    "raw": "delata,",
+    "start": 77.02,
+    "end": 77.44,
+    "frame": 2311
+  },
+  {
+    "word": "GAMOT,",
+    "raw": "gamot,",
+    "start": 77.96,
+    "end": 78.32,
+    "frame": 2339
+  },
+  {
+    "word": "GAAS",
+    "raw": "gaas",
+    "start": 78.72,
+    "end": 79.16,
+    "frame": 2362
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 79.36,
+    "end": 79.48,
+    "frame": 2381
+  },
+  {
+    "word": "KANDILA.",
+    "raw": "kandila.",
+    "start": 79.48,
+    "end": 80.42,
+    "frame": 2384
+  },
+  {
+    "word": "ISINUSULAT",
+    "raw": "Isinusulat",
+    "start": 80.42,
+    "end": 81.06,
+    "frame": 2413
+  },
+  {
+    "word": "NAMIN",
+    "raw": "namin",
+    "start": 81.06,
+    "end": 81.32,
+    "frame": 2432
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 81.32,
+    "end": 81.5,
+    "frame": 2440
+  },
+  {
+    "word": "PAPEL",
+    "raw": "papel",
+    "start": 81.5,
+    "end": 81.78,
+    "frame": 2445
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 81.78,
+    "end": 81.96,
+    "frame": 2453
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 81.96,
+    "end": 82.14,
+    "frame": 2459
+  },
+  {
+    "word": "KAILANGAN",
+    "raw": "kailangan",
+    "start": 82.14,
+    "end": 82.58,
+    "frame": 2464
+  },
+  {
+    "word": "NAMIN,",
+    "raw": "namin,",
+    "start": 82.58,
+    "end": 82.96,
+    "frame": 2477
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 83.28,
+    "end": 83.4,
+    "frame": 2498
+  },
+  {
+    "word": "ISINASABIT",
+    "raw": "isinasabit",
+    "start": 83.4,
+    "end": 84.06,
+    "frame": 2502
+  },
+  {
+    "word": "ITO",
+    "raw": "ito",
+    "start": 84.06,
+    "end": 84.22,
+    "frame": 2522
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 84.22,
+    "end": 84.34,
+    "frame": 2527
+  },
+  {
+    "word": "KAPITAN",
+    "raw": "kapitan",
+    "start": 84.34,
+    "end": 84.74,
+    "frame": 2530
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 84.74,
+    "end": 84.94,
+    "frame": 2542
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 84.94,
+    "end": 85.2,
+    "frame": 2548
+  },
+  {
+    "word": "MALAKING",
+    "raw": "malaking",
+    "start": 85.2,
+    "end": 85.54,
+    "frame": 2556
+  },
+  {
+    "word": "LOBO.",
+    "raw": "lobo.",
+    "start": 85.54,
+    "end": 86.32,
+    "frame": 2566
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 86.32,
+    "end": 86.56,
+    "frame": 2590
+  },
+  {
+    "word": "KINABUKASAN,",
+    "raw": "kinabukasan,",
+    "start": 86.56,
+    "end": 87.3,
+    "frame": 2597
+  },
+  {
+    "word": "KUMPLETO",
+    "raw": "kumpleto",
+    "start": 87.3,
+    "end": 88.16,
+    "frame": 2619
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 88.16,
+    "end": 88.46,
+    "frame": 2645
+  },
+  {
+    "word": "LAHAT",
+    "raw": "lahat",
+    "start": 88.46,
+    "end": 88.82,
+    "frame": 2654
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 88.82,
+    "end": 88.94,
+    "frame": 2665
+  },
+  {
+    "word": "HINILING",
+    "raw": "hiniling",
+    "start": 88.94,
+    "end": 89.22,
+    "frame": 2668
+  },
+  {
+    "word": "NAMIN.",
+    "raw": "namin.",
+    "start": 89.22,
+    "end": 89.64,
+    "frame": 2677
+  },
+  {
+    "word": "PERO",
+    "raw": "Pero",
+    "start": 90.18,
+    "end": 90.34,
+    "frame": 2705
+  },
+  {
+    "word": "KAHIT",
+    "raw": "kahit",
+    "start": 90.34,
+    "end": 90.76,
+    "frame": 2710
+  },
+  {
+    "word": "KAILAN,",
+    "raw": "kailan,",
+    "start": 90.76,
+    "end": 91.18,
+    "frame": 2723
+  },
+  {
+    "word": "HINDI",
+    "raw": "hindi",
+    "start": 91.7,
+    "end": 91.86,
+    "frame": 2751
+  },
+  {
+    "word": "PA",
+    "raw": "pa",
+    "start": 91.86,
+    "end": 92.1,
+    "frame": 2756
+  },
+  {
+    "word": "NAMIN",
+    "raw": "namin",
+    "start": 92.1,
+    "end": 92.32,
+    "frame": 2763
+  },
+  {
+    "word": "NAKIKITANG",
+    "raw": "nakikitang",
+    "start": 92.32,
+    "end": 92.88,
+    "frame": 2770
+  },
+  {
+    "word": "LUMAPAG",
+    "raw": "lumapag",
+    "start": 92.88,
+    "end": 93.32,
+    "frame": 2786
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 93.32,
+    "end": 93.46,
+    "frame": 2800
+  },
+  {
+    "word": "EROPLANONG",
+    "raw": "eroplanong",
+    "start": 93.46,
+    "end": 94.1,
+    "frame": 2804
+  },
+  {
+    "word": "IYON.",
+    "raw": "iyon.",
+    "start": 94.1,
+    "end": 94.28,
+    "frame": 2823
+  },
+  {
+    "word": "HANGGANG",
+    "raw": "Hanggang",
+    "start": 94.92,
+    "end": 95.24,
+    "frame": 2848
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 95.24,
+    "end": 95.54,
+    "frame": 2857
+  },
+  {
+    "word": "GABI,",
+    "raw": "gabi,",
+    "start": 95.54,
+    "end": 95.88,
+    "frame": 2866
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 96.32,
+    "end": 96.38,
+    "frame": 2890
+  },
+  {
+    "word": "KABABATA",
+    "raw": "kababata",
+    "start": 96.38,
+    "end": 96.86,
+    "frame": 2891
+  },
+  {
+    "word": "KONG",
+    "raw": "kong",
+    "start": 96.86,
+    "end": 97.12,
+    "frame": 2906
+  },
+  {
+    "word": "SI",
+    "raw": "si",
+    "start": 97.12,
+    "end": 97.28,
+    "frame": 2914
+  },
+  {
+    "word": "JUNJUN",
+    "raw": "Junjun",
+    "start": 97.28,
+    "end": 97.78,
+    "frame": 2918
+  },
+  {
+    "word": "AY",
+    "raw": "ay",
+    "start": 97.78,
+    "end": 97.88,
+    "frame": 2933
+  },
+  {
+    "word": "UMAKYAT",
+    "raw": "umakyat",
+    "start": 97.88,
+    "end": 98.3,
+    "frame": 2936
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 98.3,
+    "end": 98.46,
+    "frame": 2949
+  },
+  {
+    "word": "BAKOD.",
+    "raw": "bakod.",
+    "start": 98.46,
+    "end": 98.86,
+    "frame": 2954
+  },
+  {
+    "word": "NAKITA",
+    "raw": "Nakita",
+    "start": 99.32,
+    "end": 99.64,
+    "frame": 2980
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 99.64,
+    "end": 99.8,
+    "frame": 2989
+  },
+  {
+    "word": "SIYA",
+    "raw": "siya",
+    "start": 99.8,
+    "end": 99.9,
+    "frame": 2994
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 99.9,
+    "end": 100.0,
+    "frame": 2997
+  },
+  {
+    "word": "ITAAS,",
+    "raw": "itaas,",
+    "start": 100.0,
+    "end": 100.48,
+    "frame": 3000
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 100.66,
+    "end": 100.84,
+    "frame": 3020
+  },
+  {
+    "word": "KUMAWAY",
+    "raw": "kumaway",
+    "start": 100.84,
+    "end": 101.2,
+    "frame": 3025
+  },
+  {
+    "word": "PA",
+    "raw": "pa",
+    "start": 101.2,
+    "end": 101.34,
+    "frame": 3036
+  },
+  {
+    "word": "SIYA",
+    "raw": "siya",
+    "start": 101.34,
+    "end": 101.46,
+    "frame": 3040
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 101.46,
+    "end": 101.6,
+    "frame": 3044
+  },
+  {
+    "word": "AKIN.",
+    "raw": "akin.",
+    "start": 101.6,
+    "end": 101.86,
+    "frame": 3048
+  },
+  {
+    "word": "PAGKATAPOS,",
+    "raw": "Pagkatapos,",
+    "start": 102.58,
+    "end": 103.18,
+    "frame": 3077
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 103.34,
+    "end": 103.62,
+    "frame": 3100
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 103.62,
+    "end": 103.92,
+    "frame": 3109
+  },
+  {
+    "word": "MALAKING",
+    "raw": "malaking",
+    "start": 103.92,
+    "end": 104.32,
+    "frame": 3118
+  },
+  {
+    "word": "ANINO",
+    "raw": "anino",
+    "start": 104.32,
+    "end": 104.84,
+    "frame": 3130
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 104.84,
+    "end": 105.0,
+    "frame": 3145
+  },
+  {
+    "word": "TUMAKIP",
+    "raw": "tumakip",
+    "start": 105.0,
+    "end": 105.38,
+    "frame": 3150
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 105.38,
+    "end": 105.56,
+    "frame": 3161
+  },
+  {
+    "word": "BUWAN.",
+    "raw": "buwan.",
+    "start": 105.56,
+    "end": 105.88,
+    "frame": 3167
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 106.18,
+    "end": 106.48,
+    "frame": 3185
+  },
+  {
+    "word": "BIGLA",
+    "raw": "bigla",
+    "start": 106.48,
+    "end": 107.62,
+    "frame": 3194
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 107.62,
+    "end": 107.78,
+    "frame": 3229
+  },
+  {
+    "word": "LANG,",
+    "raw": "lang,",
+    "start": 107.78,
+    "end": 107.88,
+    "frame": 3233
+  },
+  {
+    "word": "NAWALA",
+    "raw": "nawala",
+    "start": 107.88,
+    "end": 107.98,
+    "frame": 3236
+  },
+  {
+    "word": "SI",
+    "raw": "si",
+    "start": 107.98,
+    "end": 108.2,
+    "frame": 3239
+  },
+  {
+    "word": "JUNJUN.",
+    "raw": "Junjun.",
+    "start": 108.2,
+    "end": 109.18,
+    "frame": 3246
+  },
+  {
+    "word": "ANG",
+    "raw": "Ang",
+    "start": 109.18,
+    "end": 109.32,
+    "frame": 3275
+  },
+  {
+    "word": "TANGING",
+    "raw": "tanging",
+    "start": 109.32,
+    "end": 109.78,
+    "frame": 3280
+  },
+  {
+    "word": "NAIWAN",
+    "raw": "naiwan",
+    "start": 109.78,
+    "end": 110.24,
+    "frame": 3293
+  },
+  {
+    "word": "AY",
+    "raw": "ay",
+    "start": 110.24,
+    "end": 110.46,
+    "frame": 3307
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 110.46,
+    "end": 110.58,
+    "frame": 3314
+  },
+  {
+    "word": "ISA",
+    "raw": "isa",
+    "start": 110.58,
+    "end": 111.107,
+    "frame": 3317
+  },
+  {
+    "word": "NIYANG",
+    "raw": "niyang",
+    "start": 111.107,
+    "end": 111.633,
+    "frame": 3333
+  },
+  {
+    "word": "TSINELAS.",
+    "raw": "tsinelas.",
+    "start": 111.633,
+    "end": 112.16,
+    "frame": 3349
+  },
+  {
+    "word": "SABI",
+    "raw": "Sabi",
+    "start": 112.16,
+    "end": 112.5,
+    "frame": 3365
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 112.5,
+    "end": 112.6,
+    "frame": 3375
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 112.6,
+    "end": 112.8,
+    "frame": 3378
+  },
+  {
+    "word": "MATATANDA,",
+    "raw": "matatanda,",
+    "start": 112.8,
+    "end": 113.32,
+    "frame": 3384
+  },
+  {
+    "word": "KINAIN",
+    "raw": "kinain",
+    "start": 113.32,
+    "end": 113.733,
+    "frame": 3400
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 113.733,
+    "end": 114.147,
+    "frame": 3412
+  },
+  {
+    "word": "RAW",
+    "raw": "raw",
+    "start": 114.147,
+    "end": 114.56,
+    "frame": 3424
+  },
+  {
+    "word": "SIYA",
+    "raw": "siya",
+    "start": 114.56,
+    "end": 114.72,
+    "frame": 3437
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 114.72,
+    "end": 114.84,
+    "frame": 3442
+  },
+  {
+    "word": "HIGANTE.",
+    "raw": "higante.",
+    "start": 114.84,
+    "end": 115.28,
+    "frame": 3445
+  },
+  {
+    "word": "KAYA",
+    "raw": "Kaya",
+    "start": 115.92,
+    "end": 116.12,
+    "frame": 3478
+  },
+  {
+    "word": "KAGABI,",
+    "raw": "kagabi,",
+    "start": 116.12,
+    "end": 116.64,
+    "frame": 3484
+  },
+  {
+    "word": "AKO",
+    "raw": "ako",
+    "start": 117.1,
+    "end": 117.28,
+    "frame": 3513
+  },
+  {
+    "word": "MISMO",
+    "raw": "mismo",
+    "start": 117.28,
+    "end": 117.64,
+    "frame": 3518
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 117.64,
+    "end": 117.86,
+    "frame": 3529
+  },
+  {
+    "word": "UMAKYAT",
+    "raw": "umakyat",
+    "start": 117.86,
+    "end": 118.24,
+    "frame": 3536
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 118.24,
+    "end": 118.38,
+    "frame": 3547
+  },
+  {
+    "word": "BAKOD.",
+    "raw": "bakod.",
+    "start": 118.38,
+    "end": 118.82,
+    "frame": 3551
+  },
+  {
+    "word": "NANGINGINIG",
+    "raw": "Nanginginig",
+    "start": 118.82,
+    "end": 119.86,
+    "frame": 3565
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 119.86,
+    "end": 120.9,
+    "frame": 3596
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 120.9,
+    "end": 121.06,
+    "frame": 3627
+  },
+  {
+    "word": "KAMAY",
+    "raw": "kamay",
+    "start": 121.06,
+    "end": 121.38,
+    "frame": 3632
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 121.38,
+    "end": 121.52,
+    "frame": 3641
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 121.52,
+    "end": 121.64,
+    "frame": 3646
+  },
+  {
+    "word": "BAWAT",
+    "raw": "bawat",
+    "start": 121.64,
+    "end": 121.94,
+    "frame": 3649
+  },
+  {
+    "word": "HAKBANG.",
+    "raw": "hakbang.",
+    "start": 121.94,
+    "end": 123.06,
+    "frame": 3658
+  },
+  {
+    "word": "PAGDATING",
+    "raw": "Pagdating",
+    "start": 123.06,
+    "end": 123.4,
+    "frame": 3692
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 123.4,
+    "end": 123.56,
+    "frame": 3702
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 123.56,
+    "end": 123.68,
+    "frame": 3707
+  },
+  {
+    "word": "ITAAS,",
+    "raw": "itaas,",
+    "start": 123.68,
+    "end": 124.16,
+    "frame": 3710
+  },
+  {
+    "word": "WALANG",
+    "raw": "walang",
+    "start": 124.16,
+    "end": 124.98,
+    "frame": 3725
+  },
+  {
+    "word": "HIGANTE.",
+    "raw": "higante.",
+    "start": 124.98,
+    "end": 125.36,
+    "frame": 3749
+  },
+  {
+    "word": "WALANG",
+    "raw": "Walang",
+    "start": 125.36,
+    "end": 126.24,
+    "frame": 3761
+  },
+  {
+    "word": "PULANG",
+    "raw": "pulang",
+    "start": 126.24,
+    "end": 126.5,
+    "frame": 3787
+  },
+  {
+    "word": "MATA.",
+    "raw": "mata.",
+    "start": 126.5,
+    "end": 126.8,
+    "frame": 3795
+  },
+  {
+    "word": "ANG",
+    "raw": "Ang",
+    "start": 126.8,
+    "end": 127.38,
+    "frame": 3804
+  },
+  {
+    "word": "NAKITA",
+    "raw": "nakita",
+    "start": 127.38,
+    "end": 127.74,
+    "frame": 3821
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 127.74,
+    "end": 127.92,
+    "frame": 3832
+  },
+  {
+    "word": "LANG",
+    "raw": "lang",
+    "start": 127.92,
+    "end": 128.1,
+    "frame": 3838
+  },
+  {
+    "word": "AY",
+    "raw": "ay",
+    "start": 128.1,
+    "end": 128.32,
+    "frame": 3843
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 128.32,
+    "end": 128.44,
+    "frame": 3850
+  },
+  {
+    "word": "MALAWAK",
+    "raw": "malawak",
+    "start": 128.44,
+    "end": 128.96,
+    "frame": 3853
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 128.96,
+    "end": 129.1,
+    "frame": 3869
+  },
+  {
+    "word": "PALAYAN,",
+    "raw": "palayan,",
+    "start": 129.1,
+    "end": 129.5,
+    "frame": 3873
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 129.94,
+    "end": 130.2,
+    "frame": 3898
+  },
+  {
+    "word": "HIGHWAY",
+    "raw": "highway",
+    "start": 130.2,
+    "end": 130.6,
+    "frame": 3906
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 130.6,
+    "end": 130.8,
+    "frame": 3918
+  },
+  {
+    "word": "PUNO",
+    "raw": "puno",
+    "start": 130.8,
+    "end": 131.12,
+    "frame": 3924
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 131.12,
+    "end": 131.24,
+    "frame": 3934
+  },
+  {
+    "word": "SASAKYAN,",
+    "raw": "sasakyan,",
+    "start": 131.24,
+    "end": 131.82,
+    "frame": 3937
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 132.02,
+    "end": 132.34,
+    "frame": 3961
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 132.34,
+    "end": 132.48,
+    "frame": 3970
+  },
+  {
+    "word": "MGA",
+    "raw": "mga",
+    "start": 132.48,
+    "end": 132.66,
+    "frame": 3974
+  },
+  {
+    "word": "ILAW",
+    "raw": "ilaw",
+    "start": 132.66,
+    "end": 133.06,
+    "frame": 3980
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 133.06,
+    "end": 133.18,
+    "frame": 3992
+  },
+  {
+    "word": "KABILANG",
+    "raw": "kabilang",
+    "start": 133.18,
+    "end": 133.56,
+    "frame": 3995
+  },
+  {
+    "word": "BAYAN.",
+    "raw": "bayan.",
+    "start": 133.56,
+    "end": 134.04,
+    "frame": 4007
+  },
+  {
+    "word": "KWENTO-KWENTO",
+    "raw": "Kwento-kwento",
+    "start": 134.04,
+    "end": 134.46,
+    "frame": 4021
+  },
+  {
+    "word": "LANG",
+    "raw": "lang",
+    "start": 134.46,
+    "end": 134.88,
+    "frame": 4034
+  },
+  {
+    "word": "PALA",
+    "raw": "pala",
+    "start": 134.88,
+    "end": 135.3,
+    "frame": 4046
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 135.3,
+    "end": 135.72,
+    "frame": 4059
+  },
+  {
+    "word": "LAHAT.",
+    "raw": "lahat.",
+    "start": 135.72,
+    "end": 136.1,
+    "frame": 4072
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 136.72,
+    "end": 136.88,
+    "frame": 4102
+  },
+  {
+    "word": "DOON",
+    "raw": "doon",
+    "start": 136.88,
+    "end": 137.1,
+    "frame": 4106
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 137.1,
+    "end": 137.24,
+    "frame": 4113
+  },
+  {
+    "word": "IBABA,",
+    "raw": "ibaba,",
+    "start": 137.24,
+    "end": 138.04,
+    "frame": 4117
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 138.04,
+    "end": 138.12,
+    "frame": 4141
+  },
+  {
+    "word": "MISMONG",
+    "raw": "mismong",
+    "start": 138.12,
+    "end": 138.5,
+    "frame": 4144
+  },
+  {
+    "word": "LABAS",
+    "raw": "labas",
+    "start": 138.5,
+    "end": 138.82,
+    "frame": 4155
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 138.82,
+    "end": 138.96,
+    "frame": 4165
+  },
+  {
+    "word": "BAKOD,",
+    "raw": "bakod,",
+    "start": 138.96,
+    "end": 139.44,
+    "frame": 4169
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 139.78,
+    "end": 139.92,
+    "frame": 4193
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 139.92,
+    "end": 140.2,
+    "frame": 4198
+  },
+  {
+    "word": "MAHABANG",
+    "raw": "mahabang",
+    "start": 140.2,
+    "end": 140.76,
+    "frame": 4206
+  },
+  {
+    "word": "DAAN",
+    "raw": "daan",
+    "start": 140.76,
+    "end": 141.08,
+    "frame": 4223
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 141.08,
+    "end": 141.16,
+    "frame": 4232
+  },
+  {
+    "word": "SEMENTADO,",
+    "raw": "sementado,",
+    "start": 141.16,
+    "end": 142.26,
+    "frame": 4235
+  },
+  {
+    "word": "ISANG",
+    "raw": "isang",
+    "start": 142.26,
+    "end": 142.44,
+    "frame": 4268
+  },
+  {
+    "word": "PALIPARAN,",
+    "raw": "paliparan,",
+    "start": 142.44,
+    "end": 143.08,
+    "frame": 4273
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 143.42,
+    "end": 143.7,
+    "frame": 4303
+  },
+  {
+    "word": "NAKAPARADA",
+    "raw": "nakaparada",
+    "start": 143.7,
+    "end": 144.32,
+    "frame": 4311
+  },
+  {
+    "word": "DOON",
+    "raw": "doon",
+    "start": 144.32,
+    "end": 144.7,
+    "frame": 4330
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 144.7,
+    "end": 144.82,
+    "frame": 4341
+  },
+  {
+    "word": "LUMANG",
+    "raw": "lumang",
+    "start": 144.82,
+    "end": 145.3,
+    "frame": 4345
+  },
+  {
+    "word": "EROPLANO.",
+    "raw": "eroplano.",
+    "start": 145.3,
+    "end": 146.34,
+    "frame": 4359
+  },
+  {
+    "word": "DOON",
+    "raw": "Doon",
+    "start": 146.34,
+    "end": 146.68,
+    "frame": 4390
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 146.68,
+    "end": 146.82,
+    "frame": 4400
+  },
+  {
+    "word": "NAINTINDIHAN",
+    "raw": "naintindihan",
+    "start": 146.82,
+    "end": 147.56,
+    "frame": 4405
+  },
+  {
+    "word": "KUNG",
+    "raw": "kung",
+    "start": 147.56,
+    "end": 147.74,
+    "frame": 4427
+  },
+  {
+    "word": "BAKIT",
+    "raw": "bakit",
+    "start": 147.74,
+    "end": 148.16,
+    "frame": 4432
+  },
+  {
+    "word": "NAPAKATAAS",
+    "raw": "napakataas",
+    "start": 148.16,
+    "end": 148.9,
+    "frame": 4445
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 148.9,
+    "end": 149.04,
+    "frame": 4467
+  },
+  {
+    "word": "BAKOD.",
+    "raw": "bakod.",
+    "start": 149.04,
+    "end": 149.52,
+    "frame": 4471
+  },
+  {
+    "word": "HINDI",
+    "raw": "Hindi",
+    "start": 149.92,
+    "end": 150.14,
+    "frame": 4498
+  },
+  {
+    "word": "ITO",
+    "raw": "ito",
+    "start": 150.14,
+    "end": 150.4,
+    "frame": 4504
+  },
+  {
+    "word": "GINAWA",
+    "raw": "ginawa",
+    "start": 150.4,
+    "end": 150.74,
+    "frame": 4512
+  },
+  {
+    "word": "PARA",
+    "raw": "para",
+    "start": 150.74,
+    "end": 151.0,
+    "frame": 4522
+  },
+  {
+    "word": "PIGILAN",
+    "raw": "pigilan",
+    "start": 151.0,
+    "end": 151.28,
+    "frame": 4530
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 151.28,
+    "end": 151.56,
+    "frame": 4538
+  },
+  {
+    "word": "HIGANTE",
+    "raw": "higante",
+    "start": 151.56,
+    "end": 151.94,
+    "frame": 4547
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 151.94,
+    "end": 152.1,
+    "frame": 4558
+  },
+  {
+    "word": "PUMASOK.",
+    "raw": "pumasok.",
+    "start": 152.1,
+    "end": 152.62,
+    "frame": 4563
+  },
+  {
+    "word": "GINAWA",
+    "raw": "Ginawa",
+    "start": 152.62,
+    "end": 153.5,
+    "frame": 4579
+  },
+  {
+    "word": "ITO",
+    "raw": "ito",
+    "start": 153.5,
+    "end": 153.86,
+    "frame": 4605
+  },
+  {
+    "word": "PARA",
+    "raw": "para",
+    "start": 153.86,
+    "end": 154.18,
+    "frame": 4616
+  },
+  {
+    "word": "HINDI",
+    "raw": "hindi",
+    "start": 154.18,
+    "end": 154.54,
+    "frame": 4625
+  },
+  {
+    "word": "NAMIN",
+    "raw": "namin",
+    "start": 154.54,
+    "end": 154.92,
+    "frame": 4636
+  },
+  {
+    "word": "MAKITA",
+    "raw": "makita",
+    "start": 154.92,
+    "end": 155.38,
+    "frame": 4648
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 155.38,
+    "end": 155.56,
+    "frame": 4661
+  },
+  {
+    "word": "EROPLANO.",
+    "raw": "eroplano.",
+    "start": 155.56,
+    "end": 156.64,
+    "frame": 4667
+  },
+  {
+    "word": "DAHIL",
+    "raw": "Dahil",
+    "start": 156.64,
+    "end": 156.96,
+    "frame": 4699
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 156.96,
+    "end": 157.08,
+    "frame": 4709
+  },
+  {
+    "word": "TOTOO,",
+    "raw": "totoo,",
+    "start": 157.08,
+    "end": 157.42,
+    "frame": 4712
+  },
+  {
+    "word": "PWEDE",
+    "raw": "pwede",
+    "start": 157.94,
+    "end": 158.32,
+    "frame": 4738
+  },
+  {
+    "word": "PALANG",
+    "raw": "palang",
+    "start": 158.32,
+    "end": 158.64,
+    "frame": 4750
+  },
+  {
+    "word": "LUMABAS",
+    "raw": "lumabas",
+    "start": 158.64,
+    "end": 159.04,
+    "frame": 4759
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 159.04,
+    "end": 159.18,
+    "frame": 4771
+  },
+  {
+    "word": "BARANGAY.",
+    "raw": "barangay.",
+    "start": 159.18,
+    "end": 159.68,
+    "frame": 4775
+  },
+  {
+    "word": "SASAKAY",
+    "raw": "Sasakay",
+    "start": 160.02,
+    "end": 160.5,
+    "frame": 4801
+  },
+  {
+    "word": "KA",
+    "raw": "ka",
+    "start": 160.5,
+    "end": 160.6,
+    "frame": 4815
+  },
+  {
+    "word": "LANG",
+    "raw": "lang",
+    "start": 160.6,
+    "end": 160.72,
+    "frame": 4818
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 160.72,
+    "end": 160.84,
+    "frame": 4822
+  },
+  {
+    "word": "EROPLANO.",
+    "raw": "eroplano.",
+    "start": 160.84,
+    "end": 161.96,
+    "frame": 4825
+  },
+  {
+    "word": "ANG",
+    "raw": "Ang",
+    "start": 161.96,
+    "end": 162.16,
+    "frame": 4859
+  },
+  {
+    "word": "ANINO",
+    "raw": "anino",
+    "start": 162.16,
+    "end": 162.52,
+    "frame": 4865
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 162.52,
+    "end": 162.68,
+    "frame": 4876
+  },
+  {
+    "word": "TUMAKIP",
+    "raw": "tumakip",
+    "start": 162.68,
+    "end": 163.02,
+    "frame": 4880
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 163.02,
+    "end": 163.22,
+    "frame": 4891
+  },
+  {
+    "word": "BUWAN",
+    "raw": "buwan",
+    "start": 163.22,
+    "end": 163.46,
+    "frame": 4897
+  },
+  {
+    "word": "NOONG",
+    "raw": "noong",
+    "start": 163.46,
+    "end": 163.68,
+    "frame": 4904
+  },
+  {
+    "word": "GABING",
+    "raw": "gabing",
+    "start": 163.68,
+    "end": 163.94,
+    "frame": 4910
+  },
+  {
+    "word": "IYON,",
+    "raw": "iyon,",
+    "start": 163.94,
+    "end": 164.26,
+    "frame": 4918
+  },
+  {
+    "word": "HINDI",
+    "raw": "hindi",
+    "start": 164.62,
+    "end": 164.84,
+    "frame": 4939
+  },
+  {
+    "word": "HIGANTE.",
+    "raw": "higante.",
+    "start": 164.84,
+    "end": 165.36,
+    "frame": 4945
+  },
+  {
+    "word": "IYON",
+    "raw": "Iyon",
+    "start": 165.98,
+    "end": 166.3,
+    "frame": 4979
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 166.3,
+    "end": 166.42,
+    "frame": 4989
+  },
+  {
+    "word": "EROPLANO",
+    "raw": "eroplano",
+    "start": 166.42,
+    "end": 167.02,
+    "frame": 4993
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 167.02,
+    "end": 167.14,
+    "frame": 5011
+  },
+  {
+    "word": "SUMUNDO",
+    "raw": "sumundo",
+    "start": 167.14,
+    "end": 167.5,
+    "frame": 5014
+  },
+  {
+    "word": "KAY",
+    "raw": "kay",
+    "start": 167.5,
+    "end": 167.76,
+    "frame": 5025
+  },
+  {
+    "word": "JUNJUN.",
+    "raw": "Junjun.",
+    "start": 167.76,
+    "end": 168.7,
+    "frame": 5033
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 168.7,
+    "end": 168.82,
+    "frame": 5061
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 168.82,
+    "end": 168.96,
+    "frame": 5065
+  },
+  {
+    "word": "TABI",
+    "raw": "tabi",
+    "start": 168.96,
+    "end": 169.18,
+    "frame": 5069
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 169.18,
+    "end": 169.28,
+    "frame": 5075
+  },
+  {
+    "word": "EROPLANO,",
+    "raw": "eroplano,",
+    "start": 169.28,
+    "end": 170.22,
+    "frame": 5078
+  },
+  {
+    "word": "MAY",
+    "raw": "may",
+    "start": 170.22,
+    "end": 170.4,
+    "frame": 5107
+  },
+  {
+    "word": "NAKATAYO.",
+    "raw": "nakatayo.",
+    "start": 170.4,
+    "end": 170.9,
+    "frame": 5112
+  },
+  {
+    "word": "SI",
+    "raw": "Si",
+    "start": 171.3,
+    "end": 171.54,
+    "frame": 5139
+  },
+  {
+    "word": "JUNJUN!",
+    "raw": "Junjun!",
+    "start": 171.54,
+    "end": 172.52,
+    "frame": 5146
+  },
+  {
+    "word": "BUHAY!",
+    "raw": "Buhay!",
+    "start": 172.52,
+    "end": 173.12,
+    "frame": 5176
+  },
+  {
+    "word": "MALINIS",
+    "raw": "Malinis",
+    "start": 173.12,
+    "end": 173.67,
+    "frame": 5194
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 173.67,
+    "end": 174.22,
+    "frame": 5210
+  },
+  {
+    "word": "DAMIT",
+    "raw": "damit",
+    "start": 174.22,
+    "end": 174.62,
+    "frame": 5227
+  },
+  {
+    "word": "AT",
+    "raw": "at",
+    "start": 174.96,
+    "end": 175.04,
+    "frame": 5249
+  },
+  {
+    "word": "KUMAKAWAY",
+    "raw": "kumakaway",
+    "start": 175.04,
+    "end": 175.6,
+    "frame": 5251
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 175.6,
+    "end": 175.74,
+    "frame": 5268
+  },
+  {
+    "word": "AKIN.",
+    "raw": "akin.",
+    "start": 175.74,
+    "end": 176.0,
+    "frame": 5272
+  },
+  {
+    "word": "NICO!",
+    "raw": "Nico!",
+    "start": 176.0,
+    "end": 177.34,
+    "frame": 5280
+  },
+  {
+    "word": "WALANG",
+    "raw": "Walang",
+    "start": 177.34,
+    "end": 177.54,
+    "frame": 5320
+  },
+  {
+    "word": "HIGANTE!",
+    "raw": "higante!",
+    "start": 177.54,
+    "end": 177.94,
+    "frame": 5326
+  },
+  {
+    "word": "SAKAY",
+    "raw": "Sakay",
+    "start": 178.48,
+    "end": 178.74,
+    "frame": 5354
+  },
+  {
+    "word": "KA",
+    "raw": "ka",
+    "start": 178.74,
+    "end": 178.86,
+    "frame": 5362
+  },
+  {
+    "word": "NA!",
+    "raw": "na!",
+    "start": 178.86,
+    "end": 178.96,
+    "frame": 5366
+  },
+  {
+    "word": "LILINGON",
+    "raw": "Lilingon",
+    "start": 178.96,
+    "end": 179.59,
+    "frame": 5369
+  },
+  {
+    "word": "SANA",
+    "raw": "sana",
+    "start": 179.59,
+    "end": 180.22,
+    "frame": 5388
+  },
+  {
+    "word": "AKO",
+    "raw": "ako",
+    "start": 180.22,
+    "end": 180.46,
+    "frame": 5407
+  },
+  {
+    "word": "PARA",
+    "raw": "para",
+    "start": 180.46,
+    "end": 180.74,
+    "frame": 5414
+  },
+  {
+    "word": "SABIHIN",
+    "raw": "sabihin",
+    "start": 180.74,
+    "end": 181.08,
+    "frame": 5422
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 181.08,
+    "end": 181.28,
+    "frame": 5432
+  },
+  {
+    "word": "NANAY",
+    "raw": "nanay",
+    "start": 181.28,
+    "end": 181.5,
+    "frame": 5438
+  },
+  {
+    "word": "KO.",
+    "raw": "ko.",
+    "start": 181.5,
+    "end": 181.74,
+    "frame": 5445
+  },
+  {
+    "word": "PERO",
+    "raw": "Pero",
+    "start": 181.74,
+    "end": 182.48,
+    "frame": 5452
+  },
+  {
+    "word": "PAGTINGIN",
+    "raw": "pagtingin",
+    "start": 182.48,
+    "end": 182.94,
+    "frame": 5474
+  },
+  {
+    "word": "KO",
+    "raw": "ko",
+    "start": 182.94,
+    "end": 183.06,
+    "frame": 5488
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 183.06,
+    "end": 183.18,
+    "frame": 5492
+  },
+  {
+    "word": "IBABA",
+    "raw": "ibaba",
+    "start": 183.18,
+    "end": 183.5,
+    "frame": 5495
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 183.5,
+    "end": 183.64,
+    "frame": 5505
+  },
+  {
+    "word": "BAKOD,",
+    "raw": "bakod,",
+    "start": 183.64,
+    "end": 184.16,
+    "frame": 5509
+  },
+  {
+    "word": "NANDOON",
+    "raw": "nandoon",
+    "start": 184.16,
+    "end": 185.08,
+    "frame": 5525
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 185.08,
+    "end": 185.2,
+    "frame": 5552
+  },
+  {
+    "word": "LAHAT",
+    "raw": "lahat",
+    "start": 185.2,
+    "end": 185.64,
+    "frame": 5556
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 185.64,
+    "end": 185.76,
+    "frame": 5569
+  },
+  {
+    "word": "MATATANDA",
+    "raw": "matatanda",
+    "start": 185.76,
+    "end": 186.2,
+    "frame": 5573
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 186.2,
+    "end": 186.48,
+    "frame": 5586
+  },
+  {
+    "word": "BARANGAY.",
+    "raw": "barangay.",
+    "start": 186.48,
+    "end": 187.0,
+    "frame": 5594
+  },
+  {
+    "word": "TAHIMIK.",
+    "raw": "Tahimik.",
+    "start": 188.44,
+    "end": 189.2,
+    "frame": 5653
+  },
+  {
+    "word": "NAKATINGALA",
+    "raw": "Nakatingala",
+    "start": 189.2,
+    "end": 189.81,
+    "frame": 5676
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 189.81,
+    "end": 190.42,
+    "frame": 5694
+  },
+  {
+    "word": "AKIN.",
+    "raw": "akin.",
+    "start": 190.42,
+    "end": 190.84,
+    "frame": 5713
+  },
+  {
+    "word": "HAWAK",
+    "raw": "Hawak",
+    "start": 191.42,
+    "end": 191.76,
+    "frame": 5743
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 191.76,
+    "end": 191.88,
+    "frame": 5753
+  },
+  {
+    "word": "KAPITAN",
+    "raw": "kapitan",
+    "start": 191.88,
+    "end": 192.3,
+    "frame": 5756
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 192.3,
+    "end": 192.46,
+    "frame": 5769
+  },
+  {
+    "word": "LISTAHAN",
+    "raw": "listahan",
+    "start": 192.46,
+    "end": 192.92,
+    "frame": 5774
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 192.92,
+    "end": 193.08,
+    "frame": 5788
+  },
+  {
+    "word": "PANGALAN",
+    "raw": "pangalan",
+    "start": 193.08,
+    "end": 193.48,
+    "frame": 5792
+  },
+  {
+    "word": "NAMIN.",
+    "raw": "namin.",
+    "start": 193.48,
+    "end": 193.88,
+    "frame": 5804
+  },
+  {
+    "word": "AT",
+    "raw": "At",
+    "start": 194.34,
+    "end": 194.58,
+    "frame": 5830
+  },
+  {
+    "word": "DAHAN-DAHAN,",
+    "raw": "dahan-dahan,",
+    "start": 194.58,
+    "end": 195.49,
+    "frame": 5837
+  },
+  {
+    "word": "BINURA",
+    "raw": "binura",
+    "start": 195.49,
+    "end": 196.4,
+    "frame": 5865
+  },
+  {
+    "word": "NIYA",
+    "raw": "niya",
+    "start": 196.4,
+    "end": 196.68,
+    "frame": 5892
+  },
+  {
+    "word": "ANG",
+    "raw": "ang",
+    "start": 196.68,
+    "end": 196.8,
+    "frame": 5900
+  },
+  {
+    "word": "PANGALAN",
+    "raw": "pangalan",
+    "start": 196.8,
+    "end": 197.22,
+    "frame": 5904
+  },
+  {
+    "word": "KO.",
+    "raw": "ko.",
+    "start": 197.22,
+    "end": 197.48,
+    "frame": 5917
+  },
+  {
+    "word": "SABI",
+    "raw": "Sabi",
+    "start": 197.94,
+    "end": 198.32,
+    "frame": 5938
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 198.32,
+    "end": 198.46,
+    "frame": 5950
+  },
+  {
+    "word": "YO,",
+    "raw": "yo,",
+    "start": 198.46,
+    "end": 198.94,
+    "frame": 5954
+  },
+  {
+    "word": "NICO,",
+    "raw": "Nico,",
+    "start": 198.94,
+    "end": 199.42,
+    "frame": 5968
+  },
+  {
+    "word": "BULONG",
+    "raw": "bulong",
+    "start": 199.42,
+    "end": 199.74,
+    "frame": 5983
+  },
+  {
+    "word": "NG",
+    "raw": "ng",
+    "start": 199.74,
+    "end": 199.86,
+    "frame": 5992
+  },
+  {
+    "word": "KAPITAN.",
+    "raw": "kapitan.",
+    "start": 199.86,
+    "end": 200.34,
+    "frame": 5996
+  },
+  {
+    "word": "BAWAL",
+    "raw": "Bawal",
+    "start": 200.34,
+    "end": 201.2,
+    "frame": 6010
+  },
+  {
+    "word": "NA",
+    "raw": "na",
+    "start": 201.2,
+    "end": 201.36,
+    "frame": 6036
+  },
+  {
+    "word": "BAWAL.",
+    "raw": "bawal.",
+    "start": 201.36,
+    "end": 202.24,
+    "frame": 6041
+  },
+  {
+    "word": "IKAW,",
+    "raw": "Ikaw,",
+    "start": 202.24,
+    "end": 203.12,
+    "frame": 6067
+  },
+  {
+    "word": "ANONG",
+    "raw": "anong",
+    "start": 203.12,
+    "end": 203.3,
+    "frame": 6094
+  },
+  {
+    "word": "MERON",
+    "raw": "meron",
+    "start": 203.3,
+    "end": 203.62,
+    "frame": 6099
+  },
+  {
+    "word": "SA",
+    "raw": "sa",
+    "start": 203.62,
+    "end": 203.72,
+    "frame": 6109
+  },
+  {
+    "word": "BARANGAY",
+    "raw": "barangay",
+    "start": 203.72,
+    "end": 204.14,
+    "frame": 6112
+  },
+  {
+    "word": "NYO?",
+    "raw": "nyo?",
+    "start": 204.14,
+    "end": 204.36,
+    "frame": 6124
+  }
+]

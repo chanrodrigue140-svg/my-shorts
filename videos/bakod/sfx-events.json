@@ -1,0 +1,306 @@
+[
+ {
+  "time": 0.0,
+  "frame": 0,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "hook",
+  "see": "hook"
+ },
+ {
+  "time": 9.93,
+  "frame": 298,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "bawal",
+  "see": "bawal"
+ },
+ {
+  "time": 26.77,
+  "frame": 803,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "50 m",
+  "see": "50 m"
+ },
+ {
+  "time": 36.23,
+  "frame": 1087,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "night",
+  "see": "night"
+ },
+ {
+  "time": 39.67,
+  "frame": 1190,
+  "sfx": "thunder",
+  "volume": 0.7,
+  "why": "giant",
+  "see": "giant"
+ },
+ {
+  "time": 50.57,
+  "frame": 1517,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "red eyes",
+  "see": "red eyes"
+ },
+ {
+  "time": 54.73,
+  "frame": 1642,
+  "sfx": "thud",
+  "volume": 0.8,
+  "why": "giant step",
+  "see": "giant step"
+ },
+ {
+  "time": 56.13,
+  "frame": 1684,
+  "sfx": "thud",
+  "volume": 0.8,
+  "why": "giant step",
+  "see": "giant step"
+ },
+ {
+  "time": 56.87,
+  "frame": 1706,
+  "sfx": "thud",
+  "volume": 0.8,
+  "why": "giant step",
+  "see": "giant step"
+ },
+ {
+  "time": 57.47,
+  "frame": 1724,
+  "sfx": "thud",
+  "volume": 0.8,
+  "why": "giant step",
+  "see": "giant step"
+ },
+ {
+  "time": 59.6,
+  "frame": 1788,
+  "sfx": "thunder",
+  "volume": 0.6,
+  "why": "eaten",
+  "see": "eaten"
+ },
+ {
+  "time": 66.57,
+  "frame": 1997,
+  "sfx": "plane_pass",
+  "volume": 0.9,
+  "why": "the plane",
+  "see": "the plane"
+ },
+ {
+  "time": 73.83,
+  "frame": 2215,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "drop",
+  "see": "drop"
+ },
+ {
+  "time": 76.1,
+  "frame": 2283,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "crate lands",
+  "see": "crate lands"
+ },
+ {
+  "time": 77.03,
+  "frame": 2311,
+  "sfx": "clink",
+  "volume": 0.5,
+  "why": "cans",
+  "see": "cans"
+ },
+ {
+  "time": 80.43,
+  "frame": 2413,
+  "sfx": "paper",
+  "volume": 0.7,
+  "why": "list",
+  "see": "list"
+ },
+ {
+  "time": 85.53,
+  "frame": 2566,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "balloon",
+  "see": "balloon"
+ },
+ {
+  "time": 87.3,
+  "frame": 2619,
+  "sfx": "cheer",
+  "volume": 0.5,
+  "why": "complete",
+  "see": "complete"
+ },
+ {
+  "time": 90.17,
+  "frame": 2705,
+  "sfx": "plane_pass",
+  "volume": 0.7,
+  "why": "plane away",
+  "see": "plane away"
+ },
+ {
+  "time": 97.87,
+  "frame": 2936,
+  "sfx": "clang",
+  "volume": 0.4,
+  "why": "climb",
+  "see": "climb"
+ },
+ {
+  "time": 100.83,
+  "frame": 3025,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "wave",
+  "see": "wave"
+ },
+ {
+  "time": 103.33,
+  "frame": 3100,
+  "sfx": "plane_pass",
+  "volume": 0.6,
+  "why": "shadow on moon",
+  "see": "shadow on moon"
+ },
+ {
+  "time": 107.87,
+  "frame": 3236,
+  "sfx": "thunder",
+  "volume": 0.7,
+  "why": "gone",
+  "see": "gone"
+ },
+ {
+  "time": 111.63,
+  "frame": 3349,
+  "sfx": "fwump",
+  "volume": 0.5,
+  "why": "slipper",
+  "see": "slipper"
+ },
+ {
+  "time": 117.87,
+  "frame": 3536,
+  "sfx": "clang",
+  "volume": 0.4,
+  "why": "climb",
+  "see": "climb"
+ },
+ {
+  "time": 120.0,
+  "frame": 3600,
+  "sfx": "clang",
+  "volume": 0.4,
+  "why": "climb",
+  "see": "climb"
+ },
+ {
+  "time": 121.67,
+  "frame": 3650,
+  "sfx": "clang",
+  "volume": 0.4,
+  "why": "climb",
+  "see": "climb"
+ },
+ {
+  "time": 124.17,
+  "frame": 3725,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "top",
+  "see": "top"
+ },
+ {
+  "time": 131.23,
+  "frame": 3937,
+  "sfx": "horn",
+  "volume": 0.4,
+  "why": "highway",
+  "see": "highway"
+ },
+ {
+  "time": 143.7,
+  "frame": 4311,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "plane",
+  "see": "plane"
+ },
+ {
+  "time": 146.83,
+  "frame": 4405,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "understood",
+  "see": "understood"
+ },
+ {
+  "time": 160.83,
+  "frame": 4825,
+  "sfx": "ding",
+  "volume": 0.5,
+  "why": "just board",
+  "see": "just board"
+ },
+ {
+  "time": 162.67,
+  "frame": 4880,
+  "sfx": "plane_pass",
+  "volume": 0.6,
+  "why": "flashback",
+  "see": "flashback"
+ },
+ {
+  "time": 171.53,
+  "frame": 5146,
+  "sfx": "whoosh",
+  "volume": 0.6,
+  "why": "junjun",
+  "see": "junjun"
+ },
+ {
+  "time": 181.73,
+  "frame": 5452,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "look down",
+  "see": "look down"
+ },
+ {
+  "time": 188.43,
+  "frame": 5653,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "silent",
+  "see": "silent"
+ },
+ {
+  "time": 195.5,
+  "frame": 5865,
+  "sfx": "paper",
+  "volume": 0.8,
+  "why": "erase",
+  "see": "erase"
+ },
+ {
+  "time": 200.33,
+  "frame": 6010,
+  "sfx": "thunder",
+  "volume": 0.8,
+  "why": "bawal",
+  "see": "bawal"
+ }
+]
