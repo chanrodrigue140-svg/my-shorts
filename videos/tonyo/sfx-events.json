@@ -1,0 +1,650 @@
+[
+ {
+  "time": 4.27,
+  "frame": 128,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin in tin",
+  "see": "coin in tin"
+ },
+ {
+  "time": 5.27,
+  "frame": 158,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin in tin",
+  "see": "coin in tin"
+ },
+ {
+  "time": 7.03,
+  "frame": 211,
+  "sfx": "clink",
+  "volume": 0.4,
+  "why": "phone",
+  "see": "phone"
+ },
+ {
+  "time": 9.77,
+  "frame": 293,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "a year later",
+  "see": "a year later"
+ },
+ {
+  "time": 11.53,
+  "frame": 346,
+  "sfx": "ding",
+  "volume": 0.5,
+  "why": "he alone has one",
+  "see": "he alone has one"
+ },
+ {
+  "time": 14.0,
+  "frame": 420,
+  "sfx": "bang",
+  "volume": 0.6,
+  "why": "engines die",
+  "see": "engines die"
+ },
+ {
+  "time": 20.5,
+  "frame": 615,
+  "sfx": "clink",
+  "volume": 0.4,
+  "why": "tag",
+  "see": "tag"
+ },
+ {
+  "time": 25.27,
+  "frame": 758,
+  "sfx": "message",
+  "volume": 0.8,
+  "why": "ad",
+  "see": "ad"
+ },
+ {
+  "time": 29.6,
+  "frame": 888,
+  "sfx": "clink",
+  "volume": 0.4,
+  "why": "line",
+  "see": "line"
+ },
+ {
+  "time": 32.4,
+  "frame": 972,
+  "sfx": "taps",
+  "volume": 0.8,
+  "why": "apply",
+  "see": "apply"
+ },
+ {
+  "time": 35.83,
+  "frame": 1075,
+  "sfx": "coins",
+  "volume": 0.8,
+  "why": "money in",
+  "see": "money in"
+ },
+ {
+  "time": 37.07,
+  "frame": 1112,
+  "sfx": "jingle",
+  "volume": 0.35,
+  "why": "glad",
+  "see": "glad"
+ },
+ {
+  "time": 41.87,
+  "frame": 1256,
+  "sfx": "bill1",
+  "volume": 0.6,
+  "why": "boundary",
+  "see": "boundary"
+ },
+ {
+  "time": 44.83,
+  "frame": 1345,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin",
+  "see": "coin"
+ },
+ {
+  "time": 46.17,
+  "frame": 1385,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin",
+  "see": "coin"
+ },
+ {
+  "time": 47.5,
+  "frame": 1425,
+  "sfx": "coins",
+  "volume": 0.6,
+  "why": "coins",
+  "see": "coins"
+ },
+ {
+  "time": 49.0,
+  "frame": 1470,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "dusk",
+  "see": "dusk"
+ },
+ {
+  "time": 53.73,
+  "frame": 1612,
+  "sfx": "whoosh",
+  "volume": 0.6,
+  "why": "ride",
+  "see": "ride"
+ },
+ {
+  "time": 55.33,
+  "frame": 1660,
+  "sfx": "horn",
+  "volume": 0.4,
+  "why": "horn",
+  "see": "horn"
+ },
+ {
+  "time": 57.07,
+  "frame": 1712,
+  "sfx": "whoosh",
+  "volume": 0.4,
+  "why": "ride",
+  "see": "ride"
+ },
+ {
+  "time": 60.33,
+  "frame": 1810,
+  "sfx": "bill2",
+  "volume": 0.6,
+  "why": "boundary",
+  "see": "boundary"
+ },
+ {
+  "time": 63.83,
+  "frame": 1915,
+  "sfx": "horn",
+  "volume": 0.35,
+  "why": "board",
+  "see": "board"
+ },
+ {
+  "time": 67.2,
+  "frame": 2016,
+  "sfx": "message",
+  "volume": 0.8,
+  "why": "text",
+  "see": "text"
+ },
+ {
+  "time": 68.6,
+  "frame": 2058,
+  "sfx": "rattle",
+  "volume": 0.6,
+  "why": "sms",
+  "see": "sms"
+ },
+ {
+  "time": 69.87,
+  "frame": 2096,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "9,200",
+  "see": "9,200"
+ },
+ {
+  "time": 73.73,
+  "frame": 2212,
+  "sfx": "bill3",
+  "volume": 0.6,
+  "why": "gas",
+  "see": "gas"
+ },
+ {
+  "time": 75.27,
+  "frame": 2258,
+  "sfx": "splash",
+  "volume": 0.4,
+  "why": "fuel",
+  "see": "fuel"
+ },
+ {
+  "time": 78.33,
+  "frame": 2350,
+  "sfx": "message",
+  "volume": 0.8,
+  "why": "second text",
+  "see": "second text"
+ },
+ {
+  "time": 84.67,
+  "frame": 2540,
+  "sfx": "ding",
+  "volume": 0.4,
+  "why": "nice",
+  "see": "nice"
+ },
+ {
+  "time": 87.4,
+  "frame": 2622,
+  "sfx": "clang",
+  "volume": 0.8,
+  "why": "tin breaks",
+  "see": "tin breaks"
+ },
+ {
+  "time": 87.53,
+  "frame": 2626,
+  "sfx": "coins",
+  "volume": 0.9,
+  "why": "coins spill",
+  "see": "coins spill"
+ },
+ {
+  "time": 89.9,
+  "frame": 2697,
+  "sfx": "coins",
+  "volume": 0.6,
+  "why": "8,400",
+  "see": "8,400"
+ },
+ {
+  "time": 95.0,
+  "frame": 2850,
+  "sfx": "clang",
+  "volume": 0.5,
+  "why": "repair",
+  "see": "repair"
+ },
+ {
+  "time": 96.0,
+  "frame": 2880,
+  "sfx": "ding",
+  "volume": 0.6,
+  "why": "fixed",
+  "see": "fixed"
+ },
+ {
+  "time": 97.13,
+  "frame": 2914,
+  "sfx": "whoosh",
+  "volume": 0.55,
+  "why": "ride",
+  "see": "ride"
+ },
+ {
+  "time": 102.4,
+  "frame": 3072,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin",
+  "see": "coin"
+ },
+ {
+  "time": 103.27,
+  "frame": 3098,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin",
+  "see": "coin"
+ },
+ {
+  "time": 105.53,
+  "frame": 3166,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "12,167",
+  "see": "12,167"
+ },
+ {
+  "time": 108.2,
+  "frame": 3246,
+  "sfx": "squeak",
+  "volume": 0.35,
+  "why": "ha?",
+  "see": "ha?"
+ },
+ {
+  "time": 112.17,
+  "frame": 3365,
+  "sfx": "coin",
+  "volume": 0.7,
+  "why": "coin",
+  "see": "coin"
+ },
+ {
+  "time": 113.33,
+  "frame": 3400,
+  "sfx": "coins",
+  "volume": 0.6,
+  "why": "coins",
+  "see": "coins"
+ },
+ {
+  "time": 116.97,
+  "frame": 3509,
+  "sfx": "thud",
+  "volume": 0.7,
+  "why": "18,504",
+  "see": "18,504"
+ },
+ {
+  "time": 119.6,
+  "frame": 3588,
+  "sfx": "message",
+  "volume": 0.6,
+  "why": "collector",
+  "see": "collector"
+ },
+ {
+  "time": 121.83,
+  "frame": 3655,
+  "sfx": "message",
+  "volume": 0.5,
+  "why": "wife",
+  "see": "wife"
+ },
+ {
+  "time": 122.97,
+  "frame": 3689,
+  "sfx": "message",
+  "volume": 0.5,
+  "why": "friend",
+  "see": "friend"
+ },
+ {
+  "time": 125.47,
+  "frame": 3764,
+  "sfx": "jingle",
+  "volume": 0.6,
+  "why": "second tricycle",
+  "see": "second tricycle"
+ },
+ {
+  "time": 128.33,
+  "frame": 3850,
+  "sfx": "whoosh",
+  "volume": 0.55,
+  "why": "ride",
+  "see": "ride"
+ },
+ {
+  "time": 132.53,
+  "frame": 3976,
+  "sfx": "applause",
+  "volume": 0.35,
+  "why": "two earn",
+  "see": "two earn"
+ },
+ {
+  "time": 134.67,
+  "frame": 4040,
+  "sfx": "thunder",
+  "volume": 0.5,
+  "why": "storm",
+  "see": "storm"
+ },
+ {
+  "time": 136.53,
+  "frame": 4096,
+  "sfx": "message",
+  "volume": 0.8,
+  "why": "last text",
+  "see": "last text"
+ },
+ {
+  "time": 138.3,
+  "frame": 4149,
+  "sfx": "thunder",
+  "volume": 0.8,
+  "why": "42,800",
+  "see": "42,800"
+ },
+ {
+  "time": 143.53,
+  "frame": 4306,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "not enough",
+  "see": "not enough"
+ },
+ {
+  "time": 144.33,
+  "frame": 4330,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 145.73,
+  "frame": 4372,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 147.1,
+  "frame": 4413,
+  "sfx": "thud",
+  "volume": 0.55,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 148.53,
+  "frame": 4456,
+  "sfx": "thud",
+  "volume": 0.6000000000000001,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 150.27,
+  "frame": 4508,
+  "sfx": "thud",
+  "volume": 0.65,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 151.73,
+  "frame": 4552,
+  "sfx": "thud",
+  "volume": 0.7,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 152.33,
+  "frame": 4570,
+  "sfx": "thud",
+  "volume": 0.75,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 153.27,
+  "frame": 4598,
+  "sfx": "thud",
+  "volume": 0.8,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 153.73,
+  "frame": 4612,
+  "sfx": "thud",
+  "volume": 0.8500000000000001,
+  "why": "loan block",
+  "see": "loan block"
+ },
+ {
+  "time": 155.33,
+  "frame": 4660,
+  "sfx": "taps",
+  "volume": 0.5,
+  "why": "stairs",
+  "see": "stairs"
+ },
+ {
+  "time": 157.83,
+  "frame": 4735,
+  "sfx": "splash",
+  "volume": 0.5,
+  "why": "water",
+  "see": "water"
+ },
+ {
+  "time": 160.83,
+  "frame": 4825,
+  "sfx": "splash",
+  "volume": 0.8,
+  "why": "suddenly",
+  "see": "suddenly"
+ },
+ {
+  "time": 161.67,
+  "frame": 4850,
+  "sfx": "splash",
+  "volume": 0.7,
+  "why": "under",
+  "see": "under"
+ },
+ {
+  "time": 165.13,
+  "frame": 4954,
+  "sfx": "coins",
+  "volume": 0.6,
+  "why": "doubling",
+  "see": "doubling"
+ },
+ {
+  "time": 167.47,
+  "frame": 5024,
+  "sfx": "coins",
+  "volume": 0.65,
+  "why": "doubling",
+  "see": "doubling"
+ },
+ {
+  "time": 169.13,
+  "frame": 5074,
+  "sfx": "coins",
+  "volume": 0.7,
+  "why": "doubling",
+  "see": "doubling"
+ },
+ {
+  "time": 172.37,
+  "frame": 5171,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "sinks",
+  "see": "sinks"
+ },
+ {
+  "time": 173.07,
+  "frame": 5192,
+  "sfx": "thud",
+  "volume": 0.6,
+  "why": "down",
+  "see": "down"
+ },
+ {
+  "time": 173.83,
+  "frame": 5215,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "rises",
+  "see": "rises"
+ },
+ {
+  "time": 176.33,
+  "frame": 5290,
+  "sfx": "taps",
+  "volume": 0.6,
+  "why": "chalk",
+  "see": "chalk"
+ },
+ {
+  "time": 177.57,
+  "frame": 5327,
+  "sfx": "ding",
+  "volume": 0.6,
+  "why": "compound interest",
+  "see": "compound interest"
+ },
+ {
+  "time": 179.17,
+  "frame": 5375,
+  "sfx": "message",
+  "volume": 0.6,
+  "why": "app",
+  "see": "app"
+ },
+ {
+  "time": 183.0,
+  "frame": 5490,
+  "sfx": "taps",
+  "volume": 0.5,
+  "why": "question",
+  "see": "question"
+ },
+ {
+  "time": 187.73,
+  "frame": 5632,
+  "sfx": "bill1",
+  "volume": 0.6,
+  "why": "sold",
+  "see": "sold"
+ },
+ {
+  "time": 190.57,
+  "frame": 5717,
+  "sfx": "whoosh",
+  "volume": 0.45,
+  "why": "ride",
+  "see": "ride"
+ },
+ {
+  "time": 196.0,
+  "frame": 5880,
+  "sfx": "jingle",
+  "volume": 0.7,
+  "why": "key",
+  "see": "key"
+ },
+ {
+  "time": 197.9,
+  "frame": 5937,
+  "sfx": "clang",
+  "volume": 0.6,
+  "why": "tin",
+  "see": "tin"
+ },
+ {
+  "time": 205.87,
+  "frame": 6176,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "utang",
+  "see": "utang"
+ },
+ {
+  "time": 206.47,
+  "frame": 6194,
+  "sfx": "ding",
+  "volume": 0.7,
+  "why": "ipon",
+  "see": "ipon"
+ }
+]
