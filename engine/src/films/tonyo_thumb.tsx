@@ -14,11 +14,11 @@ const W: React.FC<WorldProps> = ({ f }) => {
   return (
     <>
       <Terminal f={g} time="day" focus={[0, 0.8, 4]} />
-      <Tricycle pos={[1.3, 0, 2.5]} rotY={0.3} f={g} {...T_TRIKE} />
-      <Shadow pos={[0.72, 0.02, 4.6]} r={0.34} /><Shadow pos={[-0.62, 0.02, 4.6]} r={0.34} />
-      <Person {...TONYO} pos={[0.72, 0, 4.6]} rotY={-0.1} frame={g} tOffset={0.4} inHandL={<BiscuitTin pos={[0, -0.05, 0.12]} s={1.4} fill={1} />} track={{ beats: [{ f: 0, a: 'give', ex: 'beam' }] as any }} />
-      <Person {...EDWIN} pos={[-0.62, 0, 4.6]} rotY={0.1} frame={g} tOffset={1.2} track={{ beats: [{ f: 0, a: 'horrified', ex: 'horrified' }] as any }} />
-      {['8,000', '9,200', '12,167', '18,504', '42,800'].map((t, i) => <group key={t} position={[-1.35 + (i % 2) * 0.05, 0.2 + i * 0.4, 3.6]}><TBox size={[0.95, 0.38, 0.5]} color={['#F2D070', '#F0B04A', '#F08A3A', '#E0483A', '#B01C1C'][i]} /><Sign text={t} pos={[0, 0, 0.24]} w={0.85} h={0.3} bg={['#F2D070', '#F0B04A', '#F08A3A', '#E0483A', '#B01C1C'][i]} border="#111" fg={i > 2 ? '#FFF' : '#111'} size={0.8} /></group>)}
+      <Tricycle pos={[1.5, 0, 2.5]} rotY={0.3} f={g} {...T_TRIKE} />
+      <Shadow pos={[0.82, 0.02, 4.6]} r={0.34} /><Shadow pos={[-0.26, 0.02, 4.6]} r={0.34} />
+      <Person {...TONYO} pos={[0.82, 0, 4.6]} rotY={-0.1} frame={g} tOffset={0.4} inHandL={<BiscuitTin pos={[0, -0.05, 0.12]} s={1.4} fill={1} />} track={{ beats: [{ f: 0, a: 'give', ex: 'beam' }] as any }} />
+      <Person {...EDWIN} pos={[-0.26, 0, 4.6]} rotY={0.1} frame={g} tOffset={1.2} track={{ beats: [{ f: 0, a: 'horrified', ex: 'horrified' }] as any }} />
+      {['8,000', '9,200', '12,167', '18,504', '42,800'].map((t, i) => <group key={t} position={[-1.06 + (i % 2) * 0.05, 0.2 + i * 0.4, 3.6]}><TBox size={[0.95, 0.38, 0.5]} color={['#F2D070', '#F0B04A', '#F08A3A', '#E0483A', '#B01C1C'][i]} /><Sign text={t} pos={[0, 0, 0.24]} w={0.85} h={0.3} bg={['#F2D070', '#F0B04A', '#F08A3A', '#E0483A', '#B01C1C'][i]} border="#111" fg={i > 2 ? '#FFF' : '#111'} size={0.8} /></group>)}
     </>
   );
 };

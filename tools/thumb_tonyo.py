@@ -18,7 +18,7 @@ def line(t,y,size,fill,stroke='black',sw=None):
 line('8,000 LANG ANG INUTANG NIYA',28,50,'white')
 line('42,800',88,150,'#F2C230',stroke='#3A2A10',sw=11)
 line('ANG SININGIL SA KANYA!',250,60,'white')
-tail=(330,440); tip=(270,575)
+tail=(440,470); tip=(350,615)
 ang=math.atan2(tip[1]-tail[1],tip[0]-tail[0]); L=math.dist(tail,tip)
 rot=lambda px,py:(tail[0]+px*math.cos(ang)-py*math.sin(ang), tail[1]+px*math.sin(ang)+py*math.cos(ang))
 pts=[rot(*p) for p in [(0,-15),(L-50,-15),(L-50,-38),(L,0),(L-50,38),(L-50,15),(0,15)]]
