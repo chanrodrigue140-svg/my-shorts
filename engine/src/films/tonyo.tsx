@@ -314,7 +314,7 @@ const shots: Shot[] = [
 const film: FilmDef = {
   frames: 6213,
   voice: 'tonyo-voice.wav',
-  words: 'tonyo-words.json',
+  // no subtitles: the user asked for them off (2026-12-23)
   mouth: 'tonyo-mouth.json',
   sfx: 'tonyo-sfx.wav',
   shots, World, overlay: Overlay,
