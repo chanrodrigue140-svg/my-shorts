@@ -21,5 +21,7 @@ import ana from './ana';
 import ana_thumb from './ana_thumb';
 import salamin from './salamin';
 import salamin_thumb from './salamin_thumb';
+import katok from './katok';
+import katok_thumb from './katok_thumb';
 
-export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb, lolo, lolo_thumb, janitor, janitor_thumb, vanessa, vanessa_thumb, ana, ana_thumb, salamin, salamin_thumb };
+export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb, lolo, lolo_thumb, janitor, janitor_thumb, vanessa, vanessa_thumb, ana, ana_thumb, salamin, salamin_thumb, katok, katok_thumb };

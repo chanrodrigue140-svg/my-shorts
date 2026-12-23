@@ -59,7 +59,7 @@ const Candle: React.FC<{ pos: V3; f: number }> = ({ pos, f }) => (
   </group>
 );
 
-export const LumangBahay: React.FC<{ f: number; night?: boolean; door?: number; outside?: boolean }> = ({ f, night = false, door = 0, outside = true }) => (
+export const LumangBahay: React.FC<{ f: number; night?: boolean; door?: number; outside?: boolean; apShake?: number; apGlow?: boolean }> = ({ f, night = false, door = 0, outside = true, apShake = 0, apGlow = false }) => (
   <>
     {night
       ? <Lights keyColor="#9AB0E0" keyPos={[-3, 6, 4]} keyI={1.1} fill="#6A7AA8" fillI={0.7} amb={0.3} shadowBox={8} target={[-1, 0.8, -2]} rim="#FFC080" />
@@ -162,7 +162,8 @@ export const LumangBahay: React.FC<{ f: number; night?: boolean; door?: number; 
       {night && <Glow pos={[-0.08, 1.12, 0.0]} size={1.1} color="#FFC870" opacity={0.5} />}
       <TBox size={[0.06, 0.01, 0.2]} pos={[0.1, 0.745, 0.1]} color="#7A2A2A" outline={0} />
     </group>
-    <group position={[-4.65, 0, -0.9]}>
+    <group position={[-4.65 + apShake, 0, -0.9]} rotation={[0, 0, apShake * 2]}>
+      {apGlow && <><mesh position={[0.325, 1.05, 0]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[0.02, 1.7]} /><meshBasicMaterial color="#FFE6A0" /></mesh><Glow pos={[0.45, 1.1, 0]} size={1.0} color="#FFD080" opacity={0.45} /></>}
       <TBox size={[0.6, 2.0, 1.0]} pos={[0, 1.0, 0]} color={WOOD} />
       <TBox size={[0.02, 1.7, 0.45]} pos={[0.31, 1.05, -0.23]} color="#7A4A2A" /><TBox size={[0.02, 1.7, 0.45]} pos={[0.31, 1.05, 0.23]} color="#7A4A2A" />
       <TBox size={[0.02, 0.4, 0.3]} pos={[0.32, 1.3, 0.23]} color="#D8E4EC" outline={0} />
