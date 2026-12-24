@@ -27,6 +27,8 @@ const INK_W = 0.05;                       // character outline (owner 2026-12-16
 /** Ink outline for any geometry: back faces pushed out along the normals. One shared program per width. */
 const inkCache = new Map<string, THREE.Material>();
 const LineCtx = React.createContext({ w: 1, c: INK });   // a person's own line: width multiplier + colour (design.line)
+/** the richer finish of the user's own cast (design.plus, 2026-12-24): sleeves, skin hands with a thumb, real shoes, more light and shade, no burnt-out faces */
+const PlusCtx = React.createContext(false);
 const inkMat = (w: number, c = INK) => {
   let m = inkCache.get(w + c);
   if (!m) {
@@ -41,12 +43,12 @@ const inkMat = (w: number, c = INK) => {
 // colour comes from self-light (emissive = the drawing itself), the set's light only adds soft cel shading on top, so the strong
 // key and the ACES grade can't burn skin into red-orange. Shadows on the floor still come from the 3D body.
 const LIT = 0.3, SELF = 1.35;
-const toon = (color: string, map?: THREE.Texture) => {
+const toon = (color: string, map?: THREE.Texture, plus = false) => {
   const ink = color === INK;
-  const lit = new THREE.Color(map ? '#ffffff' : color).multiplyScalar(ink ? 1 : LIT);
+  const lit = new THREE.Color(map ? '#ffffff' : color).multiplyScalar(ink ? 1 : plus ? 0.42 : LIT);
   const m = new THREE.MeshToonMaterial({ color: lit, map: map ?? null, gradientMap: gradientMap(),
-    emissive: map ? '#ffffff' : color, emissiveMap: map ?? null, emissiveIntensity: ink ? 0 : SELF });
-  if (PC && !ink) {   // v2: an anime rim light (fresnel) on every character edge: warm, soft, separates them from the set
+    emissive: map ? '#ffffff' : color, emissiveMap: map ?? null, emissiveIntensity: ink ? 0 : plus ? 0.98 : SELF });
+  if ((PC || plus) && !ink) {   // v2: an anime rim light (fresnel) on every character edge: warm, soft, separates them from the set
     m.onBeforeCompile = (s) => {
       s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         float rimK = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 2.6);
@@ -58,8 +60,8 @@ const toon = (color: string, map?: THREE.Texture) => {
 };
 
 export const Part: React.FC<{ geo: THREE.BufferGeometry; color: string; map?: THREE.Texture; pos?: V3; rot?: V3; scale?: V3; ink?: number }> = ({ geo, color, map, pos, rot, scale, ink: ink0 = INK_W }) => {
-  const pen = React.useContext(LineCtx), ink = +(ink0 * pen.w).toFixed(3);
-  const mat = useMemo(() => toon(color, map), [color, map]);
+  const pen = React.useContext(LineCtx), plus = React.useContext(PlusCtx), ink = +(ink0 * pen.w).toFixed(3);
+  const mat = useMemo(() => toon(color, map, plus), [color, map, plus]);
   return (
     <group position={pos} rotation={rot} scale={scale}>
       <mesh geometry={geo} material={mat} castShadow receiveShadow />
@@ -86,7 +88,7 @@ export interface Person3DProps {
   reachL?: V3; reachR?: V3;                         // hand targets in figure units (x right, y up from the ground, z forward)
   inHandL?: React.ReactNode; inHandR?: React.ReactNode;   // a prop held in that hand (metres, origin = the ball hand): it follows every action
   noArm?: 'L' | 'R';                                // leave one arm off (a film draws its own, e.g. the long roulette arm)
-  hat?: 'straw' | 'santa';                                    // a 3D hat on the head (straw: wide brim + red band)
+  hat?: 'straw' | 'santa' | 'cap';                                    // a 3D hat on the head (straw: wide brim + red band)
   path?: (f: number) => V3;                         // a walk: the position on every frame (wins over pos); the legs stride with the distance covered
 }
 
@@ -117,6 +119,7 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
   const hip = TH_ + SH_ * 0.98, top = hip + b.h, skull = (d as any).skull as string | undefined, [faceX, faceY] = skullSize(skull), HY = R * 0.78 * faceY, headY = top + HY;
   const k = height / (headY + R * 1.24 * faceY);
   const torso = useMemo(() => torsoOf((d as any).torso, b), [(d as any).torso, b]), line = { w: (d as any).line?.w ?? 1, c: (d as any).line?.c ?? INK };
+  const plus = !!(d as any).plus, bare = d.garment === 'sando', long = d.garment === 'blazer' || d.garment === 'barong', darkSkin = useMemo(() => '#' + new THREE.Color(skin).multiplyScalar(0.9).getHexString(), [skin]);
   const hairC = d.hairColor ?? '#1F1A17';
 
   // bell body: a lathe from the hem up over round shoulders (flattened front to back), painted with the troupe garment drawing
@@ -193,6 +196,7 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
   }, [(d as any).hair3, d.hair, d.accent, skull]);
   const hTex = hairTex(hairC);
   const hatGeo = useMemo(() => ({ brim: new THREE.CylinderGeometry(R * 2.05, R * 2.1, R * 0.07, 40), crown: new THREE.CylinderGeometry(R * 0.85, R * 1.0, R * 0.6, 32), band: new THREE.CylinderGeometry(R * 1.01, R * 1.02, R * 0.16, 32) }), []);
+  const capGeo = useMemo(() => { const dome = new THREE.SphereGeometry(1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2); dome.scale(R * 1.24, R * 0.92, R * 1.0); const bill = new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2); bill.scale(R * 0.78, R * 0.1, R * 0.62); const rim = new THREE.CylinderGeometry(1, 1, R * 0.17, 40, 1, true); rim.scale(R * 1.25, 1, R * 1.01); return { dome, bill, rim }; }, []);
   const ball = useMemo(() => new THREE.SphereGeometry(0.12, 20, 14), []);
   const foot = useMemo(() => { const g = new THREE.SphereGeometry(0.12, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(1, 0.7, 1.6); return g; }, []);
 
@@ -225,19 +229,25 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
       el = [sh[0] + d1[0] / n1 * UP, sh[1] + d1[1] / n1 * UP, sh[2] + d1[2] / n1 * UP];
       hd = [el[0] + d2[0] / n2 * FO, el[1] + d2[1] / n2 * FO, el[2] + d2[2] / n2 * FO];
     }
-    return { geo: noodle([sh, el, hd], LIMB / 2), hd };
+    if (!plus) return { geo: noodle([sh, el, hd], LIMB / 2), hd, sleeve: null, cuff: null, rot: 0 };
+    const V = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    const inn: V3 = [sh[0] - side * 0.1, sh[1] + 0.02, sh[2]], end = long ? V(el, hd, 0.72) : V(sh, el, 0.8);
+    return { geo: noodle([inn, el, hd], LIMB * 0.62), hd, sleeve: bare ? null : noodle(long ? [inn, el, end] : [inn, V(sh, el, 0.4), end], LIMB * (long ? 0.86 : 1.02)), cuff: end, rot: Math.atan2(hd[1] - el[1], hd[0] - el[0]) };
   });
 
   return (
-    <LineCtx.Provider value={line}>
+    <PlusCtx.Provider value={plus}><LineCtx.Provider value={line}>
     <group position={pos} rotation={[0, rotY, 0]} scale={k}>
       <group position={[(P.shake ?? 0), lift - ground, 0]} scale={[1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)]}>
         {legs.map((l, i) => <Part key={i} geo={l.geo} color={skirt ? line.c : pants} ink={0.02} />)}
-        {legs.map((l, i) => <Part key={i} geo={foot} ink={(d as any).line ? 0.018 : INK_W} color="#2A2220" pos={[l.ft[0], l.ft[1], l.ft[2] + 0.06]} />)}
+        {legs.map((l, i) => <Part key={i} geo={foot} ink={(d as any).line ? 0.018 : INK_W} color={plus ? (d as any).shoe ?? '#3A2A26' : '#2A2220'} pos={[l.ft[0], l.ft[1] + (plus ? 0.03 : 0), l.ft[2] + 0.06]} />)}
+        {plus && legs.map((l, i) => <Part key={i} geo={foot} ink={0.03} color="#F4EEE2" pos={[l.ft[0], l.ft[1], l.ft[2] + 0.06]} scale={[1.08, 0.38, 1.05]} />)}
         <group position={[0, hip, 0]} rotation={[0, 0, -(P.lean ?? 0) * 0.6]} scale={[1 + breathe, 1 - breathe * 0.5, 1]}>
           <Part geo={body} color={color} map={bodyTex} scale={[1, 1, 0.62]} />
-          {arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={a.geo} color={line.c} ink={0.02} />))}
-          {arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={ball} color={line.c} pos={a.hd} ink={0.02} />))}
+          {arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={a.geo} color={plus ? darkSkin : line.c} ink={plus ? 0.032 : 0.02} />))}
+          {arms.map((a, i) => (noArm === 'LR'[i] || !a.sleeve ? null : <group key={i}><Part geo={a.sleeve} color={color} ink={0.034} /><Part geo={ball} color={color} pos={a.cuff!} scale={long ? [0.76, 0.76, 0.76] : [0.9, 0.9, 0.9]} ink={0.034} /></group>))}
+          {arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={ball} color={plus ? darkSkin : line.c} pos={a.hd} ink={plus ? 0.034 : 0.02} />))}
+          {plus && arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={ball} color={darkSkin} pos={[a.hd[0] + Math.cos(a.rot + (i ? 1 : -1)) * 0.115, a.hd[1] + Math.sin(a.rot + (i ? 1 : -1)) * 0.115, a.hd[2] + 0.05]} scale={[0.42, 0.42, 0.42]} ink={0.05} />))}
           {inHandL && <group position={arms[0].hd} scale={1 / k}>{inHandL}</group>}
           {inHandR && <group position={arms[1].hd} scale={1 / k}>{inHandR}</group>}
           <group position={[0, b.h + HY - 0.02, 0.02]} rotation={[0, 0, -(P.headTilt ?? 0) - (P.lean ?? 0) * 0.3]}>
@@ -261,6 +271,11 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
               <mesh position={[R * 0.86, R * 1.02, 0]} castShadow><sphereGeometry args={[R * 0.22, 20, 14]} /><meshStandardMaterial color="#FFFFFF" roughness={0.9} /></mesh>
               <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[R * 0.88, R * 0.15, 14, 40]} /><meshStandardMaterial color="#FFFFFF" roughness={0.9} /></mesh>
             </group>}
+            {(d as any).moustache && <group position={[0, -R * 0.2, R * 0.86]}>{[-1, 1].map((q) => <Part key={q} geo={ball} color={(d as any).moustache} pos={[q * R * 0.17, 0, 0]} rot={[0, 0, -q * 0.3]} scale={[1.75, 0.62, 0.5]} ink={0.03} />)}</group>}
+            {hat === 'cap' && <group position={[0, R * 0.3, -R * 0.02]} rotation={[-0.16, 0, 0]}>
+              <Part geo={capGeo.dome} color="#D8302A" ink={0.04} /><Part geo={capGeo.bill} color="#B8221E" pos={[0, R * 0.06, -R * 1.0]} rot={[0.12, 0, 0]} ink={0.035} />
+              <Part geo={capGeo.rim} color="#B8221E" pos={[0, R * 0.05, 0]} ink={0.03} /><Part geo={ball} color="#B8221E" pos={[0, R * 0.92, 0]} scale={[0.6, 0.4, 0.6]} ink={0.03} />
+            </group>}
             {hat === 'straw' && <group position={[0, R * 0.62, -0.02]} rotation={[-0.08, 0, 0.04]}>
               <Part geo={hatGeo.brim} color="#E8C46A" />
               <Part geo={hatGeo.crown} color="#E3BC5E" pos={[0, R * 0.32, 0]} />
@@ -270,6 +285,6 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
         </group>
       </group>
     </group>
-    </LineCtx.Provider>
+    </LineCtx.Provider></PlusCtx.Provider>
   );
 };

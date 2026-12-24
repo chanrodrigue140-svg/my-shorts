@@ -271,15 +271,16 @@ import { useSun } from './v2fx';
 import { EffectComposer, DepthOfField, GodRays, N8AO, Bloom, HueSaturation, BrightnessContrast, Vignette as PPVignette, ToneMapping } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 // Measured 2026-12-16 against a Blender serye frame (sat 0.54-0.64, value ~0.50): deeper, warmer, focus on the actors.
+// 2026-12-24 (user: improve my places): contact shade in corners and under things on every machine, less glow on faces and white walls, lighter corners
 // focusDist (v2 only): world distance from the lens to the shot's subject: the subject sharp, the room in front and behind softly blurred
-export const Grade: React.FC<{ bloom?: number; sat?: number; contrast?: number; bright?: number; vignette?: number; focusDist?: number; blur?: number; ao?: number }> = ({ bloom = 0.4, sat = 0.08, contrast = 0.15, bright = -0.12, vignette = 0.55, focusDist, blur = 3.5, ao = PC ? 3.0 : 0 }) => {
+export const Grade: React.FC<{ bloom?: number; sat?: number; contrast?: number; bright?: number; vignette?: number; focusDist?: number; blur?: number; ao?: number }> = ({ bloom = 0.2, sat = 0.13, contrast = 0.13, bright = -0.06, vignette = 0.34, focusDist, blur = 3.5, ao = PC ? 3.0 : 2.2 }) => {
   const sun = useSun();
   return (
   <EffectComposer multisampling={4} autoClear={false}>{/* autoClear wipes the depth GodRays needs: the sun then shines through walls and faces */}
     {sun && PC ? <GodRays sun={sun} samples={80} density={0.98} decay={0.95} weight={0.85} exposure={0.85} clampMax={1} blur /> : <></>}
     {ao > 0 ? <N8AO aoRadius={PC ? 0.8 : 0.6} distanceFalloff={0.6} intensity={ao} quality={PC ? 'high' : 'medium'} halfRes={!PC} /> : <></>}
     {focusDist && PC ? <DepthOfField worldFocusDistance={focusDist} worldFocusRange={Math.max(1.6, focusDist * 0.55)} bokehScale={blur} /> : <></>}
-    <Bloom intensity={bloom} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur={PC} />
+    <Bloom intensity={bloom} luminanceThreshold={0.93} luminanceSmoothing={0.2} mipmapBlur={PC} />
     <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
     <HueSaturation saturation={sat} />
     <BrightnessContrast brightness={bright} contrast={contrast} />

@@ -87,10 +87,13 @@ export function buildHair(style: string, R: number, accent = '#E07A9A'): HairGeo
     case 'pixie': shortCut({ back: 1.72, side: 1.55, sweep: 0.75, fEnd: 1.04, lift: 0.03, flick: 0.05 }); break;
     case 'receding': shortCut({ fringe: 0, temples: false, lift: 0.04 }); break;
     case 'shaggy': shortCut({ back: 2.22, side: 1.98, fEnd: 1.06, flick: 0.2, nFringe: 7, sweep: 0.1 }); break;
-    case 'spiky':
-      shortCut({ back: 1.7, side: 1.55, fringe: 0, temples: true });
-      for (const [ph, n] of [[0.45, 5], [0.85, 7]] as const) fan(n, -1.5, 1.5 + (ph > 0.5 ? 0 : 0), (az) => ({ p: [[ph + 0.25, az], [ph - 0.12, az * 0.8]], w: 0.34 * R, lift: 0.18, flick: 0.75, g: 'top' }));
-      fan(5, 0.6 * PI, 1.4 * PI, (az) => ({ p: [[0.75, az], [0.35, az]], w: 0.34 * R, lift: 0.16, flick: 0.6, g: 'top' }));
+    case 'spiky':   // 2026-12-24: a short cap with pointed tufts going up and out, a jagged fringe (was a flat crown)
+      shortCut({ back: 1.7, side: 1.5, fringe: 0, temples: true });
+      for (const [az, ph, h] of [[-1.35, 0.95, 0.34], [-0.85, 0.72, 0.42], [-0.3, 0.55, 0.5], [0.3, 0.55, 0.46], [0.85, 0.72, 0.42], [1.35, 0.95, 0.34], [-2.1, 0.75, 0.38], [2.1, 0.75, 0.38], [PI, 0.7, 0.4], [-1.5, 0.35, 0.48], [1.5, 0.35, 0.48], [0, 0.12, 0.5], [2.6, 1.2, 0.3], [-2.6, 1.2, 0.3]] as const) {
+        const p0 = at([ph, az], 0.96), nn = at([ph, az]).sub(c).normalize(), up = nn.clone().add(new THREE.Vector3(Math.sin(az) * 0.15, 0.35, 0)).normalize(), g = new THREE.ConeGeometry(0.27 * R, h * R * 1.35, 10); g.translate(0, h * R * 0.55, 0);
+        g.applyMatrix4(new THREE.Matrix4().compose(p0, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up), new THREE.Vector3(1, 1, 1))); extras.push({ geo: g, color: '' });
+      }
+      fan(6, -1.0, 1.0, (az) => ({ p: [[0.45, az * 0.7], [0.98 + 0.06 * Math.cos(az * 9), az]], w: 0.3 * R, lift: 0.07, flick: 0.14, g: 'top' }));
       break;
     case 'pomp':
       shortCut({ fringe: 0, back: 1.85, side: 1.55, lift: 0.04 });
