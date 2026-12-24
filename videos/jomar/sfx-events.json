@@ -1,0 +1,538 @@
+[
+ {
+  "time": 0.267,
+  "frame": 8,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "12 buwan tag",
+  "see": "12 buwan tag"
+ },
+ {
+  "time": 2.833,
+  "frame": 85,
+  "sfx": "ding",
+  "volume": 0.45,
+  "why": "3 segundo tag",
+  "see": "3 segundo tag"
+ },
+ {
+  "time": 5.133,
+  "frame": 154,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "cut",
+  "see": "cut"
+ },
+ {
+  "time": 8.0,
+  "frame": 240,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "album glow",
+  "see": "album glow"
+ },
+ {
+  "time": 10.0,
+  "frame": 300,
+  "sfx": "horn",
+  "volume": 0.35,
+  "why": "rider passes",
+  "see": "rider passes"
+ },
+ {
+  "time": 13.2,
+  "frame": 396,
+  "sfx": "rattle",
+  "volume": 0.3,
+  "why": "cracked phone",
+  "see": "cracked phone"
+ },
+ {
+  "time": 18.467,
+  "frame": 554,
+  "sfx": "message",
+  "volume": 0.5,
+  "why": "typing",
+  "see": "typing"
+ },
+ {
+  "time": 21.433,
+  "frame": 643,
+  "sfx": "message",
+  "volume": 0.7,
+  "why": "reunion message",
+  "see": "reunion message"
+ },
+ {
+  "time": 22.533,
+  "frame": 676,
+  "sfx": "taps",
+  "volume": 0.3,
+  "why": "reactions",
+  "see": "reactions"
+ },
+ {
+  "time": 23.7,
+  "frame": 711,
+  "sfx": "horn",
+  "volume": 0.4,
+  "why": "new car",
+  "see": "new car"
+ },
+ {
+  "time": 25.6,
+  "frame": 768,
+  "sfx": "ding",
+  "volume": 0.4,
+  "why": "car shine",
+  "see": "car shine"
+ },
+ {
+  "time": 30.533,
+  "frame": 916,
+  "sfx": "paper",
+  "volume": 0.2,
+  "why": "phone in hand",
+  "see": "phone in hand"
+ },
+ {
+  "time": 33.0,
+  "frame": 990,
+  "sfx": "whoosh",
+  "volume": 0.35,
+  "why": "mall",
+  "see": "mall"
+ },
+ {
+  "time": 37.7,
+  "frame": 1131,
+  "sfx": "ding",
+  "volume": 0.45,
+  "why": "zero down",
+  "see": "zero down"
+ },
+ {
+  "time": 39.067,
+  "frame": 1172,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "4,700",
+  "see": "4,700"
+ },
+ {
+  "time": 41.533,
+  "frame": 1246,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "12 buwan",
+  "see": "12 buwan"
+ },
+ {
+  "time": 43.0,
+  "frame": 1290,
+  "sfx": "paper",
+  "volume": 0.45,
+  "why": "signing",
+  "see": "signing"
+ },
+ {
+  "time": 44.333,
+  "frame": 1330,
+  "sfx": "bang",
+  "volume": 0.35,
+  "why": "utang 1",
+  "see": "utang 1"
+ },
+ {
+  "time": 45.6,
+  "frame": 1368,
+  "sfx": "paper",
+  "volume": 0.4,
+  "why": "contract",
+  "see": "contract"
+ },
+ {
+  "time": 52.2,
+  "frame": 1566,
+  "sfx": "thud",
+  "volume": 0.4,
+  "why": "old shoes",
+  "see": "old shoes"
+ },
+ {
+  "time": 54.267,
+  "frame": 1628,
+  "sfx": "bang",
+  "volume": 0.38,
+  "why": "utang 2",
+  "see": "utang 2"
+ },
+ {
+  "time": 57.2,
+  "frame": 1716,
+  "sfx": "rewind",
+  "volume": 0.3,
+  "why": "polo look",
+  "see": "polo look"
+ },
+ {
+  "time": 60.967,
+  "frame": 1829,
+  "sfx": "bang",
+  "volume": 0.42,
+  "why": "utang 3",
+  "see": "utang 3"
+ },
+ {
+  "time": 64.033,
+  "frame": 1921,
+  "sfx": "paper",
+  "volume": 0.35,
+  "why": "album handed",
+  "see": "album handed"
+ },
+ {
+  "time": 65.667,
+  "frame": 1970,
+  "sfx": "crinkle",
+  "volume": 0.3,
+  "why": "old cover",
+  "see": "old cover"
+ },
+ {
+  "time": 72.067,
+  "frame": 2162,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "refuses",
+  "see": "refuses"
+ },
+ {
+  "time": 77.0,
+  "frame": 2310,
+  "sfx": "clink",
+  "volume": 0.35,
+  "why": "party",
+  "see": "party"
+ },
+ {
+  "time": 78.967,
+  "frame": 2369,
+  "sfx": "clack",
+  "volume": 0.6,
+  "why": "phone on table",
+  "see": "phone on table"
+ },
+ {
+  "time": 81.033,
+  "frame": 2431,
+  "sfx": "ding",
+  "volume": 0.4,
+  "why": "camera shine",
+  "see": "camera shine"
+ },
+ {
+  "time": 84.867,
+  "frame": 2546,
+  "sfx": "taps",
+  "volume": 0.45,
+  "why": "1",
+  "see": "1"
+ },
+ {
+  "time": 85.333,
+  "frame": 2560,
+  "sfx": "taps",
+  "volume": 0.45,
+  "why": "2",
+  "see": "2"
+ },
+ {
+  "time": 85.867,
+  "frame": 2576,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "3",
+  "see": "3"
+ },
+ {
+  "time": 87.467,
+  "frame": 2624,
+  "sfx": "clink",
+  "volume": 0.45,
+  "why": "toyo",
+  "see": "toyo"
+ },
+ {
+  "time": 90.167,
+  "frame": 2705,
+  "sfx": "clink",
+  "volume": 0.3,
+  "why": "someone asks",
+  "see": "someone asks"
+ },
+ {
+  "time": 95.667,
+  "frame": 2870,
+  "sfx": "fwump",
+  "volume": 0.4,
+  "why": "silence",
+  "see": "silence"
+ },
+ {
+  "time": 103.1,
+  "frame": 3093,
+  "sfx": "jingle",
+  "volume": 0.35,
+  "why": "album at home",
+  "see": "album at home"
+ },
+ {
+  "time": 105.0,
+  "frame": 3150,
+  "sfx": "door_shut",
+  "volume": 0.45,
+  "why": "goes out",
+  "see": "goes out"
+ },
+ {
+  "time": 106.067,
+  "frame": 3182,
+  "sfx": "horn",
+  "volume": 0.35,
+  "why": "jeep stop",
+  "see": "jeep stop"
+ },
+ {
+  "time": 114.267,
+  "frame": 3428,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "flash picture",
+  "see": "flash picture"
+ },
+ {
+  "time": 114.4,
+  "frame": 3432,
+  "sfx": "clack",
+  "volume": 0.5,
+  "why": "for rent",
+  "see": "for rent"
+ },
+ {
+  "time": 115.8,
+  "frame": 3474,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "stage",
+  "see": "stage"
+ },
+ {
+  "time": 118.367,
+  "frame": 3551,
+  "sfx": "ding",
+  "volume": 0.5,
+  "why": "title",
+  "see": "title"
+ },
+ {
+  "time": 119.8,
+  "frame": 3594,
+  "sfx": "clang",
+  "volume": 0.35,
+  "why": "spotlight on",
+  "see": "spotlight on"
+ },
+ {
+  "time": 123.167,
+  "frame": 3695,
+  "sfx": "clack",
+  "volume": 0.4,
+  "why": "light 1",
+  "see": "light 1"
+ },
+ {
+  "time": 123.633,
+  "frame": 3709,
+  "sfx": "clack",
+  "volume": 0.4,
+  "why": "light 2",
+  "see": "light 2"
+ },
+ {
+  "time": 124.1,
+  "frame": 3723,
+  "sfx": "clack",
+  "volume": 0.4,
+  "why": "light 3",
+  "see": "light 3"
+ },
+ {
+  "time": 124.567,
+  "frame": 3737,
+  "sfx": "clack",
+  "volume": 0.4,
+  "why": "light 4",
+  "see": "light 4"
+ },
+ {
+  "time": 125.033,
+  "frame": 3751,
+  "sfx": "clack",
+  "volume": 0.4,
+  "why": "light 5",
+  "see": "light 5"
+ },
+ {
+  "time": 127.667,
+  "frame": 3830,
+  "sfx": "fwump",
+  "volume": 0.35,
+  "why": "thought 1",
+  "see": "thought 1"
+ },
+ {
+  "time": 130.167,
+  "frame": 3905,
+  "sfx": "fwump",
+  "volume": 0.35,
+  "why": "thought 2",
+  "see": "thought 2"
+ },
+ {
+  "time": 133.667,
+  "frame": 4010,
+  "sfx": "bill1",
+  "volume": 0.45,
+  "why": "utang money",
+  "see": "utang money"
+ },
+ {
+  "time": 137.267,
+  "frame": 4118,
+  "sfx": "ding",
+  "volume": 0.4,
+  "why": "3 questions",
+  "see": "3 questions"
+ },
+ {
+  "time": 138.767,
+  "frame": 4163,
+  "sfx": "thud",
+  "volume": 0.4,
+  "why": "question 1",
+  "see": "question 1"
+ },
+ {
+  "time": 141.2,
+  "frame": 4236,
+  "sfx": "clang",
+  "volume": 0.35,
+  "why": "light goes down",
+  "see": "light goes down"
+ },
+ {
+  "time": 142.667,
+  "frame": 4280,
+  "sfx": "thud",
+  "volume": 0.4,
+  "why": "question 2",
+  "see": "question 2"
+ },
+ {
+  "time": 145.533,
+  "frame": 4366,
+  "sfx": "coins",
+  "volume": 0.45,
+  "why": "months",
+  "see": "months"
+ },
+ {
+  "time": 147.0,
+  "frame": 4410,
+  "sfx": "coins",
+  "volume": 0.45,
+  "why": "months",
+  "see": "months"
+ },
+ {
+  "time": 148.167,
+  "frame": 4445,
+  "sfx": "coins",
+  "volume": 0.5,
+  "why": "months",
+  "see": "months"
+ },
+ {
+  "time": 149.567,
+  "frame": 4487,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "4,700",
+  "see": "4,700"
+ },
+ {
+  "time": 151.533,
+  "frame": 4546,
+  "sfx": "bang",
+  "volume": 0.5,
+  "why": "56,400",
+  "see": "56,400"
+ },
+ {
+  "time": 155.1,
+  "frame": 4653,
+  "sfx": "thud",
+  "volume": 0.35,
+  "why": "question 3",
+  "see": "question 3"
+ },
+ {
+  "time": 156.4,
+  "frame": 4692,
+  "sfx": "jingle",
+  "volume": 0.4,
+  "why": "album",
+  "see": "album"
+ },
+ {
+  "time": 160.867,
+  "frame": 4826,
+  "sfx": "applause",
+  "volume": 0.35,
+  "why": "reunion again",
+  "see": "reunion again"
+ },
+ {
+  "time": 165.567,
+  "frame": 4967,
+  "sfx": "ding",
+  "volume": 0.4,
+  "why": "album shown",
+  "see": "album shown"
+ },
+ {
+  "time": 167.2,
+  "frame": 5016,
+  "sfx": "paper",
+  "volume": 0.4,
+  "why": "album open",
+  "see": "album open"
+ },
+ {
+  "time": 168.167,
+  "frame": 5045,
+  "sfx": "applause",
+  "volume": 0.25,
+  "why": "laughing together",
+  "see": "laughing together"
+ },
+ {
+  "time": 173.333,
+  "frame": 5200,
+  "sfx": "ding",
+  "volume": 0.45,
+  "why": "question",
+  "see": "question"
+ }
+]

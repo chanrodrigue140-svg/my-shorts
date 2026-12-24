@@ -16,6 +16,8 @@ import { FIG, poseFromTrack, type Pose, type Track } from './puppet';
 import type { CastDesign } from './NexusFigure';
 import { PC } from '../film/quality';
 import { buildHair, hairTex } from './hair3d';
+import { CHANNEL_BODY } from './look';
+import { torsoOf, skullSize, warpHead } from './shapes';
 
 type V3 = [number, number, number];
 const R = FIG.headR * 0.85 * 0.74;        // head radius in figure units (FIG.headR × cast scale × TROUPE_FIT.head)
@@ -23,14 +25,15 @@ const LIMB = 0.105, UP = FIG.upper * 0.76, FO = FIG.fore * 0.76, TH_ = FIG.thigh
 const INK_W = 0.05;                       // character outline (owner 2026-12-16: bold on people, thin on the world)
 
 /** Ink outline for any geometry: back faces pushed out along the normals. One shared program per width. */
-const inkCache = new Map<number, THREE.Material>();
-const inkMat = (w: number) => {
-  let m = inkCache.get(w);
+const inkCache = new Map<string, THREE.Material>();
+const LineCtx = React.createContext({ w: 1, c: INK });   // a person's own line: width multiplier + colour (design.line)
+const inkMat = (w: number, c = INK) => {
+  let m = inkCache.get(w + c);
   if (!m) {
-    const mm = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+    const mm = new THREE.MeshBasicMaterial({ color: c, side: THREE.BackSide });
     mm.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * INKW;').replace('void main() {', `#define INKW ${w.toFixed(4)}\nvoid main() {`); };
     mm.customProgramCacheKey = () => `ink${w}`;
-    inkCache.set(w, (m = mm));
+    inkCache.set(w + c, (m = mm));
   }
   return m;
 };
@@ -54,12 +57,13 @@ const toon = (color: string, map?: THREE.Texture) => {
   return m;
 };
 
-const Part: React.FC<{ geo: THREE.BufferGeometry; color: string; map?: THREE.Texture; pos?: V3; rot?: V3; scale?: V3; ink?: number }> = ({ geo, color, map, pos, rot, scale, ink = INK_W }) => {
+export const Part: React.FC<{ geo: THREE.BufferGeometry; color: string; map?: THREE.Texture; pos?: V3; rot?: V3; scale?: V3; ink?: number }> = ({ geo, color, map, pos, rot, scale, ink: ink0 = INK_W }) => {
+  const pen = React.useContext(LineCtx), ink = +(ink0 * pen.w).toFixed(3);
   const mat = useMemo(() => toon(color, map), [color, map]);
   return (
     <group position={pos} rotation={rot} scale={scale}>
       <mesh geometry={geo} material={mat} castShadow receiveShadow />
-      {ink > 0 && <mesh geometry={geo} material={inkMat(ink)} />}
+      {ink > 0 && <mesh geometry={geo} material={inkMat(ink, pen.c)} />}
     </group>
   );
 };
@@ -85,8 +89,9 @@ export interface Person3DProps {
   path?: (f: number) => V3;                         // a walk: the position on every frame (wins over pos); the legs stride with the distance covered
 }
 
-export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pants = '#2E3A4E', pos: pos0 = [0, 0, 0], rotY = 0, height = 1.55, pose, track, frame = 0, tOffset = 0, reachL, reachR, path, inHandL, inHandR, hat }) => {
+export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants = '#2E3A4E', pos: pos0 = [0, 0, 0], rotY = 0, height = 1.55, pose, track, frame = 0, tOffset = 0, reachL, reachR, path, inHandL, inHandR, hat }) => {
   // distance walked so far (metres) → figure units, so the walk cycle's feet plant without sliding (puppet.ts stride-matched walk)
+  const d = useMemo(() => ({ ...CHANNEL_BODY, ...design }) as CastDesign, [design]);
   let walked = 0;
   if (path) { let prev = path(0); for (let i = 2; i <= frame; i += 2) { const p = path(i); walked += Math.hypot(p[0] - prev[0], p[2] - prev[2]); prev = p; } }
   const pos = path ? path(frame) : pos0;
@@ -108,8 +113,9 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
   }
   const t = frame / 30 + tOffset;
   const b = BUILD[(d.troupe as keyof typeof BUILD) ?? 'standard'] ?? BUILD.standard;
-  const hip = TH_ + SH_ * 0.98, top = hip + b.h, headY = top + R * 0.78;
-  const k = height / (headY + R * 1.24);
+  const hip = TH_ + SH_ * 0.98, top = hip + b.h, skull = (d as any).skull as string | undefined, [faceX, faceY] = skullSize(skull), HY = R * 0.78 * faceY, headY = top + HY;
+  const k = height / (headY + R * 1.24 * faceY);
+  const torso = useMemo(() => torsoOf((d as any).torso, b), [(d as any).torso, b]), line = { w: (d as any).line?.w ?? 1, c: (d as any).line?.c ?? INK };
   const hairC = d.hairColor ?? '#1F1A17';
 
   // bell body: a lathe from the hem up over round shoulders (flattened front to back), painted with the troupe garment drawing
@@ -118,9 +124,9 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     const y0 = skirt ? -0.5 : -0.15, p: THREE.Vector2[] = [new THREE.Vector2(0.001, y0)];
     for (let i = 0; i <= 18; i++) {
       const u = i / 18, y = y0 + u * (b.h - 0.28 - y0);
-      p.push(new THREE.Vector2((skirt && y < 0.1 ? b.b * 1.06 : b.b) + (b.s * 1.07 - b.b) * Math.pow(u, 1.6), y));
+      p.push(new THREE.Vector2(torso ? (skirt ? Math.max(torso.at(u), b.b * 1.06 * (1 - u)) : torso.at(u)) : (skirt && y < 0.1 ? b.b * 1.06 : b.b) + (b.s * 1.07 - b.b) * Math.pow(u, 1.6), y));
     }
-    for (let i = 1; i <= 7; i++) { const a = (i / 7) * Math.PI / 2; p.push(new THREE.Vector2(Math.max(0.001, b.s * 1.07 * Math.cos(a)), b.h - 0.28 + 0.3 * Math.sin(a))); }
+    for (let i = 1; i <= 7; i++) { const a = (i / 7) * Math.PI / 2; const q = 1 / (torso?.corner ?? 1); p.push(new THREE.Vector2(Math.max(0.001, (torso?.top ?? b.s * 1.07) * Math.cos(a) ** q), b.h - 0.28 + 0.3 * Math.sin(a) ** q)); }
     // front half and back half, each with its own drawing: no collar, buttons, pockets or ID on anyone's back
     const X = b.b * 1.35, Y0 = -0.65, Y1 = b.h + 0.4;
     const g = mergeGeometries([0, 1].map((side) => {
@@ -134,13 +140,13 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     [d, plain].forEach((dd, side) => {
       ctx.save(); ctx.beginPath(); ctx.rect(side * 1024, 0, 1024, cv.height); ctx.clip();
       ctx.translate(512 + side * 1024, cv.height * Y1 / (Y1 - Y0)); ctx.scale(1024 / (2 * X), -1024 / (2 * X));
-      drawBody(ctx, dd, color, b, '#F2C230', skin, false, () => { (d as any).ownPrint?.(ctx, b); if (d.print) drawPrint(ctx, d.print, d.printColor ?? '#FFFFFF', b.b * 2, b.h); });
+      drawBody(ctx, dd, color, torso?.draw ?? b, '#F2C230', skin, false, () => { (d as any).ownPrint?.(ctx, b); if (d.print) drawPrint(ctx, d.print, d.printColor ?? '#FFFFFF', (torso?.draw.b ?? b.b) * 2, b.h); });
       (d as any).ownOver?.(ctx, b, side === 1);   // a channel's own outfit, painted over the shirt
       ctx.restore();
     });
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
     return { body: g, bodyTex: tx };
-  }, [b, d, color, skin]);
+  }, [b, d, color, skin, torso]);
 
   // head: the troupe skull as an ellipsoid; the front carries the face + hair-cap drawing (redrawn when the face changes)
   const { head, faceTex, faceCtx } = useMemo(() => {
@@ -154,15 +160,15 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     g.computeVertexNormals();
     const cv = document.createElement('canvas'); cv.width = cv.height = 1024;
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-    return { head: g, faceTex: tx, faceCtx: cv.getContext('2d')! };
-  }, []);
+    return { head: warpHead(skull, R, g), faceTex: tx, faceCtx: cv.getContext('2d')! };
+  }, [skull]);
   const weep = P.expression === 'crying' || P.expression === 'teary', drip = weep ? Math.floor(t * 8) % 8 : 0;   // tears run in 8 held steps
   const faceKey = JSON.stringify([drip, P.expression, P.look, P.blink, P.talk, P.face, P.fx, P.pupil, d, skin]);
   useMemo(() => {
     const ctx = faceCtx, W = 1.4 * R;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = skin; ctx.fillRect(0, 0, 1024, 1024);
     ctx.save(); ctx.translate(512, 512); ctx.scale(512 / W, -512 / W);
-    drawFace(ctx, d, P, R, skin, 0);
+    ctx.save(); ctx.scale(1 / faceX, 1 / faceY); drawFace(ctx, d, P, R, skin, 0); ctx.restore();   // the face keeps its drawing on every head shape
     if (weep) for (const k of [-1, 1]) {   // wet tracks + a drop running down each cheek
       const x = k * R * 0.36, y = -R * 0.14;
       ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(120,200,245,0.75)'; ctx.lineWidth = R * 0.085; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + k * R * 0.05, y - R * 0.42); ctx.stroke();
@@ -180,7 +186,10 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     faceTex.needsUpdate = true;
   }, [faceKey]);
 
-  const H = useMemo(() => buildHair((d as any).hair3 ?? d.hair ?? 'short', R, d.accent), [(d as any).hair3, d.hair, d.accent]);
+  const H = useMemo(() => {
+    const h = buildHair((d as any).hair3 ?? d.hair ?? 'short', R, d.accent), w = <T extends THREE.BufferGeometry | undefined>(g: T) => (g ? warpHead(skull, R, g) : g);
+    return { top: w(h.top), back: w(h.back), tail: w(h.tail), shell: w(h.shell), curls: w(h.curls), tailPivot: warpHead(skull, R, h.tailPivot), extras: h.extras.map((e) => ({ ...e, geo: warpHead(skull, R, e.geo) })) };
+  }, [(d as any).hair3, d.hair, d.accent, skull]);
   const hTex = hairTex(hairC);
   const hatGeo = useMemo(() => ({ brim: new THREE.CylinderGeometry(R * 2.05, R * 2.1, R * 0.07, 40), crown: new THREE.CylinderGeometry(R * 0.85, R * 1.0, R * 0.6, 32), band: new THREE.CylinderGeometry(R * 1.01, R * 1.02, R * 0.16, 32) }), []);
   const ball = useMemo(() => new THREE.SphereGeometry(0.12, 20, 14), []);
@@ -199,7 +208,7 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
     let arm = { ...A };
     if (!reach) { const out = 0.42 * Math.max(0, 1 - Math.abs(arm.s) / 0.8); arm = { s: arm.s + out, e: arm.e + out * 1.25 }; }   // troupe: arms hang off the body edge
     const sw = P.swing?.[side < 0 ? 0 : 1] ?? 0;
-    const sh: V3 = [side * b.s * 1.0, b.h - 0.2, 0];
+    const sh: V3 = [side * (torso ? torso.top * 0.93 : b.s), b.h - 0.2, 0];
     let el: V3, hd: V3;
     if (reach) {   // 2-bone IK to the target (relative to the shoulder in body space)
       const tgt: V3 = [reach[0], reach[1] - hip, reach[2]], v = new THREE.Vector3(tgt[0] - sh[0], tgt[1] - sh[1], tgt[2] - sh[2]);
@@ -219,17 +228,18 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
   });
 
   return (
+    <LineCtx.Provider value={line}>
     <group position={pos} rotation={[0, rotY, 0]} scale={k}>
       <group position={[(P.shake ?? 0), lift - ground, 0]} scale={[1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)]}>
-        {legs.map((l, i) => <Part key={i} geo={l.geo} color={skirt ? INK : pants} ink={0.02} />)}
-        {legs.map((l, i) => <Part key={i} geo={foot} color="#2A2220" pos={[l.ft[0], l.ft[1], l.ft[2] + 0.06]} />)}
+        {legs.map((l, i) => <Part key={i} geo={l.geo} color={skirt ? line.c : pants} ink={0.02} />)}
+        {legs.map((l, i) => <Part key={i} geo={foot} ink={(d as any).line ? 0.018 : INK_W} color="#2A2220" pos={[l.ft[0], l.ft[1], l.ft[2] + 0.06]} />)}
         <group position={[0, hip, 0]} rotation={[0, 0, -(P.lean ?? 0) * 0.6]} scale={[1 + breathe, 1 - breathe * 0.5, 1]}>
           <Part geo={body} color={color} map={bodyTex} scale={[1, 1, 0.62]} />
-          {arms.map((a, i) => <Part key={i} geo={a.geo} color={INK} ink={0.02} />)}
-          {arms.map((a, i) => <Part key={i} geo={ball} color={INK} pos={a.hd} ink={0.02} />)}
+          {arms.map((a, i) => <Part key={i} geo={a.geo} color={line.c} ink={0.02} />)}
+          {arms.map((a, i) => <Part key={i} geo={ball} color={line.c} pos={a.hd} ink={0.02} />)}
           {inHandL && <group position={arms[0].hd} scale={1 / k}>{inHandL}</group>}
           {inHandR && <group position={arms[1].hd} scale={1 / k}>{inHandR}</group>}
-          <group position={[0, b.h + R * 0.78 - 0.02, 0.02]} rotation={[0, 0, -(P.headTilt ?? 0) - (P.lean ?? 0) * 0.3]}>
+          <group position={[0, b.h + HY - 0.02, 0.02]} rotation={[0, 0, -(P.headTilt ?? 0) - (P.lean ?? 0) * 0.3]}>
             {/* 3D hair (hair3d.ts): the cap + top locks ride the head, the long locks and the tail swing on the hair spring; a breeze keeps it alive */}
             {H.shell && <Part geo={H.shell} color={hairC} ink={0.02} />}
             {H.curls && <Part geo={H.curls} color={hairC} map={hTex} ink={0.014} />}
@@ -253,5 +263,6 @@ export const Person3D: React.FC<Person3DProps> = ({ design: d, skin, color, pant
         </group>
       </group>
     </group>
+    </LineCtx.Provider>
   );
 };

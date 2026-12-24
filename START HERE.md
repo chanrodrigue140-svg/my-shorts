@@ -33,6 +33,7 @@ Make animated short videos with Claude: drawn characters with real 3D volume in 
 - **"I don't like …"** tells Claude what to change. It remembers it for the next video.
 - **how far is it?** tells you how far your video is.
 - **better sounds** adds a free professional sound library (on a computer) or your own sound files. Optional.
+- **change my style** gives your people another body style and picture finish (see `assets/styles.jpg`).
 - **change my channel** changes what your channel is about.
 - Whisper times the words in most languages (English, Tagalog, Spanish …). Languages with other alphabets are not tested yet.
 - Claude checks facts, but read them yourself before you post.

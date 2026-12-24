@@ -50,9 +50,9 @@ const Blackboard: React.FC<{ kind: 'curve' | 'ask'; k: number }> = ({ kind, k })
   );
 };
 
-export interface TerminalProps { f: number; time?: 'day' | 'dusk' | 'night'; focus?: V3; flood?: number; stairs?: boolean; board?: { kind: 'curve' | 'ask'; k: number }; storm?: boolean }
+export interface TerminalProps { f: number; time?: 'day' | 'dusk' | 'night'; focus?: V3; flood?: number; stairs?: boolean; board?: { kind: 'curve' | 'ask'; k: number }; storm?: boolean; title?: string; sub?: string }
 
-export const Terminal: React.FC<TerminalProps> = ({ f, time = 'day', focus = [0, 0.8, 3], flood = 0, stairs, board, storm }) => {
+export const Terminal: React.FC<TerminalProps> = ({ f, time = 'day', focus = [0, 0.8, 3], flood = 0, stairs, board, storm, title = 'TRICYCLE TERMINAL', sub = 'TODA  •  Pila po tayo' }) => {
   const N = time === 'night', D = time === 'dusk';
   return (
     <>
@@ -83,7 +83,7 @@ export const Terminal: React.FC<TerminalProps> = ({ f, time = 'day', focus = [0,
       {[-2.9, 2.9].map((x) => [-1.4, 0.9].map((z) => <group key={`${x}${z}`}><TCyl r={0.07} h={2.6} pos={[x, 1.4, z]} color="#2F8C5A" /><TBox size={[0.24, 0.2, 0.24]} pos={[x, 0.2, z]} color="#8A8478" /></group>))}
       <TBox size={[6.8, 0.09, 3.2]} pos={[0, 2.86, -0.3]} rot={[0.1, 0, 0]} color="#C8503A" />
       {Array.from({ length: 17 }, (_, i) => <TBox key={i} size={[0.04, 0.03, 3.2]} pos={[-3.2 + i * 0.4, 2.92, -0.3]} rot={[0.1, 0, 0]} color="#A03A2A" outline={0} />)}
-      <Sign text="TRICYCLE TERMINAL" sub="TODA  •  Pila po tayo" pos={[0, 2.5, 1.42]} w={4.6} h={0.62} bg="#1E5AA8" fg="#FFF6DC" border="#F2C230" size={0.46} />
+      <Sign text={title} sub={sub} pos={[0, 2.5, 1.42]} w={4.6} h={0.62} bg="#1E5AA8" fg="#FFF6DC" border="#F2C230" size={0.46} />
       <TBox size={[6.2, 1.15, 0.12]} pos={[0, 0.65, -1.6]} color="#F0E2B8" /><TBox size={[6.2, 0.3, 0.13]} pos={[0, 0.28, -1.59]} color="#2F8C5A" outline={0} />
       <TBox size={[5.0, 0.08, 0.46]} pos={[0, 0.58, -1.2]} color="#9A6A44" />
       {[-2.2, 0, 2.2].map((x) => <TBox key={x} size={[0.1, 0.5, 0.4]} pos={[x, 0.32, -1.2]} color="#7A4E32" />)}

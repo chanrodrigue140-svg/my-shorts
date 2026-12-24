@@ -7,5 +7,5 @@
 - People: the user's own Filipino cast (my-video-characters skill: Bea, Victor, Aling Nena, Lola Mering, Lolo Ben, Mang Berto, Nanay Rosa ...)
 - Mood: a mix: annoying, heartfelt, then a smile
 - Length: 60–120 seconds
-- Never: no quote marks (" or ') in scripts
+- Never: no quote marks (" or ') in scripts; no subtitles on the videos (leave `words` out of the film; user, 2026-12-24)
 - Notes: each scene opens with a strong hook in its first 2 seconds

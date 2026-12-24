@@ -8,6 +8,7 @@ import { AbsoluteFill, Audio, CalculateMetadataFunction, continueRender, delayRe
 import { ThreeCanvas } from '@remotion/three';
 import { CameraRig, Captions, Grade, Env, Word } from '../style/kit';
 import { LookCtx } from '../style/toon';
+import { FINISH } from '../style/look';
 import { SunProvider } from '../style/v2fx';
 import { preloadImages } from '../style/props2';
 import { CharStyleCtx } from '../style/Person';
@@ -38,8 +39,8 @@ const View: React.FC<{ film: FilmDef; cam: Required<Cam>; f: number; voice?: num
     <SunProvider>
     <CameraRig pos={cam.pos} target={cam.target} fov={cam.fov} roll={cam.roll} />
     <Env />
-    <LookCtx.Provider value={film.look ?? 'real'}><CharStyleCtx.Provider value={film.characters ?? 'volume'}><film.World f={f} voice={voice} old={old} /></CharStyleCtx.Provider></LookCtx.Provider>
-    <Grade focusDist={Math.hypot(cam.pos[0] - cam.target[0], cam.pos[1] - cam.target[1], cam.pos[2] - cam.target[2])} {...(film.grade ?? {})} />
+    <LookCtx.Provider value={film.look ?? FINISH.look ?? 'real'}><CharStyleCtx.Provider value={film.characters ?? 'volume'}><film.World f={f} voice={voice} old={old} /></CharStyleCtx.Provider></LookCtx.Provider>
+    <Grade focusDist={Math.hypot(cam.pos[0] - cam.target[0], cam.pos[1] - cam.target[1], cam.pos[2] - cam.target[2])} {...FINISH.grade} {...(film.grade ?? {})} />
     </SunProvider>
   </ThreeCanvas>
 );

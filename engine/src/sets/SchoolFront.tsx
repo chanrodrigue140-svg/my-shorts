@@ -31,10 +31,10 @@ const Bench: React.FC<{ pos: V3; rotY?: number }> = ({ pos, rotY = 0 }) => (
 );
 
 /** a black luxury car (faces +x): long body, dark glass, chrome grille, headlights, rims */
-export const SchoolCar: React.FC<{ pos: V3; rotY?: number; door?: number; f?: number }> = ({ pos, rotY = 0, door = 0 }) => (
+export const SchoolCar: React.FC<{ pos: V3; rotY?: number; door?: number; f?: number; color?: string }> = ({ pos, rotY = 0, door = 0, color = '#16181E' }) => (
   <group position={pos} rotation={[0, rotY, 0]}>
-    <TBox size={[4.4, 0.55, 1.75]} pos={[0, 0.5, 0]} color="#16181E" />
-    <TBox size={[2.3, 0.5, 1.6]} pos={[-0.2, 1.0, 0]} color="#16181E" />
+    <TBox size={[4.4, 0.55, 1.75]} pos={[0, 0.5, 0]} color={color} />
+    <TBox size={[2.3, 0.5, 1.6]} pos={[-0.2, 1.0, 0]} color={color} />
     <TBox size={[2.2, 0.4, 1.62]} pos={[-0.2, 1.02, 0]} color="#2A3442" emissive="#0A1420" emissiveIntensity={0.2} outline={0} />
     <TBox size={[0.04, 0.42, 1.0]} pos={[2.21, 0.52, 0]} color="#C8CCD4" />
     {[-0.6, 0.6].map((z) => <group key={z}><TBox size={[0.06, 0.12, 0.3]} pos={[2.2, 0.6, z]} color="#FFFFF0" emissive="#FFFFE0" emissiveIntensity={1.2} outline={0} /><TBox size={[0.06, 0.1, 0.25]} pos={[-2.2, 0.62, z]} color="#C8202A" emissive="#A01010" emissiveIntensity={0.8} outline={0} /></group>)}
@@ -47,7 +47,7 @@ export const SchoolCar: React.FC<{ pos: V3; rotY?: number; door?: number; f?: nu
     <TBox size={[4.42, 0.04, 1.77]} pos={[0, 0.66, 0]} color="#B8BCC4" outline={0} />
     {/* the rear door on the +z side swings open */}
     <group position={[-0.95, 0.75, 0.88]} rotation={[0, -door * 1.1, 0]}>
-      <TBox size={[1.0, 0.95, 0.06]} pos={[0.5, 0, 0]} color="#1A1C22" />
+      <TBox size={[1.0, 0.95, 0.06]} pos={[0.5, 0, 0]} color={color === '#16181E' ? '#1A1C22' : color} />
     </group>
     <TBox size={[0.3, 0.12, 0.1]} pos={[2.18, 0.35, 0]} color="#F2F2EE" outline={0} />
   </group>

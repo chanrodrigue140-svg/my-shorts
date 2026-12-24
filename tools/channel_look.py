@@ -2,6 +2,8 @@
 
   python3 tools/channel_look.py         makes the look once; an existing look is kept (a channel keeps its world)
   python3 tools/channel_look.py new     rolls another one (only when the user asks)
+  python3 tools/channel_look.py style 1            pick the people's style: 1, 2, 3 (assets/styles.jpg) or mix
+  python3 tools/channel_look.py style torso=box head=tall line=thin finish=movie      mix the parts yourself, one or more
   python3 tools/channel_look.py test    self-check
 
 Random on purpose: never pick the colours by hand, or many channels end up with the same world."""
@@ -9,6 +11,28 @@ import colorsys, json, random, re, sys
 from pathlib import Path
 
 FILE = Path(__file__).resolve().parent.parent / 'channel' / 'look.json'
+
+
+TORSO, HEAD, FINISH = ('round', 'box', 'wide'), ('tall', 'square', 'jaw'), ('soft', 'bold', 'movie')
+LINE = {'brown': {'w': 0.5, 'c': '#5B3426'}, 'bold': {'w': 1.1, 'c': '#16182E'}, 'thin': {'w': 0.3, 'c': '#1C0F12'}}
+STYLES = {'1': ('round', 'tall', 'brown', 'soft'), '2': ('box', 'square', 'bold', 'bold'), '3': ('wide', 'jaw', 'thin', 'movie')}
+
+
+def style(words, r=random.SystemRandom()):
+    """['2'] | ['mix'] | ['torso=box', 'head=tall'] -> the keys look.json gets"""
+    if words == ['mix'] or len(words) == 1 and words[0] in STYLES:
+        t, h, l, f = STYLES.get(words[0]) or (r.choice(TORSO), r.choice(HEAD), r.choice(list(LINE)), r.choice(FINISH))
+        return {'torso': t, 'skull': h, 'line': LINE[l], 'finish': f}
+    out = {}
+    for w in words:
+        k, _, v = w.partition('=')
+        allowed = {'torso': TORSO, 'head': HEAD, 'line': tuple(LINE), 'finish': FINISH}.get(k)
+        if not allowed or v not in allowed:
+            sys.exit(f'"{w}" is not a choice. Say 1, 2, 3 or mix, or: torso={"/".join(TORSO)} head={"/".join(HEAD)} line={"/".join(LINE)} finish={"/".join(FINISH)}')
+        out['skull' if k == 'head' else k] = LINE[v] if k == 'line' else v
+    if not out:
+        sys.exit('say which style: 1, 2, 3 or mix')
+    return out
 
 
 def roll(r=random.SystemRandom()):
@@ -37,15 +61,33 @@ def test():
         flat = [x[k] for k in x if k not in ('front', 'awning', 'houses', 'rug')] + x['houses'] + x['rug']
         assert all(re.fullmatch(r'#[0-9A-F]{6}', v) for v in flat), x
     assert len({(x['wall'], x['store']) for x in looks}) == 300
+    assert style(['2'])['torso'] == 'box' and style(['torso=wide', 'head=tall']) == {'torso': 'wide', 'skull': 'tall'}
+    assert len({json.dumps(style(['mix'])) for _ in range(300)}) > 40
+    for bad in (['4'], ['torso=egg'], []):
+        try:
+            style(bad)
+        except SystemExit:
+            continue
+        raise AssertionError(bad)
     print('self-check ok')
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['test']:
         test()
-    elif FILE.exists() and sys.argv[1:] != ['new']:
+    elif FILE.exists() and not sys.argv[1:]:
         print(f'kept: {FILE}')
-    else:
+    elif sys.argv[1:] not in ([], ['new']) and sys.argv[1] != 'style':
+        sys.exit(__doc__)
+    elif sys.argv[1:2] == ['style']:
+        new = style(sys.argv[2:])
+        old = json.loads(FILE.read_text('utf-8')) if FILE.exists() else roll()
         FILE.parent.mkdir(exist_ok=True)
-        FILE.write_text(json.dumps(roll(), indent=1), 'utf-8')
+        FILE.write_text(json.dumps({**old, **new}, indent=1), 'utf-8')
+        print('style: ' + ' · '.join(f'{k} {v}' for k, v in new.items() if k != 'line'))
+    else:
+        old = json.loads(FILE.read_text('utf-8')) if FILE.exists() else style(['mix'])   # new colours keep the people; a new channel starts with its own mix
+        keep = {k: old[k] for k in ('torso', 'skull', 'line', 'finish') if k in old}
+        FILE.parent.mkdir(exist_ok=True)
+        FILE.write_text(json.dumps({**roll(), **keep}, indent=1), 'utf-8')
         print(f'made: {FILE}')

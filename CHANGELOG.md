@@ -2,6 +2,14 @@
 
 To update: send Claude the new zip and say **update the pack**. Your channel, your videos and your own notes stay.
 
+## 1.4.1 (2026-12-23): choose your style
+**Your people, your style**
+- **3 new body styles.** Round and soft, box and bold, wide and movie-like. The faces, hair, clothes and actions work with every style.
+- **Pick or mix.** Choose 1, 2 or 3, mix the parts (body, head, line, picture finish), or take a random mix, so your videos look less like other channels.
+- **Change it any time.** Say **"change my style"**. New channels choose during setup. If you already have a channel, your people stay the same until you choose.
+
+The new style works on the next video you make. Finished videos don't change.
+
 ## 1.4 (2026-12-20)
 **Places**
 - **Your own world.** Every channel now gets its own wall, shop, sofa, roof and house colours and its own building style, picked at random once. Don't like yours? Say "new colours".

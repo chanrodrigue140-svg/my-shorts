@@ -28,12 +28,12 @@ export const Smoke: React.FC<{ pos: V3; f: number; k: number }> = ({ pos, f, k }
   </group>
 );
 
-export const Tricycle: React.FC<{ pos: V3; rotY?: number; f: number; color?: string; accent?: string; name?: string; plate?: string; spin?: number; smoke?: number; running?: boolean; night?: boolean; ribbon?: boolean; children?: React.ReactNode }> =
-  ({ pos, rotY = 0, f, color = '#2E6FD0', accent = '#F2C230', name = 'TONYO', plate = '014', spin = 0, smoke = 0, running, night, ribbon, children }) => {
+export const Tricycle: React.FC<{ pos: V3; rotY?: number; f: number; color?: string; accent?: string; name?: string; plate?: string; spin?: number; smoke?: number; running?: boolean; night?: boolean; ribbon?: boolean; /** a plain motorcycle with a delivery box, no sidecar or roof */ solo?: boolean; children?: React.ReactNode }> =
+  ({ pos, rotY = 0, f, color = '#2E6FD0', accent = '#F2C230', name = 'TONYO', plate = '014', spin = 0, smoke = 0, running, night, ribbon, solo, children }) => {
     const a = spin / 0.27, y = running ? Math.sin(f * 1.9) * 0.008 + Math.sin(spin * 1.7) * 0.012 : 0;
     return (
       <group position={pos} rotation={[0, rotY, 0]}>
-        <Wheel pos={[0, 0.32, 0.72]} a={a} /><Wheel pos={[0, 0.32, -0.72]} a={a} /><Wheel pos={[-1.5, 0.3, -0.3]} r={0.25} a={a} />
+        <Wheel pos={[0, 0.32, 0.72]} a={a} /><Wheel pos={[0, 0.32, -0.72]} a={a} />{!solo && <Wheel pos={[-1.5, 0.3, -0.3]} r={0.25} a={a} />}
         <group position={[0, y, 0]}>
           {/* ── motorcycle ── */}
           <TBox size={[0.2, 0.2, 0.6]} pos={[0, 0.78, 0.2]} rot={[-0.12, 0, 0]} color={color} round={0.09} />
@@ -50,6 +50,8 @@ export const Tricycle: React.FC<{ pos: V3; rotY?: number; f: number; color?: str
           <TCyl r={0.12} h={0.12} pos={[0, 0.92, 0.6]} rot={[Math.PI / 2, 0, 0]} color={CHROME} />
           <TCyl r={0.095} h={0.02} pos={[0, 0.92, 0.67]} rot={[Math.PI / 2, 0, 0]} color="#FFF4C8" emissive="#FFE9A0" emissiveIntensity={night ? 2 : 0.4} outline={0} />
           {night && <Glow pos={[0, 0.92, 0.75]} size={0.9} color="#FFE8A8" opacity={0.7} />}
+          {solo && <group position={[0, 1.08, -0.82]}><TBox size={[0.6, 0.56, 0.52]} color="#E8453A" /><TBox size={[0.63, 0.07, 0.55]} pos={[0, 0.29, 0]} color="#B8302A" /><Sign text="DELIVERY" pos={[0, 0, -0.27]} rot={[0, Math.PI, 0]} w={0.5} h={0.2} bg="#FFF6DC" fg="#C0302A" border="#C0302A" size={0.6} />{[-1, 1].map((s) => <Sign key={s} text="DELIVERY" pos={[s * 0.3, 0, 0]} rot={[0, s * Math.PI / 2, 0]} w={0.44} h={0.2} bg="#FFF6DC" fg="#C0302A" border="#C0302A" size={0.6} />)}</group>}
+          {!solo && <>
           {/* ── sidecar ── */}
           <group position={[-0.98, 0, 0]}>
             <TBox size={[0.92, 0.07, 1.5]} pos={[0, 0.3, 0]} color="#4A4E56" />
@@ -72,6 +74,7 @@ export const Tricycle: React.FC<{ pos: V3; rotY?: number; f: number; color?: str
           <TBox size={[1.7, 0.06, 1.45]} pos={[-0.55, 2.14, 0]} color={accent} round={0.03} />
           <Sign text={name} pos={[-0.55, 2.06, 0.86]} w={1.5} h={0.26} bg={accent} fg="#1E1A2A" border={color} size={0.75} />
           {Array.from({ length: 9 }, (_, i) => <TBox key={i} size={[0.05, 0.13, 0.01]} pos={[-1.4 + i * 0.21, 1.94, 0.84]} rot={[Math.sin(f * 0.2 + i) * 0.25, 0, 0]} color={i % 2 ? accent : '#F4F0E6'} outline={0} round={0} />)}
+          </>}
           {ribbon && <group position={[-0.98, 1.05, 0.82]}>
             <TBox size={[0.1, 0.62, 0.03]} pos={[0, -0.35, 0]} color="#E8304A" />
             {[-1, 1].map((s) => <TSphere key={s} r={0.13} pos={[s * 0.13, 0.02, 0]} scale={[1, 0.7, 0.4]} color="#E8304A" />)}<TSphere r={0.06} color="#C01E38" />
@@ -82,3 +85,26 @@ export const Tricycle: React.FC<{ pos: V3; rotY?: number; f: number; color?: str
       </group>
     );
   };
+
+/** a parked or moving passenger jeepney from outside: front +z, 4.6 m long, floor y 0.55; the open back at z -2.3 */
+export const JeepOutside: React.FC<{ pos: V3; rotY?: number; f: number; color?: string; route?: string; night?: boolean; spin?: number }> = ({ pos, rotY = 0, f, color = '#D8382E', route = 'CUBAO', night, spin = 0 }) => (
+  <group position={pos} rotation={[0, rotY, 0]}>
+    {[[-0.75, 1.45], [0.75, 1.45], [-0.75, -1.4], [0.75, -1.4]].map(([x, z], i) => <Wheel key={i} pos={[x, 0.36, z]} r={0.3} a={spin / 0.3} />)}
+    <group position={[0, Math.sin(f * 1.3) * 0.006, 0]}>
+      <TBox size={[1.5, 0.12, 4.4]} pos={[0, 0.58, 0]} color="#5A6068" />
+      {[-1, 1].map((s) => <group key={s}>
+        <TBox size={[0.08, 0.62, 3.0]} pos={[s * 0.78, 0.92, -0.7]} color={color} /><TBox size={[0.09, 0.1, 3.02]} pos={[s * 0.785, 0.78, -0.7]} color="#F2C230" outline={0} /><TBox size={[0.09, 0.06, 3.02]} pos={[s * 0.785, 1.08, -0.7]} color="#2E6FD0" outline={0} />
+        {[-2.15, -1.4, -0.65, 0.1, 0.8].map((z) => <TBox key={z} size={[0.07, 0.75, 0.07]} pos={[s * 0.78, 1.58, z]} color="#C9CED6" />)}
+        <Sign text={route} pos={[s * 0.85, 0.92, -0.5]} rot={[0, s * Math.PI / 2, 0]} w={1.3} h={0.26} bg="#FFF6DC" fg="#C0302A" border="#2E6FD0" size={0.72} />
+        <TBox size={[0.4, 0.09, 2.7]} pos={[s * 0.5, 0.98, -0.75]} color="#8A2A30" /><TBox size={[0.34, 0.4, 1.0]} pos={[s * 0.66, 0.72, 1.55]} color="#C9CED6" round={0.12} />
+        <TCyl r={0.13} h={0.1} pos={[s * 0.5, 0.95, 2.18]} rot={[Math.PI / 2, 0, 0]} color="#FFF4C8" emissive="#FFE9A0" emissiveIntensity={night ? 2 : 0.4} />
+        {night && <Glow pos={[s * 0.5, 0.95, 2.3]} size={0.9} color="#FFE8A8" opacity={0.6} />}
+      </group>)}
+      <TBox size={[1.0, 0.6, 1.2]} pos={[0, 0.92, 1.5]} color="#D8DDE4" round={0.08} />{[0, 1, 2, 3, 4, 5].map((i) => <TBox key={i} size={[0.05, 0.46, 0.03]} pos={[-0.35 + i * 0.14, 0.88, 2.12]} color="#6A7078" outline={0} />)}
+      <TBox size={[1.6, 0.12, 0.16]} pos={[0, 0.5, 2.25]} color="#C9CED6" />
+      <TBox size={[1.75, 0.1, 3.9]} pos={[0, 2.0, -0.55]} color={color} round={0.04} /><TBox size={[1.5, 0.06, 3.5]} pos={[0, 2.07, -0.55]} color="#F2C230" round={0.03} />
+      <Sign text={route} pos={[0, 2.08, 1.42]} w={1.4} h={0.3} bg="#1E5AA8" fg="#FFF6DC" border="#F2C230" size={0.75} />
+      {night && <><Glow pos={[0, 1.8, -0.6]} size={1.6} color="#C8A0FF" opacity={0.5} /><pointLight position={[0, 1.75, -0.6]} color="#D8B8FF" intensity={3} distance={3.5} /></>}
+    </group>
+  </group>
+);

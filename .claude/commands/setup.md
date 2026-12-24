@@ -27,11 +27,15 @@ Form 2 (after Form 1, because the topic options fit the kind):
 8. Avoid: "Never make?" (multiSelect) Politics · Religion · Scary things · Nothing special.
 Language: Whisper times the words in most languages; captions always use the script's spelling. Languages with other alphabets (Arabic, Hindi, Japanese, Russian …) are not tested yet: say so honestly.
 
+Form 3 (show them the picture `assets/styles.jpg` first, the way you send any picture):
+9. Style: "Which style?" Surprise me (a random mix, the least like other channels) · 1 Round and soft · 2 Box and bold · 3 Wide and movie-like. They can also mix parts in Other ("box body, tall head").
+
 Write the answers to `channel/PROFILE.md` in exactly the shape of `setup/PROFILE-EXAMPLE.md`. "Format" is `knowledge` or `stories`. For any other kind, pick the closer one as the base, copy it to `formats/<short-name>.md`, adapt it, and use that name.
 Then write 12 starting ideas that fit the profile into `channel/TOPICS.md` (columns: # · title · first moment · mood · status; status = new). Ideas only: no research now.
 Then run `python3 tools/writer_prompt.py`: it makes `channel/SCRIPT-WRITER-PROMPT.md`, for people who like writing scripts in ChatGPT or another AI.
 
 Then run `python3 tools/channel_look.py`: it rolls this channel's own wall, shop, sofa, roof and house colours and building style, so their world doesn't look like anybody else's. Never pick or edit these colours yourself; only when the user doesn't like them, run it again with `new`.
+Then set the style they picked: `python3 tools/channel_look.py style 1` (or `2`, `3`, `mix`, or parts such as `torso=box head=tall line=thin finish=movie`).
 
 ## Part 3. Test picture (only when nothing is MISSING)
 Run as a background task: `node engine/make.mjs test_sala stills 20,105` (a few minutes the first time). Look at the stills in `out/test_sala_stills/` yourself: two drawn 3D people in a rich, warm living room, the mother scolding. Push them and send the link (rules/PIPELINE.md §5); on a computer, send them as chat attachments instead.

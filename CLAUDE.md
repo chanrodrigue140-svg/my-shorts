@@ -5,6 +5,7 @@ This pack runs in a **Claude cloud session from the user's phone** (Linux, no gr
 
 - **No `channel/PROFILE.md`, or the user says "setup", "install" or "start": do `.claude/commands/setup.md` first.**
 - Plain words → the matching playbook in `.claude/commands/` (read it and follow it): ideas → `topics.md` · write a script → `script.md` · show me the scenes → `storyboard.md` · make the video → `video.md` · feedback / "I don't like …" → `note.md` · how far is it → `progress.md` · a new pack zip / "update" → `update.md` · better sounds / "add this sound" → `sounds.md` · change my channel → `setup.md` with "questions". A plain "ok", "go", "sige" continues the step you are on.
+- "Change my style" / "other characters" → show `assets/styles.jpg`, let them pick 1, 2, 3, a mix, or single parts, run `python3 tools/channel_look.py style <their pick>` (`style torso=box head=tall line=thin finish=movie` for parts), then show one still. In the middle of a story in parts: do it after the last part.
 - "New colours" / "I don't like the colours" → `python3 tools/channel_look.py new` (this channel's own world colours, rolled at random), then show one still.
 - Before any creative work read `channel/PROFILE.md` and `rules/CORE.md`; then only the files the step needs.
 - The user is on a phone and may not be technical: short, plain answers in the language they chat in. Never ask about technical settings. Put the full answer in your last message (it is all they see).
