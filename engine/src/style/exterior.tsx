@@ -101,9 +101,11 @@ export const NeighborHouse: React.FC<{ pos: V3; rotY?: number; w?: number; h?: n
 };
 
 /** a tree: a trunk and clumps of leaves (InstancedMesh) swaying in the breeze */
+/** a sprig of 7 pointed leaves (the crown is hundreds of these, so trees read as real leaves, not lumps) */
+const sprig = () => { const v: number[] = [], n: number[] = []; for (let q = 0; q < 7; q++) { const a = q * 0.9 + (q % 2) * 0.3, e = -0.5 + (q % 4) * 0.42, d = [Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)], s = [-Math.sin(a), 0, Math.cos(a)], P = (l: number, w: number) => d.map((x, i) => x * l + s[i] * w); const A = P(0, 0), B = P(0.11, 0.05), C = P(0.24, 0), D = P(0.11, -0.05); v.push(...A, ...B, ...C, ...A, ...C, ...D); for (let i = 0; i < 6; i++) n.push(d[0] * 0.7, 0.7, d[2] * 0.7); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); return g; };
 export const Tree: React.FC<{ pos: V3; f: number; s?: number; leaf?: string; seed?: number }> = ({ pos, f, s = 1, leaf = '#4E9A3A', seed = 3 }) => {
   const leaves = useMemo(() => {
-    const n = PC ? 1800 : 900, g = new THREE.IcosahedronGeometry(0.13, 0), m = new THREE.MeshStandardMaterial({ roughness: 0.75, flatShading: true });
+    const n = PC ? 1800 : 900, g = sprig(), m = new THREE.MeshStandardMaterial({ roughness: 0.75, side: THREE.DoubleSide });
     const im = new THREE.InstancedMesh(g, m, n); im.castShadow = true;
     let r = seed; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
     // small leaf tufts on the skin of 9 clumps: an uneven crown, light on top and dark underneath, never smooth balls

@@ -1,0 +1,714 @@
+[
+ {
+  "time": 0.133,
+  "frame": 4,
+  "sfx": "clack",
+  "volume": 0.35,
+  "why": "shop lights on",
+  "see": "shop lights on"
+ },
+ {
+  "time": 0.867,
+  "frame": 26,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "shop glows",
+  "see": "shop glows"
+ },
+ {
+  "time": 4.033,
+  "frame": 121,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "cut",
+  "see": "cut"
+ },
+ {
+  "time": 7.9,
+  "frame": 237,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "memory jar",
+  "see": "memory jar"
+ },
+ {
+  "time": 10.0,
+  "frame": 300,
+  "sfx": "whoosh",
+  "volume": 0.2,
+  "why": "Tala waves",
+  "see": "Tala waves"
+ },
+ {
+  "time": 14.767,
+  "frame": 443,
+  "sfx": "clack",
+  "volume": 0.6,
+  "why": "blackout",
+  "see": "blackout"
+ },
+ {
+  "time": 15.667,
+  "frame": 470,
+  "sfx": "jingle",
+  "volume": 0.4,
+  "why": "light at the end of the street",
+  "see": "light at the end of the street"
+ },
+ {
+  "time": 19.6,
+  "frame": 588,
+  "sfx": "whoosh",
+  "volume": 0.35,
+  "why": "flash to day",
+  "see": "flash to day"
+ },
+ {
+  "time": 22.6,
+  "frame": 678,
+  "sfx": "door_shut",
+  "volume": 0.3,
+  "why": "inside the shop",
+  "see": "inside the shop"
+ },
+ {
+  "time": 25.367,
+  "frame": 761,
+  "sfx": "clink",
+  "volume": 0.3,
+  "why": "jars",
+  "see": "jars"
+ },
+ {
+  "time": 28.067,
+  "frame": 842,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "little lights",
+  "see": "little lights"
+ },
+ {
+  "time": 31.5,
+  "frame": 945,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "sign",
+  "see": "sign"
+ },
+ {
+  "time": 36.867,
+  "frame": 1106,
+  "sfx": "thud",
+  "volume": 0.35,
+  "why": "she points",
+  "see": "she points"
+ },
+ {
+  "time": 40.033,
+  "frame": 1201,
+  "sfx": "splash",
+  "volume": 0.35,
+  "why": "beach",
+  "see": "beach"
+ },
+ {
+  "time": 42.067,
+  "frame": 1262,
+  "sfx": "whoosh",
+  "volume": 0.2,
+  "why": "shop",
+  "see": "shop"
+ },
+ {
+  "time": 43.0,
+  "frame": 1290,
+  "sfx": "crinkle",
+  "volume": 0.4,
+  "why": "net handed over",
+  "see": "net handed over"
+ },
+ {
+  "time": 43.4,
+  "frame": 1302,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "memory leaves",
+  "see": "memory leaves"
+ },
+ {
+  "time": 44.833,
+  "frame": 1345,
+  "sfx": "splash",
+  "volume": 0.5,
+  "why": "boat full of fish",
+  "see": "boat full of fish"
+ },
+ {
+  "time": 46.333,
+  "frame": 1390,
+  "sfx": "splash",
+  "volume": 0.35,
+  "why": "fish jump",
+  "see": "fish jump"
+ },
+ {
+  "time": 48.133,
+  "frame": 1444,
+  "sfx": "splash",
+  "volume": 0.25,
+  "why": "night sea",
+  "see": "night sea"
+ },
+ {
+  "time": 52.067,
+  "frame": 1562,
+  "sfx": "jingle",
+  "volume": 0.25,
+  "why": "the way home is gone",
+  "see": "the way home is gone"
+ },
+ {
+  "time": 56.0,
+  "frame": 1680,
+  "sfx": "clink",
+  "volume": 0.3,
+  "why": "microphone",
+  "see": "microphone"
+ },
+ {
+  "time": 56.4,
+  "frame": 1692,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "memory leaves",
+  "see": "memory leaves"
+ },
+ {
+  "time": 58.033,
+  "frame": 1741,
+  "sfx": "applause",
+  "volume": 0.4,
+  "why": "contest",
+  "see": "contest"
+ },
+ {
+  "time": 59.6,
+  "frame": 1788,
+  "sfx": "ding",
+  "volume": 0.35,
+  "why": "trophy",
+  "see": "trophy"
+ },
+ {
+  "time": 70.2,
+  "frame": 2106,
+  "sfx": "paper",
+  "volume": 0.45,
+  "why": "perfect paper",
+  "see": "perfect paper"
+ },
+ {
+  "time": 70.467,
+  "frame": 2114,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "memory leaves",
+  "see": "memory leaves"
+ },
+ {
+  "time": 72.1,
+  "frame": 2163,
+  "sfx": "applause",
+  "volume": 0.35,
+  "why": "graduation",
+  "see": "graduation"
+ },
+ {
+  "time": 75.067,
+  "frame": 2252,
+  "sfx": "applause",
+  "volume": 0.35,
+  "why": "mother claps",
+  "see": "mother claps"
+ },
+ {
+  "time": 78.067,
+  "frame": 2342,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "he turns",
+  "see": "he turns"
+ },
+ {
+  "time": 81.533,
+  "frame": 2446,
+  "sfx": "thud",
+  "volume": 0.4,
+  "why": "mother hears",
+  "see": "mother hears"
+ },
+ {
+  "time": 85.433,
+  "frame": 2563,
+  "sfx": "whoosh",
+  "volume": 0.35,
+  "why": "house",
+  "see": "house"
+ },
+ {
+  "time": 86.133,
+  "frame": 2584,
+  "sfx": "horn",
+  "volume": 0.35,
+  "why": "car",
+  "see": "car"
+ },
+ {
+  "time": 87.033,
+  "frame": 2611,
+  "sfx": "coins",
+  "volume": 0.5,
+  "why": "jewels",
+  "see": "jewels"
+ },
+ {
+  "time": 89.767,
+  "frame": 2693,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "mansion",
+  "see": "mansion"
+ },
+ {
+  "time": 98.167,
+  "frame": 2945,
+  "sfx": "thud",
+  "volume": 0.3,
+  "why": "does not know himself",
+  "see": "does not know himself"
+ },
+ {
+  "time": 102.133,
+  "frame": 3064,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "mother sick",
+  "see": "mother sick"
+ },
+ {
+  "time": 106.333,
+  "frame": 3190,
+  "sfx": "bang",
+  "volume": 0.35,
+  "why": "midnight",
+  "see": "midnight"
+ },
+ {
+  "time": 107.4,
+  "frame": 3222,
+  "sfx": "taps",
+  "volume": 0.4,
+  "why": "runs",
+  "see": "runs"
+ },
+ {
+  "time": 108.667,
+  "frame": 3260,
+  "sfx": "door_shut",
+  "volume": 0.35,
+  "why": "into the shop",
+  "see": "into the shop"
+ },
+ {
+  "time": 115.533,
+  "frame": 3466,
+  "sfx": "clink",
+  "volume": 0.45,
+  "why": "bottle",
+  "see": "bottle"
+ },
+ {
+  "time": 118.167,
+  "frame": 3545,
+  "sfx": "clink",
+  "volume": 0.35,
+  "why": "bottle taken",
+  "see": "bottle taken"
+ },
+ {
+  "time": 122.133,
+  "frame": 3664,
+  "sfx": "rattle",
+  "volume": 0.25,
+  "why": "hands tremble",
+  "see": "hands tremble"
+ },
+ {
+  "time": 125.333,
+  "frame": 3760,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "mother well",
+  "see": "mother well"
+ },
+ {
+  "time": 128.333,
+  "frame": 3850,
+  "sfx": "taps",
+  "volume": 0.3,
+  "why": "walks back",
+  "see": "walks back"
+ },
+ {
+  "time": 131.5,
+  "frame": 3945,
+  "sfx": "paper",
+  "volume": 0.5,
+  "why": "opens the list",
+  "see": "opens the list"
+ },
+ {
+  "time": 133.1,
+  "frame": 3993,
+  "sfx": "paper",
+  "volume": 0.45,
+  "why": "names",
+  "see": "names"
+ },
+ {
+  "time": 137.7,
+  "frame": 4131,
+  "sfx": "paper",
+  "volume": 0.5,
+  "why": "first page",
+  "see": "first page"
+ },
+ {
+  "time": 145.867,
+  "frame": 4376,
+  "sfx": "thud",
+  "volume": 0.4,
+  "why": "Ligaya",
+  "see": "Ligaya"
+ },
+ {
+  "time": 148.533,
+  "frame": 4456,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "shock",
+  "see": "shock"
+ },
+ {
+  "time": 149.6,
+  "frame": 4488,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "flash",
+  "see": "flash"
+ },
+ {
+  "time": 154.2,
+  "frame": 4626,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "flash",
+  "see": "flash"
+ },
+ {
+  "time": 157.467,
+  "frame": 4724,
+  "sfx": "jingle",
+  "volume": 0.35,
+  "why": "memories leave",
+  "see": "memories leave"
+ },
+ {
+  "time": 163.267,
+  "frame": 4898,
+  "sfx": "clink",
+  "volume": 0.45,
+  "why": "oldest jar",
+  "see": "oldest jar"
+ },
+ {
+  "time": 165.0,
+  "frame": 4950,
+  "sfx": "clack",
+  "volume": 0.4,
+  "why": "lid opens",
+  "see": "lid opens"
+ },
+ {
+  "time": 166.733,
+  "frame": 5002,
+  "sfx": "jingle",
+  "volume": 0.5,
+  "why": "light comes out",
+  "see": "light comes out"
+ },
+ {
+  "time": 172.333,
+  "frame": 5170,
+  "sfx": "clang",
+  "volume": 0.35,
+  "why": "lamp breaks",
+  "see": "lamp breaks"
+ },
+ {
+  "time": 172.367,
+  "frame": 5171,
+  "sfx": "clink",
+  "volume": 0.5,
+  "why": "glass",
+  "see": "glass"
+ },
+ {
+  "time": 176.867,
+  "frame": 5306,
+  "sfx": "clang",
+  "volume": 0.4,
+  "why": "jars break",
+  "see": "jars break"
+ },
+ {
+  "time": 177.067,
+  "frame": 5312,
+  "sfx": "clink",
+  "volume": 0.6,
+  "why": "jars break",
+  "see": "jars break"
+ },
+ {
+  "time": 177.4,
+  "frame": 5322,
+  "sfx": "clink",
+  "volume": 0.6,
+  "why": "jars break",
+  "see": "jars break"
+ },
+ {
+  "time": 177.767,
+  "frame": 5333,
+  "sfx": "clink",
+  "volume": 0.55,
+  "why": "jars break",
+  "see": "jars break"
+ },
+ {
+  "time": 178.2,
+  "frame": 5346,
+  "sfx": "clink",
+  "volume": 0.5,
+  "why": "jars break",
+  "see": "jars break"
+ },
+ {
+  "time": 178.667,
+  "frame": 5360,
+  "sfx": "clink",
+  "volume": 0.4,
+  "why": "jars break",
+  "see": "jars break"
+ },
+ {
+  "time": 179.533,
+  "frame": 5386,
+  "sfx": "whoosh",
+  "volume": 0.5,
+  "why": "lights fly",
+  "see": "lights fly"
+ },
+ {
+  "time": 179.933,
+  "frame": 5398,
+  "sfx": "jingle",
+  "volume": 0.4,
+  "why": "lights fly",
+  "see": "lights fly"
+ },
+ {
+  "time": 183.333,
+  "frame": 5500,
+  "sfx": "ding",
+  "volume": 0.3,
+  "why": "Isko home",
+  "see": "Isko home"
+ },
+ {
+  "time": 186.867,
+  "frame": 5606,
+  "sfx": "taps",
+  "volume": 0.4,
+  "why": "Boyet runs",
+  "see": "Boyet runs"
+ },
+ {
+  "time": 190.933,
+  "frame": 5728,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 191.167,
+  "frame": 5735,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 191.4,
+  "frame": 5742,
+  "sfx": "thud",
+  "volume": 0.45,
+  "why": "knock",
+  "see": "knock"
+ },
+ {
+  "time": 192.733,
+  "frame": 5782,
+  "sfx": "clack",
+  "volume": 0.35,
+  "why": "door opens",
+  "see": "door opens"
+ },
+ {
+  "time": 194.667,
+  "frame": 5840,
+  "sfx": "jingle",
+  "volume": 0.3,
+  "why": "hug",
+  "see": "hug"
+ },
+ {
+  "time": 199.667,
+  "frame": 5990,
+  "sfx": "clack",
+  "volume": 0.5,
+  "why": "shop light again",
+  "see": "shop light again"
+ },
+ {
+  "time": 199.933,
+  "frame": 5998,
+  "sfx": "thud",
+  "volume": 0.4,
+  "why": "shop light again",
+  "see": "shop light again"
+ },
+ {
+  "time": 201.467,
+  "frame": 6044,
+  "sfx": "door_shut",
+  "volume": 0.3,
+  "why": "inside, empty",
+  "see": "inside, empty"
+ },
+ {
+  "time": 204.567,
+  "frame": 6137,
+  "sfx": "paper",
+  "volume": 0.45,
+  "why": "list",
+  "see": "list"
+ },
+ {
+  "time": 206.867,
+  "frame": 6206,
+  "sfx": "paper",
+  "volume": 0.45,
+  "why": "last page",
+  "see": "last page"
+ },
+ {
+  "time": 208.533,
+  "frame": 6256,
+  "sfx": "taps",
+  "volume": 0.2,
+  "why": "writing appears",
+  "see": "writing appears"
+ },
+ {
+  "time": 211.0,
+  "frame": 6330,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "my own handwriting",
+  "see": "my own handwriting"
+ },
+ {
+  "time": 213.4,
+  "frame": 6402,
+  "sfx": "jingle",
+  "volume": 0.25,
+  "why": "memory gone",
+  "see": "memory gone"
+ },
+ {
+  "time": 218.933,
+  "frame": 6568,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "photo",
+  "see": "photo"
+ },
+ {
+  "time": 223.333,
+  "frame": 6700,
+  "sfx": "thud",
+  "volume": 0.5,
+  "why": "the boy",
+  "see": "the boy"
+ },
+ {
+  "time": 227.8,
+  "frame": 6834,
+  "sfx": "clang",
+  "volume": 0.35,
+  "why": "glass falls",
+  "see": "glass falls"
+ },
+ {
+  "time": 227.833,
+  "frame": 6835,
+  "sfx": "clink",
+  "volume": 0.65,
+  "why": "glass falls",
+  "see": "glass falls"
+ },
+ {
+  "time": 229.667,
+  "frame": 6890,
+  "sfx": "whoosh",
+  "volume": 0.3,
+  "why": "last jar",
+  "see": "last jar"
+ },
+ {
+  "time": 232.933,
+  "frame": 6988,
+  "sfx": "jingle",
+  "volume": 0.35,
+  "why": "kuya in the jar",
+  "see": "kuya in the jar"
+ },
+ {
+  "time": 236.067,
+  "frame": 7082,
+  "sfx": "whoosh",
+  "volume": 0.25,
+  "why": "asks you",
+  "see": "asks you"
+ },
+ {
+  "time": 238.2,
+  "frame": 7146,
+  "sfx": "ding",
+  "volume": 0.4,
+  "why": "comment",
+  "see": "comment"
+ }
+]
