@@ -40,5 +40,5 @@ export const Roleta: React.FC<{ f: number; who: string }> = ({ f, who }) => {
   </>;
 };
 const W: React.FC<WorldProps> = ({ f }) => <Roleta f={f} who={WHO} />;
-const film: FilmDef = { frames: 600, grade: { bloom: 0.06, vignette: 0.1 } as any, shots: [{ f: 0, from: { pos: [0, 2.1, 9.3], target: [0, 2.03, 0], fov: 29 } }], World: W };
+const film: FilmDef = { frames: 600, grade: { bloom: 0.06, vignette: 0.1 } as any, shots: [{ f: 0, from: { pos: [0, 2.1, 9.3], target: [0, 2.03, 0], fov: 29 }, to: { pos: [0, 2.1, 9.3], target: [0, 2.03, 0], fov: 29 } }], World: W };
 export default film;
