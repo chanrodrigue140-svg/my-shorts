@@ -85,11 +85,12 @@ export interface Person3DProps {
   tOffset?: number;                                 // idle clock offset so two people never breathe in sync
   reachL?: V3; reachR?: V3;                         // hand targets in figure units (x right, y up from the ground, z forward)
   inHandL?: React.ReactNode; inHandR?: React.ReactNode;   // a prop held in that hand (metres, origin = the ball hand): it follows every action
-  hat?: 'straw';                                    // a 3D hat on the head (straw: wide brim + red band)
+  noArm?: 'L' | 'R';                                // leave one arm off (a film draws its own, e.g. the long roulette arm)
+  hat?: 'straw' | 'santa';                                    // a 3D hat on the head (straw: wide brim + red band)
   path?: (f: number) => V3;                         // a walk: the position on every frame (wins over pos); the legs stride with the distance covered
 }
 
-export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants = '#2E3A4E', pos: pos0 = [0, 0, 0], rotY = 0, height = 1.55, pose, track, frame = 0, tOffset = 0, reachL, reachR, path, inHandL, inHandR, hat }) => {
+export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants = '#2E3A4E', pos: pos0 = [0, 0, 0], rotY = 0, height = 1.55, pose, track, frame = 0, tOffset = 0, reachL, reachR, path, inHandL, inHandR, hat, noArm }) => {
   // distance walked so far (metres) → figure units, so the walk cycle's feet plant without sliding (puppet.ts stride-matched walk)
   const d = useMemo(() => ({ ...CHANNEL_BODY, ...design }) as CastDesign, [design]);
   let walked = 0;
@@ -235,8 +236,8 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
         {legs.map((l, i) => <Part key={i} geo={foot} ink={(d as any).line ? 0.018 : INK_W} color="#2A2220" pos={[l.ft[0], l.ft[1], l.ft[2] + 0.06]} />)}
         <group position={[0, hip, 0]} rotation={[0, 0, -(P.lean ?? 0) * 0.6]} scale={[1 + breathe, 1 - breathe * 0.5, 1]}>
           <Part geo={body} color={color} map={bodyTex} scale={[1, 1, 0.62]} />
-          {arms.map((a, i) => <Part key={i} geo={a.geo} color={line.c} ink={0.02} />)}
-          {arms.map((a, i) => <Part key={i} geo={ball} color={line.c} pos={a.hd} ink={0.02} />)}
+          {arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={a.geo} color={line.c} ink={0.02} />))}
+          {arms.map((a, i) => (noArm === 'LR'[i] ? null : <Part key={i} geo={ball} color={line.c} pos={a.hd} ink={0.02} />))}
           {inHandL && <group position={arms[0].hd} scale={1 / k}>{inHandL}</group>}
           {inHandR && <group position={arms[1].hd} scale={1 / k}>{inHandR}</group>}
           <group position={[0, b.h + HY - 0.02, 0.02]} rotation={[0, 0, -(P.headTilt ?? 0) - (P.lean ?? 0) * 0.3]}>
@@ -254,6 +255,12 @@ export const Person3D: React.FC<Person3DProps> = ({ design, skin, color, pants =
             </group>
             {H.extras.map((e, i) => <Part key={i} geo={e.geo} color={e.color || hairC} map={e.color ? undefined : hTex} ink={0.025} />)}
             <Part geo={head} color={skin} map={faceTex} ink={0.05} />
+            {hat === 'santa' && <group position={[0, R * 0.72, 0]} rotation={[-0.12, 0, -0.1]}>
+              <mesh castShadow><sphereGeometry args={[R * 0.86, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#D8202E" roughness={0.7} /></mesh>
+              <mesh position={[R * 0.3, R * 0.78, 0]} rotation={[0, 0, -0.75]} castShadow><coneGeometry args={[R * 0.5, R * 1.1, 28]} /><meshStandardMaterial color="#D8202E" roughness={0.7} /></mesh>
+              <mesh position={[R * 0.86, R * 1.02, 0]} castShadow><sphereGeometry args={[R * 0.22, 20, 14]} /><meshStandardMaterial color="#FFFFFF" roughness={0.9} /></mesh>
+              <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[R * 0.88, R * 0.15, 14, 40]} /><meshStandardMaterial color="#FFFFFF" roughness={0.9} /></mesh>
+            </group>}
             {hat === 'straw' && <group position={[0, R * 0.62, -0.02]} rotation={[-0.08, 0, 0.04]}>
               <Part geo={hatGeo.brim} color="#E8C46A" />
               <Part geo={hatGeo.crown} color="#E3BC5E" pos={[0, R * 0.32, 0]} />

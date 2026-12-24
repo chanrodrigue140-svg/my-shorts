@@ -28,6 +28,8 @@ export const CAST: Record<string, CastEntry> = {
   migs: { design: D({ troupe: 'big', hair: 'undercut', garment: 'sando' }), skin: '#B8804E', color: '#F4F4F0', pants: '#22283A', height: 1.5 },
   // Ma'am Santos: brown bob, glasses, maroon blazer, dark skirt
   santos: { design: D({ troupe: 'standard', hair: 'bob', hairColor: '#6A4028', spectacles: true, garment: 'blazer', inner: '#F2EEE6' }), skin: '#E8B890', color: '#8A2A3A', pants: '#2A2A34', height: 1.55 },
+  // Dok Reyes: gray side hair, glasses, white coat
+  reyes: { design: D({ troupe: 'standard', hair: 'side', hairColor: '#5A5A62', spectacles: true, garment: 'blazer', inner: '#A8D0E8' }), skin: '#E8B890', color: '#F4F6F8', pants: '#4A6A8A', height: 1.56 },
   // Bunso: small kid, black hair, green shirt
   bunso: { design: D({ troupe: 'small', hair: 'short', garment: 'polo' }), skin: '#E0AA80', color: '#4FA246', pants: '#3A4A6A', height: 1.2 },
 };
