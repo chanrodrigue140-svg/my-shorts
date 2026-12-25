@@ -33,5 +33,7 @@ import roleta from './roleta';
 import karakter from './karakter';
 import tala from './tala';
 import tala_thumb from './tala_thumb';
+import nestor from './nestor';
+import nestor_thumb from './nestor_thumb';
 
-export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb, lolo, lolo_thumb, janitor, janitor_thumb, vanessa, vanessa_thumb, ana, ana_thumb, salamin, salamin_thumb, katok, katok_thumb, bakod, bakod_thumb, tonyo, tonyo_thumb, jomar, jomar_thumb, roleta, karakter, tala, tala_thumb };
+export const FILMS: Record<string, FilmDef> = { test_sala, demo_sermon, demo_tindahan, demo_gabi, demo_flat, look_rooms2, look_hair, inaapi, carlo, ethan, ethan_thumb, lolo, lolo_thumb, janitor, janitor_thumb, vanessa, vanessa_thumb, ana, ana_thumb, salamin, salamin_thumb, katok, katok_thumb, bakod, bakod_thumb, tonyo, tonyo_thumb, jomar, jomar_thumb, roleta, karakter, tala, tala_thumb, nestor, nestor_thumb };

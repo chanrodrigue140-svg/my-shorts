@@ -13,8 +13,8 @@ export type Opt = { R?: string; L?: string; pose?: string; yaw?: number; back?: 
 export type Beat = [number, string, Opt?];
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 
-export const O: React.FC<{ k: string; v?: number; p: V3; f: number; b: Beat[]; s?: number; seed?: number; talk?: [number, number][]; walk?: { a: number; b: number; from: V3; run?: boolean }; tint?: string; opacity?: number; hand?: React.ReactNode; handL?: React.ReactNode; res?: number; shake?: number; noShadow?: boolean; rotZ?: number; wave?: boolean }> =
-  ({ k, v = 0, p, f, b, s = 1, seed = 7, talk, walk, tint = '#F6F4F2', opacity = 1, hand, handL, res = 1.1, shake = 0, noShadow, rotZ = 0, wave }) => {
+export const O: React.FC<{ k: string; v?: number; p: V3; f: number; b: Beat[]; s?: number; seed?: number; talk?: [number, number][]; walk?: { a: number; b: number; from: V3; run?: boolean }; tint?: string; opacity?: number; hand?: React.ReactNode; handL?: React.ReactNode; top?: React.ReactNode; res?: number; shake?: number; noShadow?: boolean; rotZ?: number; wave?: boolean }> =
+  ({ k, v = 0, p, f, b, s = 1, seed = 7, talk, walk, tint = '#F6F4F2', opacity = 1, hand, handL, top, res = 1.1, shake = 0, noShadow, rotZ = 0, wave }) => {
     const cam = React.useContext(CamCtx), voice = React.useContext(VoiceCtx);
     let i = 0; for (let j = 0; j < b.length; j++) if (b[j][0] <= f) i = j;
     const [bf, ex, o = {}] = b[i], prev = i > 0 ? b[i - 1] : null, d = f - bf, po = prev?.[2] ?? {};
@@ -40,7 +40,7 @@ export const O: React.FC<{ k: string; v?: number; p: V3; f: number; b: Beat[]; s
     return <group position={[pos[0] + sh, pos[1], pos[2]]} rotation={[0, toCam, rotZ]}>
       <mesh position={[0, 475 * m * br, 0]} scale={[1, br, 1]} material={mat} customDepthMaterial={depth} castShadow={!noShadow && opacity >= 1}><planeGeometry args={[600 * m, 1000 * m]} /></mesh>
       {!noShadow && <mesh position={[0, 0.016, 0.02]} rotation={[-PI / 2, 0, 0]} scale={[1, 0.5, 1]}><circleGeometry args={[0.32 * s, 24]} /><meshBasicMaterial color="#150C1C" transparent opacity={0.36 * opacity} depthWrite={false} /></mesh>}
-      {hand && <group position={at(r.hands.R)}>{hand}</group>}{handL && <group position={at(r.hands.L)}>{handL}</group>}
+      {top && <group position={[0, (975 - r.crown) * m, 0.05]}>{top}</group>}{hand && <group position={at(r.hands.R)}>{hand}</group>}{handL && <group position={at(r.hands.L)}>{handL}</group>}
     </group>;
   };
 
